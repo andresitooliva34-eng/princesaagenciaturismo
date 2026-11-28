@@ -55,6 +55,23 @@ document.querySelectorAll(".card-whatsapp").forEach((link) => {
 	link.prepend(whatsappFloatIcon.cloneNode(true));
 });
 
+const mapRouteOrigin = "CCCA San Antonio de Arredondo, Córdoba";
+
+document.querySelectorAll(".destination-card [data-map-route]").forEach((link) => {
+	const card = link.closest(".destination-card");
+	const destination = card.querySelector(".destination-info h3").textContent.trim();
+	const query = new URLSearchParams({
+		api: "1",
+		origin: mapRouteOrigin,
+		destination,
+	});
+
+	link.href = `https://www.google.com/maps/dir/?${query.toString()}`;
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+	link.setAttribute("aria-label", `Ver ruta de ${destination} en Google Maps`);
+});
+
 const openTripDialog = (card) => {
 	const title = card.querySelector("h3").textContent.trim();
 	const image = card.querySelector(".destination-photo img");
