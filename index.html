@@ -3,29 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Carmesi Viajes: turismo receptivo, viajes nacionales e internacionales y viajes educativos desde San Antonio de Arredondo, Córdoba.">
+    <meta name="description" content="Carmesí Viajes y Turismo. Descubrí nuestras excursiones por Córdoba, viajes educativos y próximas propuestas nacionales e internacionales. Legajo 17481.">
     <meta name="theme-color" content="#fcfaf8">
-    <title>Carmesi Viajes | Viví el viaje que estás soñando</title>
+    <title>Carmesí Viajes y Turismo | Viajá, viví y dejá huellas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="estilos.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="Carmesi Viajes, inicio">
-            <img class="brand-logo" src="img/carmesi-logo.svg" alt="Carmesi Viajes">
+        <a class="brand" href="#inicio" aria-label="Carmesí Viajes y Turismo, inicio">
+            <img class="brand-logo" src="img/carmesi-logo.svg" alt="Carmesí Viajes y Turismo">
         </a>
         <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span>
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-            <a href="#destinos">Individuales</a>
-            <a href="#destinos">Grupales</a>
-            <a href="#viajes-educativos">Viajes educativos</a>
-            <a href="#experiencias">Servicios</a>
-            <a class="nav-cta" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+            <div class="nav-dropdown">
+                <details>
+                    <summary>Viajes educativos</summary>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="#educativo-cordoba-capital">Córdoba Capital</a></li>
+                        <li><a href="#educativo-punilla-san-roque">Punilla y Dique San Roque</a></li>
+                        <li><a href="#educativo-punilla-la-cumbre">Punilla y La Cumbre</a></li>
+                        <li><a href="#educativo-ansenuza">Mar Chiquita y Ansenuza</a></li>
+                        <li><a href="#educativo-cerro-colorado">Cerro Colorado</a></li>
+                        <li><a href="#educativo-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#educativo-granjas">Granjas educativas</a></li>
+                    </ul>
+                </details>
+            </div>
+            <div class="nav-dropdown">
+                <details>
+                    <summary>Excursiones</summary>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="#excursion-mina-clavero">Mina Clavero y Villa Cura Brochero</a></li>
+                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
+                        <li><a href="#excursion-tuneles-pocho">Los Túneles y Valle de Pocho</a></li>
+                        <li><a href="#excursion-villa-rosas-nono">Villa de Las Rosas y Río Nono</a></li>
+                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
+                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
+                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
+                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-dique-campo">Vuelta al Dique y Día de Campo</a></li>
+                        <li><a href="#excursion-alta-gracia">Alta Gracia</a></li>
+                        <li><a href="#excursion-capilla-monte">Capilla del Monte</a></li>
+                        <li><a href="#excursion-city-tour-san-antonio">City Tour San Antonio de Arredondo</a></li>
+                    </ul>
+                </details>
+            </div>
+            <div class="nav-dropdown">
+                <details>
+                    <summary>Viajes nacionales</summary>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="#afiche-nacionales">Ver propuesta nacional</a></li>
+                        <li><a href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales">Consultar destinos y fechas</a></li>
+                    </ul>
+                </details>
+            </div>
+            <div class="nav-dropdown">
+                <details>
+                    <summary>Viajes internacionales</summary>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="#afiche-internacionales">Ver propuesta internacional</a></li>
+                        <li><a href="#contacto" data-whatsapp-link data-whatsapp-category="internacionales">Consultar destinos y fechas</a></li>
+                    </ul>
+                </details>
+            </div>
+            <a class="nav-map-link" href="#mapa-excursiones">Mapa de excursiones</a>
+            <a class="nav-cta" href="#contacto">Contactanos <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
@@ -37,82 +87,516 @@
             </video>
             <div class="hero-shade"></div>
             <div class="hero-content">
-                <p class="eyebrow hero-eyebrow"><span></span> Carmesi Viajes · Agencia de viajes</p>
-                <h1 id="hero-title">Viví el viaje<br>que estás <em>soñando.</em></h1>
-                <p class="hero-copy">Turismo receptivo, viajes nacionales e internacionales y propuestas de viajes educativos.</p>
+                <p class="eyebrow hero-eyebrow"><span></span> Carmesí Viajes y Turismo · Legajo 17481</p>
+                <h1 id="hero-title">El mundo es demasiado grande para quedarse en casa.</h1>
+                <p class="hero-copy">¡Viajá, viví y dejá huellas! Tu próxima aventura comienza con Carmesí.</p>
                 <div class="hero-actions">
-                    <a class="button button-light" href="#destinos">Ver destinos <span aria-hidden="true">↗</span></a>
-                    <a class="button button-whatsapp" href="#contacto" data-whatsapp-link>Contactanos</a>
+                    <a class="button button-light" href="#excursiones">Ver excursiones <span aria-hidden="true">↘</span></a>
+                    <a class="button button-whatsapp" href="#viajes-educativos">Viajes educativos</a>
+                    <a class="button button-whatsapp" href="#afiche-nacionales">Viajes nacionales</a>
+                    <a class="button button-whatsapp" href="#afiche-internacionales">Viajes internacionales</a>
                 </div>
             </div>
-            <div class="hero-note"><span class="hero-note-line"></span><span>Descubrí.<br>Conectá. Viajá.</span></div>
-            <a class="hero-scroll" href="#destinos" aria-label="Desplazarse a destinos"><span></span> EMPEZÁ A SOÑAR</a>
+            <a class="hero-scroll" href="#excursiones" aria-label="Desplazarse a las excursiones"><span></span> CONOCÉ LOS DESTINOS</a>
         </section>
 
-        <section class="destinations section-wrap" id="destinos" aria-labelledby="destinos-title">
+        <section class="destinations section-wrap" id="excursiones" aria-labelledby="destinos-title">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">Lugares que inspiran</p>
-                    <h2 id="destinos-title">Un mundo de destinos <em>por descubrir.</em></h2>
+                    <p class="eyebrow">Excursiones Carmesí · Córdoba</p>
+                    <h2 id="destinos-title">Lugares para descubrir <em>en cada salida.</em></h2>
                 </div>
-                <p class="section-intro">Algunas ideas para empezar a imaginar tu próximo viaje. Consultanos por propuestas y disponibilidad.</p>
+                <p class="section-intro">Elegí una excursión y consultanos por fechas, disponibilidad y tarifas. Todos los recorridos incluyen traslado ida y vuelta y guía; comidas y entradas se abonan aparte, salvo que se indique lo contrario.</p>
             </div>
             <div class="filter-bar" role="group" aria-label="Filtrar destinos">
                 <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-                <button class="filter-button" type="button" data-filter="sierras" aria-pressed="false">Sierras</button>
-                <button class="filter-button" type="button" data-filter="naturaleza" aria-pressed="false">Naturaleza</button>
-                <button class="filter-button" type="button" data-filter="pueblos" aria-pressed="false">Pueblos</button>
+                <button class="filter-button" type="button" data-filter="traslasierra" aria-pressed="false">Traslasierra</button>
+                <button class="filter-button" type="button" data-filter="calamuchita" aria-pressed="false">Calamuchita</button>
+                <button class="filter-button" type="button" data-filter="paravachasca" aria-pressed="false">Paravachasca</button>
+                <button class="filter-button" type="button" data-filter="norte" aria-pressed="false">Norte cordobés</button>
+                <button class="filter-button" type="button" data-filter="punilla" aria-pressed="false">Punilla</button>
+                <button class="filter-button" type="button" data-filter="local" aria-pressed="false">San Antonio y dique</button>
             </div>
             <div class="destination-grid">
-                <article class="destination-card" data-category="sierras naturaleza">
-                    <a class="destination-photo" href="#contacto" aria-label="Consultar por Villa Carlos Paz">
-                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80" alt="Lago rodeado de sierras" loading="lazy">
-                        <span class="photo-label">Inspiración</span>
+                <article class="destination-card" id="excursion-mina-clavero" data-category="traslasierra">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Mina Clavero y Villa Cura Brochero">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80" alt="Río y montañas de Traslasierra, destino de la excursión a Mina Clavero" loading="lazy">
+                        <span class="photo-label">Traslasierra</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Sierras · Lago San Roque</p>
-                        <h3>Villa Carlos Paz</h3>
-                        <p>Costanera, aire serrano y rincones para disfrutar sin apuro.</p>
-                        <a class="text-link" href="#contacto" data-whatsapp-link data-whatsapp-destination="Villa Carlos Paz">Consultar este viaje <span aria-hidden="true">↗</span></a>
+                        <p class="card-kicker">Altas Cumbres · río · paseo histórico</p>
+                        <h3>Mina Clavero y Villa Cura Brochero</h3>
+                        <p>Paradas panorámicas por las Altas Cumbres, tiempo para recorrer la Plaza Brocheriana y tarde junto al río de Mina Clavero.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 19:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>El recorrido atraviesa el Camino de las Altas Cumbres, con paradas técnicas y panorámicas para disfrutar el paisaje serrano y tomar fotografías.</p><p>En Villa Cura Brochero hay tiempo libre para almorzar y conocer la Plaza Brocheriana.</p><p>Por la tarde, visita a Mina Clavero con tiempo libre junto al río o para recorrer el centro y compartir unos mates.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Mina Clavero y Villa Cura Brochero">💬 Consultar por WhatsApp</a>
                     </div>
                 </article>
-                <article class="destination-card" data-category="sierras pueblos">
-                    <a class="destination-photo" href="#contacto" aria-label="Consultar por el Valle de Punilla">
-                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Cumbres de las sierras" loading="lazy">
-                        <span class="photo-label">Inspiración</span>
+                <article class="destination-card" id="excursion-circuito-brocheriano" data-category="traslasierra">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle del Circuito Brocheriano">
+                        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=80" alt="Paisaje serrano del Camino de las Altas Cumbres" loading="lazy">
+                        <span class="photo-label">Historia · Traslasierra</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Pueblos · Paisajes</p>
-                        <h3>Valle de Punilla</h3>
-                        <p>La Falda, La Cumbre, Cosquín y Capilla del Monte.</p>
-                        <a class="text-link" href="#contacto" data-whatsapp-link data-whatsapp-destination="Valle de Punilla">Consultar este viaje <span aria-hidden="true">↗</span></a>
+                        <p class="card-kicker">Altas Cumbres · Parque Brocheriano</p>
+                        <h3>Circuito Brocheriano</h3>
+                        <p>Conocé el legado del Cura Brochero y visitá el Parque Temático Brocheriano y la Plaza Brocheriana.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 19:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Entrada al parque y comidas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Viajamos por el Camino de las Altas Cumbres, con paradas panorámicas antes de llegar al Valle de Traslasierra.</p><p>Visita al Parque Temático Brocheriano, con recorrido de aproximadamente una hora. La entrada no está incluida.</p><p>Tiempo libre para almorzar por cuenta propia y conocer la histórica Plaza Brocheriana.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Circuito Brocheriano">💬 Consultar por WhatsApp</a>
                     </div>
                 </article>
-                <article class="destination-card" data-category="naturaleza pueblos">
-                    <a class="destination-photo" href="#contacto" aria-label="Consultar por Calamuchita">
-                        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=80" alt="Bosque y naturaleza de montaña" loading="lazy">
-                        <span class="photo-label">Inspiración</span>
+                <article class="destination-card" id="excursion-tuneles-pocho" data-category="traslasierra">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Los Túneles y Valle de Pocho">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Montañas y camino serrano en el Valle de Pocho" loading="lazy">
+                        <span class="photo-label">Valle de Pocho</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Naturaleza · Pueblos</p>
-                        <h3>Calamuchita</h3>
-                        <p>Villa General Belgrano, Santa Rosa y La Cumbrecita.</p>
-                        <a class="text-link" href="#contacto" data-whatsapp-link data-whatsapp-destination="Calamuchita">Consultar este viaje <span aria-hidden="true">↗</span></a>
+                        <p class="card-kicker">Altas Cumbres · Iglesia de Las Palmas</p>
+                        <h3>Los Túneles y Valle de Pocho</h3>
+                        <p>Visitá la capilla colonial de Las Palmas, los paisajes de Los Túneles y terminá la tarde a orillas del río en Mina Clavero.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 07:00 · Regreso 19:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Comidas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorrido por el Camino de las Altas Cumbres hacia Traslasierra y el Valle de Pocho, con paradas panorámicas.</p><p>Visitamos la Iglesia de Las Palmas, una capilla de época colonial, y seguimos por el camino de Los Túneles para disfrutar sus vistas serranas.</p><p>Tiempo libre para almorzar por cuenta propia. Por la tarde, parada en Mina Clavero para disfrutar el río y compartir unos mates.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Los Túneles y Valle de Pocho">💬 Consultar por WhatsApp</a>
                     </div>
                 </article>
-                <article class="destination-card" data-category="sierras naturaleza">
-                    <a class="destination-photo" href="#contacto" aria-label="Consultar por Traslasierra">
-                        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=80" alt="Atardecer sobre un paisaje serrano" loading="lazy">
-                        <span class="photo-label">Inspiración</span>
+                <article class="destination-card" id="excursion-villa-rosas-nono" data-category="traslasierra">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Villa de Las Rosas y Río Nono">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Camino y paisajes verdes de Traslasierra" loading="lazy">
+                        <span class="photo-label">Sabores · naturaleza</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Ríos · Montañas</p>
-                        <h3>Traslasierra</h3>
-                        <p>Mina Clavero, Nono y caminos entre las Altas Cumbres.</p>
-                        <a class="text-link" href="#contacto" data-whatsapp-link data-whatsapp-destination="Traslasierra">Consultar este viaje <span aria-hidden="true">↗</span></a>
+                        <p class="card-kicker">Feria artesanal · Río Nono</p>
+                        <h3>Villa de Las Rosas y Río Nono</h3>
+                        <p>Recorré la feria artesanal y gastronómica de los sábados y descansá junto al río antes de visitar Nono.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 07:00 · Regreso 19:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Viajamos por el Camino de las Altas Cumbres con paradas panorámicas y tiempo para disfrutar de las sierras.</p><p>Al mediodía llegamos a Villa de Las Rosas para recorrer la feria artesanal y gastronómica tradicional de los sábados.</p><p>Por la tarde, tiempo libre en el Río Nono y visita a la Iglesia San Juan Bautista antes del regreso.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Villa de Las Rosas y Río Nono">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-cascada-achala" data-category="traslasierra">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Cascada Escondida y Pampa de Achala">
+                        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=80" alt="Bosque serrano y sendero hacia una cascada" loading="lazy">
+                        <span class="photo-label">Naturaleza · aventura</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Pampa de Achala · Quebrada de Batán</p>
+                        <h3>Cascada Escondida y Pampa de Achala</h3>
+                        <p>Explorá La Posta, con actividades opcionales, y descubrí la cascada dentro de la cueva en la Quebrada de Batán.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 19:00 aprox.</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Actividades y comidas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorremos las Altas Cumbres hasta Pampa de Achala, a unos 2.300 metros sobre el nivel del mar.</p><p>En el paraje La Posta hay tiempo para almorzar y realizar actividades opcionales como cabalgatas, caminatas y kayak, sujetas a disponibilidad y costo.</p><p>Visitamos la Quebrada de Batán para descubrir una cascada dentro de una cueva; quienes lo deseen pueden refrescarse en el agua serrana. La jornada termina en el Río La Suela.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Cascada Escondida y Pampa de Achala">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-cumbrecita-vgb" data-category="calamuchita paravachasca">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de La Cumbrecita y Villa General Belgrano">
+                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80" alt="Lago entre montañas en los valles de Calamuchita" loading="lazy">
+                        <span class="photo-label">Calamuchita</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Dique Los Molinos · dos pueblos</p>
+                        <h3>La Cumbrecita y Villa General Belgrano</h3>
+                        <p>Disfrutá el pueblo peatonal de La Cumbrecita y la arquitectura, las casas de té y los sabores de Villa General Belgrano.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 20:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Comidas y entradas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorremos los valles de Paravachasca y Calamuchita. Primera parada en la Estancia Jesuítica de Alta Gracia y parada panorámica en el Dique Los Molinos.</p><p>Al mediodía, tiempo libre en La Cumbrecita para caminar por el pueblo peatonal y almorzar por cuenta propia.</p><p>Por la tarde, visita a Villa General Belgrano, con tiempo para recorrer el centro, sus casas de té y su gastronomía centroeuropea.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="La Cumbrecita y Villa General Belgrano">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-villa-general-belgrano" data-category="calamuchita paravachasca">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Villa General Belgrano">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="Paisaje de montaña de las sierras cordobesas" loading="lazy">
+                        <span class="photo-label">Pueblo · sabores</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Paravachasca · Dique Los Molinos</p>
+                        <h3>Villa General Belgrano</h3>
+                        <p>Pasá la tarde en el pueblo, con tiempo para recorrer sus comercios y probar tortas o cerveza artesanal.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 13:00 · Regreso 20:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Comidas y entradas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorrido panorámico por el Valle de Paravachasca, pasando por la Casa del Che y la Estancia Jesuítica de Alta Gracia.</p><p>Parada panorámica en el Dique Los Molinos antes de continuar hacia Villa General Belgrano.</p><p>Tiempo libre para recorrer el centro y conocer los comercios, las tortas tradicionales y la cerveza artesanal.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Villa General Belgrano">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-caroya-jesus-maria" data-category="norte">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Colonia Caroya y Jesús María">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80" alt="Viñedo y productos regionales para la excursión a Colonia Caroya" loading="lazy">
+                        <span class="photo-label">Historia · sabores</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Tradición friulana · vinos · estancia</p>
+                        <h3>Colonia Caroya y Jesús María</h3>
+                        <p>Conocé la elaboración del salame, visitá una finca con degustación de vinos y recorré Jesús María.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 19:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Comidas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Visitamos la Casa de Norma Londero para conocer el proceso de elaboración del salame tradicional de Colonia Caroya.</p><p>Seguimos hacia Finca Di Candi para una degustación de vinos regionales. El almuerzo en Fertilia es libre y corre por cuenta de cada pasajero.</p><p>Por la tarde, visita al predio del Festival Nacional de Doma y Folklore y a la Estancia Jesuítica de Jesús María.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Colonia Caroya y Jesús María">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-dique-campo" data-category="local punilla">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Vuelta al Dique y Día de Campo">
+                        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80" alt="Paisaje junto al agua para la excursión al Dique San Roque" loading="lazy">
+                        <span class="photo-label">Día de campo</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Dique San Roque · río · peña</p>
+                        <h3>Vuelta al Dique y Día de Campo</h3>
+                        <p>Paradas panorámicas por el dique y Plaza Federal; terminá el día en el río San Antonio. Almuerzo criollo y peña opcionales.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 10:00 · Regreso 18:00 aprox.</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Almuerzo opcional, consultar valor.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorrido panorámico por el Dique San Roque para conocer su historia y disfrutar los paisajes. Parada en Plaza Federal para probar los churros de la zona.</p><p>Tiempo libre en el Camping Sol y Río, con bajada al río San Antonio para disfrutar el entorno.</p><p>El almuerzo criollo con empanadas, asado, ensaladas, papas fritas y show de peña es opcional; consultá valor y disponibilidad.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Vuelta al Dique y Día de Campo">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-alta-gracia" data-category="paravachasca">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Alta Gracia">
+                        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80" alt="Paisaje histórico y natural del Valle de Paravachasca" loading="lazy">
+                        <span class="photo-label">Historia · Paravachasca</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Casa Museo del Che · Estancia Jesuítica</p>
+                        <h3>Alta Gracia</h3>
+                        <p>Visitá la Casa Museo del Che Guevara, la Gruta de Lourdes y la Estancia Jesuítica en el centro histórico.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 13:00 · Regreso 19:30</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Entradas y comidas no incluidas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>En el Valle de Paravachasca visitamos la Casa Museo del Che Guevara, hogar donde Ernesto pasó parte de su infancia.</p><p>Continuamos hacia la Gruta de Lourdes y la Iglesia para quienes deseen visitarla.</p><p>Finalizamos en el centro de Alta Gracia con tiempo libre para recorrer la Estancia Jesuítica y sus alrededores. Entradas y comidas no incluidas.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Alta Gracia">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-capilla-monte" data-category="punilla">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Capilla del Monte">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="Cumbres serranas del Valle de Punilla" loading="lazy">
+                        <span class="photo-label">Valle de Punilla</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Paisajes · paseo por la tarde</p>
+                        <h3>Capilla del Monte</h3>
+                        <p>Una salida para disfrutar los paisajes y atractivos de uno de los destinos emblemáticos de Punilla.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 13:00 · Regreso 20:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Consultá por recorrido y lugares a visitar.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Excursión de tarde a Capilla del Monte, en el Valle de Punilla.</p><p>El recorrido específico y los lugares a visitar se confirman según la salida. Consultanos antes de reservar.</p><p>Horario informado: salida 13:00 y regreso 20:00. Traslado ida y vuelta y guía incluidos; comidas y entradas no incluidas.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Capilla del Monte">💬 Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="destination-card" id="excursion-city-tour-san-antonio" data-category="local">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle del City Tour de San Antonio de Arredondo">
+                        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=80" alt="Paisaje serrano de San Antonio de Arredondo" loading="lazy">
+                        <span class="photo-label">Nuestra localidad</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Martes y jueves · paseo guiado</p>
+                        <h3>City Tour San Antonio de Arredondo</h3>
+                        <p>Costanera, Vado Las Brisas, artesanías, Capilla de San Antonio y mirador del Cura Brochero.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 10:00 · Regreso 13:00</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Salida los martes y jueves. Comenzamos por el Monumento a los Héroes de Malvinas y continuamos por la costanera hasta el Vado Las Brisas.</p><p>Visitamos el Mercadito de La Posta para conocer artesanías regionales y recorremos la Ruta Provincial 14 y las iglesias de la zona.</p><p>Descendemos en la Capilla de San Antonio y finalizamos en el Mirador José Gabriel del Rosario Brochero.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario y detalles <span aria-hidden="true">→</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="City Tour San Antonio de Arredondo">💬 Consultar por WhatsApp</a>
                     </div>
                 </article>
             </div>
+        </section>
+
+        <section class="excursion-map-section section-wrap" id="mapa-excursiones" aria-labelledby="mapa-excursiones-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Córdoba · mapa de destinos</p>
+                    <h2 id="mapa-excursiones-title">Explorá las excursiones <em>en el mapa.</em></h2>
+                </div>
+                <p class="section-intro">El marcador con la C identifica a la agencia en San Antonio de Arredondo. Seleccioná un destino para ver qué vas a hacer y abrir su itinerario. Los trazos son orientativos.</p>
+            </div>
+            <div class="excursion-map-layout">
+                <div id="excursion-map" class="excursion-map" role="region" aria-label="Mapa interactivo de excursiones por Córdoba">
+                    <p class="map-status" role="status">Cargando el mapa interactivo…</p>
+                </div>
+                <nav class="map-destination-nav" aria-label="Destinos de excursiones en el mapa">
+                    <h3>Destinos disponibles</h3>
+                    <ul>
+                        <li><a href="#excursion-mina-clavero">Mina Clavero y Villa Cura Brochero</a></li>
+                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
+                        <li><a href="#excursion-tuneles-pocho">Los Túneles y Valle de Pocho</a></li>
+                        <li><a href="#excursion-villa-rosas-nono">Villa de Las Rosas y Río Nono</a></li>
+                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
+                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
+                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
+                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-dique-campo">Vuelta al Dique y Día de Campo</a></li>
+                        <li><a href="#excursion-alta-gracia">Alta Gracia</a></li>
+                        <li><a href="#excursion-capilla-monte">Capilla del Monte</a></li>
+                        <li><a href="#excursion-city-tour-san-antonio">City Tour San Antonio de Arredondo</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="map-attribution">Mapa base © Esri y sus proveedores · Ubicaciones y trazos de referencia, sujetos a confirmación.</p>
+        </section>
+
+        <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title" aria-describedby="trip-dialog-description">
+            <article class="trip-dialog-panel">
+                <button class="trip-dialog-close" type="button" aria-label="Cerrar detalle">×</button>
+                <a class="trip-dialog-image-link" id="trip-dialog-image-link" href="" target="_blank" rel="noopener noreferrer" aria-label="Abrir la imagen de destino en una pestaña nueva">
+                    <img class="trip-dialog-image" id="trip-dialog-image" src="" alt="">
+                </a>
+                <div class="trip-dialog-content">
+                    <p class="eyebrow" id="trip-dialog-region"></p>
+                    <p class="trip-dialog-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
+                    <h2 id="trip-dialog-title"></h2>
+                    <div class="trip-dialog-description" id="trip-dialog-description"></div>
+                    <p class="trip-dialog-schedule" id="trip-dialog-schedule"></p>
+                    <p class="trip-dialog-includes">Incluye traslado ida y vuelta y guía durante el recorrido. Consultá por entradas, comidas y actividades no incluidas.</p>
+                    <a class="button poster-cta trip-dialog-whatsapp" id="trip-dialog-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones">Consultar esta excursión por WhatsApp</a>
+                </div>
+            </article>
+        </dialog>
+
+        <section class="posters section-wrap" id="afiches" aria-labelledby="afiches-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Propuestas Carmesí · Legajo 17481</p>
+                    <h2 id="afiches-title">Hay un viaje para <em>cada historia.</em></h2>
+                </div>
+                <p class="section-intro">Elegí tu próxima experiencia, consultá los detalles y compartí cada propuesta.</p>
+            </div>
+            <div class="poster-grid">
+                <article class="poster-card" id="afiche-educativos">
+                <img class="poster-image" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85" alt="Estudiantes participando de una experiencia educativa en grupo" loading="lazy">
+                    <div class="poster-content">
+                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
+                        <p class="card-kicker">Aprender viajando</p>
+                        <h3>Viajes educativos</h3>
+                    <p>Salidas para aprender en el territorio, con propuestas de naturaleza, historia, ciencia y cultura productiva.</p>
+                    <p class="poster-details">Ideas de visita: Mar Chiquita · Camino Real · Caroya · Córdoba Natural. Destinos y fechas a confirmar.</p>
+                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos">CONSULTÁ AHORA</a>
+                        <div class="poster-share">
+                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes educativos">Compartir por WhatsApp</a>
+                            <a href="#contacto" data-share-facebook>Facebook</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="poster-card" id="afiche-excursiones">
+                    <img class="poster-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Paisaje de montaña junto a un lago para una excursión" loading="lazy">
+                    <div class="poster-content">
+                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
+                        <p class="card-kicker">Descubrí nuevos paisajes</p>
+                        <h3>Excursiones</h3>
+                        <p>Recorridos para disfrutar Córdoba, sus sierras y sus rincones con toda la organización resuelta.</p>
+                        <p class="poster-details">Salidas, fechas y disponibilidad a consultar</p>
+                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones">CONSULTÁ AHORA</a>
+                        <div class="poster-share">
+                            <a href="#contacto" data-share-whatsapp data-share-title="Excursiones">Compartir por WhatsApp</a>
+                            <a href="#contacto" data-share-facebook>Facebook</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="poster-card" id="afiche-nacionales">
+                    <img class="poster-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=85" alt="Montañas argentinas bajo un cielo estrellado" loading="lazy">
+                    <div class="poster-content">
+                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
+                        <p class="card-kicker">Argentina te espera</p>
+                        <h3>Viajes nacionales</h3>
+                        <p>Contanos qué lugar querés conocer y te ayudamos a consultar las opciones de viaje por Argentina.</p>
+                        <p class="poster-details">Propuestas, destinos y fechas: consultá disponibilidad.</p>
+                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales">CONSULTÁ AHORA</a>
+                        <div class="poster-share">
+                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes nacionales">Compartir por WhatsApp</a>
+                            <a href="#contacto" data-share-facebook>Facebook</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="poster-card" id="afiche-internacionales">
+                    <img class="poster-image" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Paisaje costero de un destino internacional" loading="lazy">
+                    <div class="poster-content">
+                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
+                        <p class="card-kicker">El mundo, más cerca</p>
+                        <h3>Viajes internacionales</h3>
+                        <p>Decinos cuál es tu próximo destino y consultanos por opciones para viajar fuera del país.</p>
+                        <p class="poster-details">Propuestas, destinos y fechas: consultá disponibilidad.</p>
+                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="internacionales">CONSULTÁ AHORA</a>
+                        <div class="poster-share">
+                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes internacionales">Compartir por WhatsApp</a>
+                            <a href="#contacto" data-share-facebook>Facebook</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="education section-wrap" id="viajes-educativos" aria-labelledby="education-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Viajes educativos · Carmesí Viajes</p>
+                    <h2 id="education-title">Aprender también es <em>salir a explorar.</em></h2>
+                </div>
+                <p class="section-intro">Propuestas de Córdoba con contenidos de historia, naturaleza, ciencia, ambiente y producción. Abrí cada ficha para ver el recorrido y la imagen del folleto.</p>
+            </div>
+            <div class="education-approach" aria-label="Cómo organizamos los viajes educativos">
+                <article>
+                    <h3>Diseño pedagógico</h3>
+                    <p>Comenzamos con una reunión presencial o por Meet y diseñamos la salida según los objetivos educativos y la planificación de cada institución.</p>
+                </article>
+                <article>
+                    <h3>Acompañamiento y materiales</h3>
+                    <p>Preparamos la carpeta del viaje, autorizaciones impresas y un PDF del destino para trabajar en clase. Acompañamos antes, durante y después.</p>
+                </article>
+                <article>
+                    <h3>Servicios y seguridad</h3>
+                    <p>Coordinamos transporte, turnos y servicios; el folleto contempla guías profesionales, coordinación, agua y snack. Incluye seguro al viajero y transporte habilitado y asegurado.</p>
+                </article>
+            </div>
+            <div class="education-grid">
+                <article class="destination-card education-card" id="educativo-cordoba-capital" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Córdoba Capital">
+                        <img src="img/educativos/04-cordoba-capital-foto.jpg" alt="Fachada histórica de Córdoba Capital" loading="lazy">
+                        <span class="photo-label">Ciudad · patrimonio</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Historia · cultura · naturaleza</p>
+                        <h3>Córdoba Capital</h3>
+                        <p>Un recorrido urbano para descubrir patrimonio colonial, museos, espacios culturales y propuestas de ciencia y naturaleza.</p>
+                        <p class="trip-details">Contenidos y paradas se coordinan según el grupo y la salida.</p>
+                        <div class="trip-itinerary" hidden><p>El folleto reúne alternativas de cultura y deporte, naturaleza y ciencias, e historia: Estadio Kempes, Paseo del Buen Pastor y Museo del Cuarteto; Reserva San Martín, Parque de la Biodiversidad, Museo Cielo y Tierra y Museo de Ciencias Naturales; Plaza San Martín, Manzana Jesuítica y Museo de Antropología.</p><p>La propuesta permite combinar espacios según los objetivos y el grupo. El folleto también menciona Canal 12 y Paseo Andalucía.</p><p>Consultanos para organizar el itinerario, nivel educativo, fechas y disponibilidad.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Córdoba Capital">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/04-cordoba-capital.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-punilla-san-roque" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo por Punilla y el Dique San Roque">
+                        <img src="img/educativos/05-punilla-foto.jpg" alt="Dique y paisaje serrano de Punilla" loading="lazy">
+                        <span class="photo-label">Punilla · diques</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Geografía · historia · tecnología</p>
+                        <h3>Punilla y Dique San Roque</h3>
+                        <p>Un circuito entre ciudades serranas, paisaje del dique, patrimonio local y una mirada a la historia de la energía.</p>
+                        <p class="trip-details">Recorrido educativo personalizable · Fechas a coordinar.</p>
+                        <div class="trip-itinerary" hidden><p>El folleto propone conocer Villa Carlos Paz, el Dique San Roque y la Usina Molet, además de Cosquín, la Plaza Federal, el Reloj Cucú y La Falda.</p><p>Otras paradas que aparecen son la fábrica de alfajores, el Hotel Edén, El Zapato y el Dique El Cajón. Consultanos por la opción del Tren de las Sierras.</p><p>Las paradas se seleccionan con la institución de acuerdo con el objetivo pedagógico y la disponibilidad de cada lugar.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Punilla y Dique San Roque">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/05-punilla.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-punilla-la-cumbre" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo Punilla y La Cumbre">
+                        <img src="img/educativos/06-punilla-la-cumbre-foto.jpg" alt="Monos carayá en el entorno natural de Punilla" loading="lazy">
+                        <span class="photo-label">La Cumbre · naturaleza</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Ambiente · conservación · paisaje</p>
+                        <h3>Punilla y La Cumbre</h3>
+                        <p>Una salida para acercarse a la fauna nativa, las reservas serranas y los paisajes del valle.</p>
+                        <p class="trip-details">Actividades, paradas y fechas a coordinar con la institución.</p>
+                        <div class="trip-itinerary" hidden><p>El folleto educativo incluye el Proyecto Monos Carayá, la Reserva Tatú Carreta y la Estancia El Rosario.</p><p>También propone el ascenso al Cristo. Capilla del Monte y Museo Conciencia figuran como alternativas de visita.</p><p>La elección de actividades, tiempos y paradas depende de la propuesta educativa y de la disponibilidad.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Punilla y La Cumbre">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/06-punilla-la-cumbre.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-ansenuza" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Mar Chiquita y Ansenuza">
+                        <img src="img/educativos/07-mar-chiquita-foto.jpg" alt="Edificio histórico de Miramar junto a la laguna de Mar Chiquita" loading="lazy">
+                        <span class="photo-label">Ansenuza · humedal</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Ambiente · biodiversidad · comunidad</p>
+                        <h3>Mar Chiquita y Ansenuza</h3>
+                        <p>Explorá el humedal, sus aves y la relación entre el ambiente, la historia y las comunidades de la laguna.</p>
+                        <p class="trip-details">Navegación y almuerzo opcionales · Consultar disponibilidad.</p>
+                        <div class="trip-itinerary" hidden><p>El itinerario incluye La Para, Miramar y el Hotel Viena. El folleto también menciona el criadero de nutrias.</p><p>La propuesta contempla observación de aves y un recorrido por la laguna. El almuerzo y la navegación son opcionales.</p><p>El recorrido y las actividades están sujetos a condiciones locales y se confirman con cada grupo.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Mar Chiquita y Ansenuza">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/07-mar-chiquita.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-cerro-colorado" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Cerro Colorado">
+                        <img src="img/educativos/08-cerro-colorado-foto.jpg" alt="Casa histórica de piedra y adobe en Cerro Colorado" loading="lazy">
+                        <span class="photo-label">Reserva natural y cultural</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Patrimonio · territorio · cultura</p>
+                        <h3>Cerro Colorado</h3>
+                        <p>Conocé el paisaje de la reserva y su patrimonio cultural a través de un recorrido interpretativo.</p>
+                        <p class="trip-details">Diseño del recorrido según el grupo · Fechas a consultar.</p>
+                        <div class="trip-itinerary" hidden><p>La propuesta recorre el entorno de Cerro Colorado y los Linderos, con interpretación de las pictografías y visita a la Casa Pozo.</p><p>También incluye el Museo de Atahualpa. El contenido del recorrido se personaliza según el grupo.</p><p>Consultanos por fechas, traslado, actividades, entradas y disponibilidad.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Cerro Colorado">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/08-cerro-colorado.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-caroya-jesus-maria" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Colonia Caroya y Jesús María">
+                        <img src="img/educativos/09-caroya-jesus-maria-foto.jpg" alt="Patio de la Estancia Jesuítica de Jesús María" loading="lazy">
+                        <span class="photo-label">Producción · historia</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Saberes productivos · Camino Real</p>
+                        <h3>Colonia Caroya y Jesús María</h3>
+                        <p>Conectá la historia y el patrimonio con los procesos productivos, los alimentos y la cultura de la región.</p>
+                        <p class="trip-details">Visitas y degustaciones sujetas a disponibilidad · Consultar.</p>
+                        <div class="trip-itinerary" hidden><p>La propuesta incluye conocer la producción de chacinados en Casa de Norma Londero y visitar La Caroyense o Finca Di Candi.</p><p>El recorrido puede integrar la Estancia Jesuítica, el Camino Real y la Posta de Sinsacate. El folleto menciona además opciones culturales en Jesús María.</p><p>Las visitas, degustaciones, entradas y comidas dependen de la opción elegida y deben confirmarse previamente.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Colonia Caroya y Jesús María">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/09-caroya-jesus-maria.jpg" hidden></span>
+                </article>
+                <article class="destination-card education-card" id="educativo-granjas" data-whatsapp-category="educativos">
+                    <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle de las granjas educativas">
+                        <img src="img/educativos/10-granjas-educativas-foto.jpg" alt="Estudiantes recorriendo una granja educativa" loading="lazy">
+                        <span class="photo-label">Campo · experiencias</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Naturaleza · animales · producción</p>
+                        <h3>Granjas educativas</h3>
+                        <p>Una experiencia para conocer animales, huertas y procesos sencillos de producción de alimentos.</p>
+                        <p class="trip-details">Granja y actividades a elegir según el grupo · Consultar.</p>
+                        <div class="trip-itinerary" hidden><p>El folleto ofrece visitas a Granja La Serena, Granja Virgen del Milagro y Granja Jazmín de Luna.</p><p>Las actividades acercan a los estudiantes a los animales y la vida rural, y permiten conversar sobre producción de alimentos y huertas.</p><p>La página del folleto también sugiere comparar el campo y la ciudad, y menciona el Museo Barrilete como otra posible visita.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
+                        <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Granjas educativas">💬 Consultar por WhatsApp</a>
+                    </div>
+                    <span class="education-source" data-detail-image="img/educativos/10-granjas-educativas.jpg" hidden></span>
+                </article>
+            </div>
+            <p class="education-note">Las imágenes de estas fichas provienen del folleto educativo compartido por la agencia. Las actividades, fechas y servicios se confirman al consultar.</p>
         </section>
 
         <section class="experiences" id="experiencias" aria-labelledby="experiencias-title">
@@ -123,9 +607,31 @@
                     <p>Experiencias pensadas para descubrir, aprender y disfrutar en cada etapa del camino.</p>
                 </div>
                 <div class="experience-list">
-                    <article class="experience-item"><span class="experience-number" aria-hidden="true">🌎</span><div><h3>Turismo receptivo</h3><p>Descubrí Córdoba y sus alrededores con propuestas pensadas para disfrutar cada destino.</p></div><span class="experience-symbol" aria-hidden="true">↗</span></article>
-                    <article class="experience-item"><span class="experience-number" aria-hidden="true">🗺️</span><div><h3>Viajes nacionales e internacionales</h3><p>Organizamos experiencias para que puedas conocer destinos dentro y fuera de Argentina.</p></div><span class="experience-symbol" aria-hidden="true">↗</span></article>
-                    <article class="experience-item" id="viajes-educativos"><span class="experience-number" aria-hidden="true">🎒</span><div><h3>Viajes educativos</h3><p>Propuestas educativas y recreativas pensadas para grupos y estudiantes.</p></div><span class="experience-symbol" aria-hidden="true">↗</span></article>
+                    <article class="experience-item">
+                        <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10.2c0 5.1-7 11-7 11s-7-5.9-7-11a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg></span>
+                        <div class="experience-content"><h3>Turismo receptivo</h3><p>Descubrí Córdoba y sus alrededores con propuestas para disfrutar cada destino.</p></div>
+                        <a class="experience-link" href="#contacto" data-whatsapp-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 20 11.5Z"></path><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"></path></svg>Consultar por WhatsApp</a>
+                    </article>
+                    <article class="experience-item">
+                        <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="15" rx="3"></rect><path d="M4 8h16M7 18v2m10-2v2M7 12h.01M17 12h.01M8 15h8"></path></svg></span>
+                        <div class="experience-content"><h3>Viajes nacionales</h3><p>Conocé destinos de Argentina y encontrá una propuesta a tu medida.</p></div>
+                        <a class="experience-link" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 20 11.5Z"></path><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"></path></svg>Consultar por WhatsApp</a>
+                    </article>
+                    <article class="experience-item">
+                        <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></span>
+                        <div class="experience-content"><h3>Viajes internacionales</h3><p>Descubrí nuevos destinos fuera de Argentina con apoyo para planificar cada etapa.</p></div>
+                        <a class="experience-link" href="#contacto" data-whatsapp-link data-whatsapp-category="internacionales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 20 11.5Z"></path><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"></path></svg>Consultar por WhatsApp</a>
+                    </article>
+                    <article class="experience-item">
+                        <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C9.4 4.5 5.8 4.5 3 6v13c2.8-1.5 6.4-1.5 9 0m0-12.5c2.6-2 6.2-2 9-.5v13c-2.8-1.5-6.4-1.5-9 0m0-12.5v13"></path></svg></span>
+                        <div class="experience-content"><h3>Viajes educativos</h3><p>Recorridos para aprender historia, naturaleza, ciencia y cultura en cada salida.</p></div>
+                        <a class="experience-link" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 20 11.5Z"></path><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"></path></svg>Consultar por WhatsApp</a>
+                    </article>
+                    <article class="experience-item">
+                        <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 19 7-11 4 6 2-3 5 8H3Z"></path><path d="m9 11 1.5 2"></path></svg></span>
+                        <div class="experience-content"><h3>Excursiones</h3><p>Escapadas por Córdoba para descubrir paisajes, pueblos y sabores regionales.</p></div>
+                        <a class="experience-link" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 20 11.5Z"></path><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"></path></svg>Consultar por WhatsApp</a>
+                    </article>
                 </div>
             </div>
         </section>
@@ -136,23 +642,36 @@
                 <span class="about-stamp">San Antonio<br>de Arredondo</span>
             </div>
             <div class="about-copy">
-                <p class="eyebrow">Cerca tuyo, en cada viaje</p>
+                <p class="eyebrow">Carmesí Viajes y Turismo · Legajo 17481</p>
                 <h2 id="nosotros-title">El próximo recuerdo empieza <em>acá.</em></h2>
-                <p>Carmesi Viajes es una agencia de viajes en San Antonio de Arredondo, Córdoba. Te acompañamos a planear nuevas formas de conocer y disfrutar.</p>
+                <p>Carmesí Viajes y Turismo es una agencia de viajes en San Antonio de Arredondo, Córdoba. Te acompañamos a planear nuevas formas de conocer y disfrutar.</p>
                 <p>Turismo receptivo, viajes nacionales e internacionales y propuestas educativas para compartir el camino.</p>
-                <a class="button button-dark" href="#contacto">Conocé Carmesi Viajes <span aria-hidden="true">↗</span></a>
+                <a class="button button-dark" href="#contacto">Conocé Carmesí Viajes <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
         <section class="contact-band" id="contacto" aria-labelledby="contacto-title">
             <div class="section-wrap contact-inner">
-                <p class="eyebrow">Carmesi Viajes · Legajo 17481</p>
-                <h2 id="contacto-title">Hagamos lugar<br>para <em>un nuevo viaje.</em></h2>
-                <p>San Antonio de Arredondo, Córdoba, Argentina.</p>
-                <p class="contact-services">Turismo receptivo <span>·</span> Viajes nacionales e internacionales <span>·</span> Viajes educativos</p>
-                <div class="contact-actions">
-                    <a class="button button-light" href="#contacto" data-whatsapp-link>Hablar por WhatsApp</a>
-                    <span class="instagram-handle">Instagram <strong>@carmesiviajes</strong></span>
+                <p class="eyebrow">Carmesí Viajes y Turismo</p>
+                <h2 id="contacto-title">Contactanos</h2>
+                <p class="contact-tagline">Tu próximo viaje comienza con nosotros.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg>
+                        <div><h3>Teléfonos</h3><a href="tel:+543541270735">Oficina: 3541270735</a><a href="tel:+5493541556857">Jessi: 3541556857</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.5c.3 2 2.1 3.8 4.1 4.1l1-1 2 .8-.4 1.8c-3.5.8-8.4-4.1-7.6-7.6l1.8-.4.8 2-1 .3"/></svg>
+                        <div><h3>WhatsApp</h3><a href="#contacto" data-whatsapp-link data-whatsapp-recipient="jessi">Jessi: 3541556857</a><a href="#contacto" data-whatsapp-link data-whatsapp-recipient="oficina">Oficina: 3541270735</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>
+                        <div><h3>Redes sociales</h3><a href="https://www.instagram.com/carmesiviajes/" target="_blank" rel="noopener noreferrer">Instagram · @carmesiviajes</a><a href="https://www.facebook.com/search/top/?q=Carmes%C3%AD%20viajes" target="_blank" rel="noopener noreferrer">Facebook · Carmesí viajes</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        <div><h3>Email &amp; Dirección</h3><a href="mailto:carmesivisjes@gmail.com">carmesivisjes@gmail.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=CCCA%20San%20Antonio%20de%20Arredondo%20C%C3%B3rdoba" target="_blank" rel="noopener noreferrer">CCCA - San Antonio de Arredondo, Córdoba</a></div>
+                    </div>
                 </div>
             </div>
             <div class="contact-decoration" aria-hidden="true">CV</div>
@@ -161,17 +680,17 @@
 
     <footer class="site-footer">
         <div class="footer-main section-wrap">
-            <a class="brand brand-footer" href="#inicio" aria-label="Carmesi Viajes, volver al inicio"><img class="brand-logo" src="img/carmesi-logo.svg" alt="Carmesi Viajes"></a>
-            <p><strong>Carmesi Viajes · Legajo 17481</strong><br>San Antonio de Arredondo, Córdoba, Argentina.<br>Turismo receptivo · Viajes nacionales e internacionales · Viajes educativos</p>
+            <a class="brand brand-footer" href="#inicio" aria-label="Carmesí Viajes y Turismo, volver al inicio"><img class="brand-logo" src="img/carmesi-logo.svg" alt="Carmesí Viajes y Turismo"></a>
+            <p>Carmesí Viajes y Turismo - Legajo 17481 - San Antonio de Arredondo, Córdoba</p>
             <nav class="footer-nav" aria-label="Navegación del pie">
-                <a href="#nosotros">Nosotros</a><a href="#destinos">Destinos</a><a href="#experiencias">Servicios</a><a href="#contacto">Contacto</a>
+                <a href="#nosotros">Nosotros</a><a href="#excursiones">Excursiones</a><a href="#viajes-educativos">Educativos</a><a href="#contacto">Contactanos</a>
             </nav>
         </div>
-        <div class="footer-bottom section-wrap"><span>Instagram <strong>@carmesiviajes</strong> · © <span id="current-year">2026</span> Carmesi Viajes · Legajo 17481</span><a href="#inicio">Volver arriba ↑</a></div>
     </footer>
-    <a class="whatsapp-float" href="#contacto" data-whatsapp-link aria-label="Contactar a Carmesi Viajes por WhatsApp" title="Contactar por WhatsApp">
+    <a class="whatsapp-float" href="#contacto" data-whatsapp-link aria-label="¡Hola! ¿Viajamos? Chateá por WhatsApp" title="¡Hola! ¿Viajamos? Chateá por WhatsApp">
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7a12.75 12.75 0 1 0 6.22-23.9Zm0 23.18c-1.93 0-3.82-.52-5.47-1.5l-.4-.24-3.86 1.02 1.03-3.76-.26-.4a10.42 10.42 0 1 1 8.96 4.88Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.7.16-.2.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53a9.3 9.3 0 0 1-1.72-2.14c-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.15-.7-1.7-.96-2.33-.25-.61-.51-.53-.7-.54h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.25 3.19c.16.2 2.17 3.3 5.26 4.62.74.32 1.31.52 1.76.66.74.24 1.42.2 1.95.12.6-.09 1.84-.75 2.1-1.47.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
-        <span>WhatsApp</span>
+        <span class="whatsapp-float-copy"><strong>¡Hola! ¿Viajamos?</strong><span>Chateá por WhatsApp</span></span>
     </a>
+    <div class="cursor-trail" aria-hidden="true"></div>
 </body>
 </html>
