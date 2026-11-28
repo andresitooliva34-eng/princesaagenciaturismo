@@ -75,13 +75,13 @@ button { color: inherit; font: inherit; }
 .nav-cta:hover { transform: scale(1.03); background: var(--green-dark); color: var(--white); }
 .menu-toggle { display: none; }
 
-.hero { position: relative; isolation: isolate; display: flex; min-height: max(620px, 80vh); align-items: center; overflow: hidden; background: #382426; color: var(--white); }
-.hero-video-wrapper { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.hero-image, .hero-video, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero { position: relative; isolation: isolate; display: flex; width: 100%; min-height: 85vh; align-items: center; overflow: hidden; background: #382426; color: var(--white); }
+.hero-video-container { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.hero-image, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-image { z-index: 0; object-fit: cover; object-position: center 54%; }
-.hero-video { display: block; z-index: 1; object-fit: cover; object-position: center center; }
-.hero-shade { z-index: 2; background: linear-gradient(to bottom, rgba(0, 0, 0, .4), rgba(0, 0, 0, .76)); }
-.hero-content { position: relative; z-index: 3; width: min(1160px, calc(100% - 96px)); margin: 0 auto; padding: 88px 0 112px; animation: rise-in .7s ease both; }
+.hero-bg-video { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.hero-overlay { z-index: 2; background: rgba(0, 0, 0, .45); }
+.hero-content { position: relative; z-index: 3; width: 100%; max-width: 1160px; margin: 0 auto; padding: 88px 0 112px; animation: rise-in .7s ease both; }
 .eyebrow { margin: 0 0 19px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
 .hero-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--white); text-shadow: 0 2px 3px rgba(0, 0, 0, .5); }
 .hero-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
@@ -351,7 +351,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .nav-dropdown-menu { position: static; width: auto; max-width: none; max-height: none; overflow: visible; margin: 8px 0; padding: 4px 8px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: 0 8px 18px rgba(40,34,33,.08); }
     .nav-dropdown-menu a { padding: 10px; font-size: 13px; }
     .nav-cta { justify-content: space-between; margin-top: 13px; }
-    .hero { min-height: max(610px, 80vh); align-items: flex-end; }
+    .hero { min-height: max(610px, 85vh); align-items: flex-end; }
     .hero-image { object-position: 57% center; }
     .hero-content { padding: 0 0 135px; }
     .hero-actions { align-items: flex-start; }
