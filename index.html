@@ -15,6 +15,36 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="page-aurora" aria-hidden="true">
+        <span class="page-aurora-blob page-aurora-wine"></span>
+        <span class="page-aurora-blob page-aurora-forest"></span>
+        <span class="page-aurora-blob page-aurora-sand"></span>
+        <svg class="page-landscape" viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="mountain-wine" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7A1626" stop-opacity=".16"></stop>
+                    <stop offset="1" stop-color="#7A1626" stop-opacity=".04"></stop>
+                </linearGradient>
+                <linearGradient id="mountain-forest" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1E462E" stop-opacity=".16"></stop>
+                    <stop offset="1" stop-color="#1E462E" stop-opacity=".05"></stop>
+                </linearGradient>
+            </defs>
+            <g class="landscape-ridge landscape-ridge-far">
+                <path d="M0 548C115 506 165 405 260 414c88 8 126-88 221-72 92 16 132 108 220 86 82-21 118-99 198-76 76 22 107-71 194-45 95 29 203 112 347 55v538H0Z" fill="url(#mountain-wine)"></path>
+                <path d="M0 548C115 506 165 405 260 414c88 8 126-88 221-72 92 16 132 108 220 86 82-21 118-99 198-76 76 22 107-71 194-45 95 29 203 112 347 55" fill="none" stroke="#7A1626" stroke-opacity=".22" stroke-width="3"></path>
+            </g>
+            <g class="landscape-ridge landscape-ridge-near">
+                <path d="M0 604c137-74 210-37 317-99 93-54 161-30 245 18 115 66 193-62 298-43 110 20 133 94 247 51 115-43 208 1 333-51v420H0Z" fill="url(#mountain-forest)"></path>
+                <path d="M0 604c137-74 210-37 317-99 93-54 161-30 245 18 115 66 193-62 298-43 110 20 133 94 247 51 115-43 208 1 333-51" fill="none" stroke="#1E462E" stroke-opacity=".2" stroke-width="3"></path>
+            </g>
+            <g class="landscape-river">
+                <path d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#1E462E" stroke-opacity=".24" stroke-width="46" stroke-linecap="round"></path>
+                <path d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#6E9F91" stroke-opacity=".68" stroke-width="30" stroke-linecap="round"></path>
+                <path class="landscape-river-current" d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#F5EFE6" stroke-opacity=".92" stroke-width="4" stroke-linecap="round"></path>
+            </g>
+        </svg>
+    </div>
     <header class="site-header">
         <a class="brand" href="#inicio" aria-label="Carmesí Viajes y Turismo, inicio">
             <img class="brand-logo" src="img/carmesi-logo.svg" alt="Carmesí Viajes y Turismo">
