@@ -9,10 +9,18 @@ const tripDialogImageLink = document.querySelector("#trip-dialog-image-link");
 const tripDialogImage = document.querySelector("#trip-dialog-image");
 const tripDialogRegion = document.querySelector("#trip-dialog-region");
 const tripDialogTitle = document.querySelector("#trip-dialog-title");
-const tripDialogDescription = document.querySelector("#trip-dialog-description");
-const tripDialogSchedule = document.querySelector("#trip-dialog-schedule");
-const tripDialogIncludes = document.querySelector(".trip-dialog-includes");
+const tripDialogOverviewSection = document.querySelector("#trip-dialog-overview-section");
+const tripDialogOverviewTitle = document.querySelector("#trip-dialog-overview-title");
+const tripDialogOverview = document.querySelector("#trip-dialog-overview");
+const tripDialogItinerarySection = document.querySelector("#trip-dialog-itinerary-section");
+const tripDialogItineraryTitle = document.querySelector("#trip-dialog-itinerary-title");
+const tripDialogTimeline = document.querySelector("#trip-dialog-timeline");
+const tripDialogServicesSection = document.querySelector("#trip-dialog-services-section");
+const tripDialogIncludes = document.querySelector("#trip-dialog-includes");
+const tripDialogExcludes = document.querySelector("#trip-dialog-excludes");
+const tripDialogServiceNotes = document.querySelector("#trip-dialog-service-notes");
 const tripDialogWhatsapp = document.querySelector("#trip-dialog-whatsapp");
+const tripDialogWhatsappLabel = document.querySelector("#trip-dialog-whatsapp-label");
 const excursionMapElement = document.querySelector("#excursion-map");
 const mapDestinationNav = document.querySelector(".map-destination-nav");
 const whatsappFloatIcon = document.querySelector(".whatsapp-float svg");
@@ -72,13 +80,246 @@ document.querySelectorAll(".destination-card [data-map-route]").forEach((link) =
 	link.setAttribute("aria-label", `Ver ruta de ${destination} en Google Maps`);
 });
 
+const createTripIcon = (name) => {
+	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+	svg.classList.add("trip-dialog-icon");
+	svg.setAttribute("aria-hidden", "true");
+	svg.setAttribute("focusable", "false");
+	svg.setAttribute("viewBox", "0 0 24 24");
+	use.setAttribute("href", `#trip-icon-${name}`);
+	svg.append(use);
+	return svg;
+};
+
+const appendOverviewItem = (label, value, icon) => {
+	const item = document.createElement("li");
+	const iconElement = createTripIcon(icon);
+	const copy = document.createElement("span");
+	const labelElement = document.createElement("span");
+	const valueElement = document.createElement("strong");
+	item.className = "trip-dialog-overview-item";
+	copy.className = "trip-dialog-overview-copy";
+	labelElement.className = "trip-dialog-overview-label";
+	valueElement.className = "trip-dialog-overview-value";
+	labelElement.textContent = label;
+	valueElement.textContent = value;
+	copy.append(labelElement, valueElement);
+	item.append(iconElement, copy);
+	tripDialogOverview.append(item);
+};
+
+const parseTripTimes = (detailsText) => {
+	const departure = detailsText.match(/Salida\s*(\d{1,2}:\d{2})/i);
+	const returnTime = detailsText.match(/Regreso\s*(\d{1,2}:\d{2})(\s*aprox(?:imadamente)?\.?)?/i);
+	return { departure, returnTime };
+};
+
+const getDuration = (departure, returnTime) => {
+	if (!departure || !returnTime) {
+		return "";
+	}
+	const toMinutes = (time) => {
+		const [hours, minutes] = time.split(":").map(Number);
+		return hours * 60 + minutes;
+	};
+	const totalMinutes = (toMinutes(returnTime[1]) - toMinutes(departure[1]) + 1440) % 1440;
+	if (!totalMinutes) {
+		return "";
+	}
+	const hours = Math.floor(totalMinutes / 60);
+	const minutes = totalMinutes % 60;
+	return `${hours ? `${hours} h` : ""}${minutes ? `${hours ? " " : ""}${minutes} min` : ""}`;
+};
+
+const renderTripOverview = (title, detailsText, isEducational) => {
+	tripDialogOverview.replaceChildren();
+	tripDialogOverviewTitle.textContent = isEducational ? "Datos de la propuesta" : "Datos de la salida";
+	appendOverviewItem("Destino", title, "pin");
+	if (isEducational) {
+		if (detailsText) {
+			appendOverviewItem("Organización", detailsText, "info");
+		}
+		tripDialogOverviewSection.hidden = tripDialogOverview.childElementCount === 0;
+		return { departure: null, returnTime: null };
+	}
+	const { departure, returnTime } = parseTripTimes(detailsText);
+	if (departure) {
+		appendOverviewItem("Salida", `${departure[1]} hs`, "clock");
+	}
+	if (returnTime) {
+		appendOverviewItem("Regreso", `${returnTime[1]} hs${returnTime[2] ? " · aprox." : ""}`, "clock");
+	}
+	const duration = getDuration(departure, returnTime);
+	if (duration) {
+		appendOverviewItem("Duración calculada", duration, "clock");
+	}
+	tripDialogOverviewSection.hidden = tripDialogOverview.childElementCount === 0;
+	return { departure, returnTime };
+};
+
+const getItineraryTiming = (text) => {
+	const exactTime = text.match(/\d{1,2}:\d{2}(?:\s*hs?)?/i);
+	if (exactTime) {
+		return exactTime[0];
+	}
+	const timeOfDay = text.match(/durante la mañana|por la mañana|al mediodía|durante la tarde|por la tarde|a la tarde|durante la noche|por la noche/i);
+	return timeOfDay ? timeOfDay[0] : "Horario no especificado";
+};
+
+const getItineraryTitle = (text, isEducational) => {
+	if (isEducational) {
+		if (/alternativas?|opciones?|figuran|opcional/i.test(text)) {
+			return "Alternativas del folleto";
+		}
+		if (/consult|fechas?|disponibilidad|coordina|confirm/i.test(text)) {
+			return "A coordinar";
+		}
+		if (/objetivos?|combinar|elección|personaliza/i.test(text)) {
+			return "Diseño de la propuesta";
+		}
+		if (/visita|visit|recorre|recorrido|conocer|propone|contempla|ofrece/i.test(text)) {
+			return "Visitas y contenidos";
+		}
+		return "Propuesta";
+	}
+	if (/tiempo libre/i.test(text)) {
+		return "Tiempo libre";
+	}
+	if (/almuerz/i.test(text)) {
+		return "Almuerzo";
+	}
+	if (/parada/i.test(text)) {
+		return "Parada";
+	}
+	if (/visit|visita|conocer/i.test(text)) {
+		return "Visita";
+	}
+	if (/finalizamos|finaliza|termina/i.test(text)) {
+		return "Cierre del recorrido";
+	}
+	if (/recorri|recorrido|viajamos|continuamos|seguimos/i.test(text)) {
+		return "Recorrido";
+	}
+	return "Actividad";
+};
+
+const appendTimelineItem = (time, title, description, isEndpoint = false) => {
+	const item = document.createElement("li");
+	const timeElement = document.createElement("span");
+	const marker = document.createElement("span");
+	const copy = document.createElement("div");
+	const heading = document.createElement("h4");
+	const paragraph = document.createElement("p");
+	item.className = `trip-dialog-timeline-item${isEndpoint ? " is-endpoint" : ""}`;
+	timeElement.className = "trip-dialog-timeline-time";
+	marker.className = "trip-dialog-timeline-marker";
+	marker.setAttribute("aria-hidden", "true");
+	copy.className = "trip-dialog-timeline-copy";
+	timeElement.textContent = time;
+	heading.textContent = title;
+	paragraph.textContent = description;
+	copy.append(heading, paragraph);
+	item.append(timeElement, marker, copy);
+	tripDialogTimeline.append(item);
+};
+
+const renderTripTimeline = (itinerary, times, isEducational) => {
+	tripDialogTimeline.replaceChildren();
+	tripDialogItineraryTitle.textContent = isEducational ? "Propuestas del folleto" : "Itinerario";
+	if (times.departure) {
+		appendTimelineItem(`${times.departure[1]} hs`, "Salida", `Horario de salida informado: ${times.departure[1]}.`, true);
+	}
+	const paragraphs = itinerary ? [...itinerary.querySelectorAll("p")] : [];
+	paragraphs.forEach((paragraph) => {
+		const text = paragraph.textContent.trim();
+		if (text) {
+			appendTimelineItem(isEducational ? "A coordinar" : getItineraryTiming(text), getItineraryTitle(text, isEducational), text);
+		}
+	});
+	if (times.returnTime) {
+		const returnLabel = `${times.returnTime[1]} hs${times.returnTime[2] ? " · aprox." : ""}`;
+		appendTimelineItem(returnLabel, "Regreso", `Horario de regreso informado: ${returnLabel}`, true);
+	}
+	tripDialogItinerarySection.hidden = tripDialogTimeline.childElementCount === 0;
+};
+
+const parseServices = (card, tripDetails, includeItineraryServices) => {
+	const serviceRows = tripDetails ? [...tripDetails.querySelectorAll(".trip-details-row")] : [];
+	const serviceText = serviceRows.length > 1
+		? serviceRows.slice(1).map((row) => row.textContent.trim()).join(" · ")
+		: tripDetails?.textContent.trim() || "";
+	const included = [];
+	const excluded = [];
+	const notes = [];
+	const addUnique = (list, value) => {
+		const normalized = value.toLocaleLowerCase().replace(/[.,;:!?]/g, "").trim();
+		if (value && !list.some((item) => item.toLocaleLowerCase().replace(/[.,;:!?]/g, "").trim() === normalized)) {
+			list.push(value);
+		}
+	};
+	const classifyService = (text, includeServices = true) => {
+		const segment = text.trim();
+		if (!segment) {
+			return;
+		}
+		if (/no\s+(?:(?:est[aá]|est[aá]n)\s+)?incluid[oa]s?|no\s+se\s+incluye/i.test(segment)) {
+			addUnique(excluded, segment);
+		} else if (includeServices && /incluid[oa]s?|incluye(?:n)?/i.test(segment)) {
+			addUnique(included, segment);
+		} else if (includeServices && /opcional|consult[aá]|sujeto|sujeta/i.test(segment)) {
+			addUnique(notes, segment);
+		}
+	};
+	serviceText.split(/[.;·]/).forEach((segment) => classifyService(segment));
+	if (!excluded.length && includeItineraryServices) {
+		const itinerary = card.querySelector(".trip-itinerary");
+		if (itinerary) {
+			[...itinerary.querySelectorAll("p")].forEach((paragraph) => {
+				paragraph.textContent.split(/[.;·]/).forEach((segment) => classifyService(segment, false));
+			});
+		}
+	}
+	return { included, excluded, notes };
+};
+
+const renderServiceList = (list, services, iconName, fallback) => {
+	list.replaceChildren();
+	const items = services.length ? services : [fallback];
+	items.forEach((service) => {
+		const item = document.createElement("li");
+		const text = document.createElement("span");
+		item.className = `trip-dialog-service-item${services.length ? "" : " is-unreported"}`;
+		text.textContent = service;
+		item.append(createTripIcon(services.length ? iconName : "info"), text);
+		list.append(item);
+	});
+};
+
+const renderTripServices = (card, tripDetails, isEducational) => {
+	const services = parseServices(card, tripDetails, !isEducational);
+	const fallback = isEducational
+		? "No detallado en esta propuesta."
+		: "No especificado en la información disponible.";
+	renderServiceList(tripDialogIncludes, services.included, "check", fallback);
+	renderServiceList(tripDialogExcludes, services.excluded, "cross", fallback);
+	tripDialogServiceNotes.replaceChildren();
+	tripDialogServiceNotes.hidden = services.notes.length === 0;
+	if (services.notes.length) {
+		const label = document.createElement("strong");
+		const text = document.createElement("span");
+		label.textContent = "A tener en cuenta";
+		text.textContent = services.notes.join(" · ");
+		tripDialogServiceNotes.append(label, text);
+	}
+	tripDialogServicesSection.hidden = false;
+};
+
 const openTripDialog = (card) => {
 	const title = card.querySelector("h3").textContent.trim();
 	const image = card.querySelector(".destination-photo img");
 	const itinerary = card.querySelector(".trip-itinerary");
-	const description = itinerary
-		? [...itinerary.querySelectorAll("p")].map((paragraph) => paragraph.textContent.trim())
-		: [card.querySelector(".destination-info > p:not(.card-kicker):not(.trip-details)").textContent.trim()];
+	const isEducational = card.dataset.whatsappCategory === "educativos";
 
 	tripDialogImage.src = image.currentSrc || image.src;
 	const fullPageImage = card.querySelector(".education-source")?.dataset.detailImage;
@@ -88,23 +329,21 @@ const openTripDialog = (card) => {
 	tripDialogImage.alt = image.alt;
 	tripDialogRegion.textContent = card.querySelector(".card-kicker").textContent.trim();
 	tripDialogTitle.textContent = title;
-	tripDialogDescription.replaceChildren(...description.map((text) => {
-		const paragraph = document.createElement("p");
-		paragraph.textContent = text;
-		return paragraph;
-	}));
-	tripDialogSchedule.textContent = card.querySelector(".trip-details").textContent.trim();
+	const tripDetails = card.querySelector(".trip-details");
+	tripDialogOverviewSection.hidden = true;
+	tripDialogItinerarySection.hidden = true;
+	tripDialogServicesSection.hidden = true;
+	const detailsText = tripDetails?.textContent.trim() || "";
+	const times = renderTripOverview(title, detailsText, isEducational);
+	renderTripTimeline(itinerary, times, isEducational);
+	renderTripServices(card, tripDetails, isEducational);
 	tripDialogWhatsapp.dataset.whatsappCategory = card.dataset.whatsappCategory || "excursiones";
 	tripDialogWhatsapp.dataset.whatsappDestination = title;
-	const isEducational = card.dataset.whatsappCategory === "educativos";
 	tripDialog.classList.toggle("is-educational", isEducational);
-	tripDialogWhatsapp.textContent = isEducational
-		? "CONSULTAR ESTE VIAJE EDUCATIVO POR WHATSAPP"
-		: "CONSULTAR ESTA EXCURSIÓN POR WHATSAPP";
-	tripDialogIncludes.textContent = isEducational
-		? "Los recorridos y actividades se organizan según cada grupo. Consultá nivel educativo, fechas, traslados, entradas y servicios disponibles."
-		: "Incluye traslado ida y vuelta y guía durante el recorrido. Consultá por entradas, comidas y actividades no incluidas.";
+	tripDialog.setAttribute("aria-describedby", "trip-dialog-overview");
+	tripDialogWhatsappLabel.textContent = "CONSULTAR DISPONIBILIDAD Y PRECIOS";
 	setWhatsappLink(tripDialogWhatsapp);
+	tripDialog.classList.remove("is-closing");
 	tripDialog.showModal();
 };
 
@@ -368,39 +607,41 @@ if (!window.L) {
 	});
 }
 
-tripDialogClose.addEventListener("click", () => tripDialog.close());
+const closeTripDialog = () => {
+	if (!tripDialog.open || tripDialog.classList.contains("is-closing")) {
+		return;
+	}
+	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		tripDialog.close();
+		return;
+	}
+	tripDialog.classList.add("is-closing");
+	const finishClosing = (event) => {
+		if (event.target !== tripDialog || event.animationName !== "trip-dialog-exit") {
+			return;
+		}
+		tripDialog.removeEventListener("animationend", finishClosing);
+		tripDialog.classList.remove("is-closing");
+		tripDialog.close();
+	};
+	tripDialog.addEventListener("animationend", finishClosing);
+};
+
+tripDialogClose.addEventListener("click", closeTripDialog);
 tripDialog.addEventListener("cancel", (event) => {
 	event.preventDefault();
-	tripDialog.close();
+	closeTripDialog();
 });
 document.addEventListener("keydown", (event) => {
 	if (event.key === "Escape" && tripDialog.open) {
 		event.preventDefault();
-		tripDialog.close();
+		closeTripDialog();
 	}
 });
 tripDialog.addEventListener("click", (event) => {
 	if (event.target === tripDialog) {
-		tripDialog.close();
+		closeTripDialog();
 	}
-});
-
-const pageUrl = new URL(window.location.href);
-pageUrl.hash = "";
-const shareUrl = pageUrl.toString();
-
-document.querySelectorAll("[data-share-whatsapp]").forEach((link) => {
-	const title = link.dataset.shareTitle;
-	const message = `Compartimos esta propuesta de ${title} de Carmesí Viajes y Turismo: ${shareUrl}`;
-	link.href = `https://wa.me/?${new URLSearchParams({ text: message }).toString()}`;
-	link.target = "_blank";
-	link.rel = "noopener noreferrer";
-});
-
-document.querySelectorAll("[data-share-facebook]").forEach((link) => {
-	link.href = `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: shareUrl }).toString()}`;
-	link.target = "_blank";
-	link.rel = "noopener noreferrer";
 });
 
 menuToggle.addEventListener("click", () => {

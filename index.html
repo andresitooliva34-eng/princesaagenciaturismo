@@ -166,7 +166,7 @@
                         </div>
                         <div class="experience-card-content">
                             <p class="experience-tag">Argentina te espera</p>
-                            <h3>Viajes nacionales</h3>
+                            <h3 id="afiche-nacionales">Viajes nacionales</h3>
                             <p class="experience-description">Recorré el país y encontrá propuestas para conocer sus paisajes y culturas.</p>
                             <p class="experience-details">Salidas grupales · Consultá destinos y fechas.</p>
                             <div class="experience-actions">
@@ -182,7 +182,7 @@
                         </div>
                         <div class="experience-card-content">
                             <p class="experience-tag">El mundo, más cerca</p>
-                            <h3>Viajes internacionales</h3>
+                            <h3 id="afiche-internacionales">Viajes internacionales</h3>
                             <p class="experience-description">Planificá una experiencia fuera del país con acompañamiento en cada etapa.</p>
                             <p class="experience-details">Destinos, fechas y opciones a consultar.</p>
                             <div class="experience-actions">
@@ -525,7 +525,7 @@
             <p class="map-attribution">Mapa base © Esri y sus proveedores · Ubicaciones y trazos de referencia, sujetos a confirmación.</p>
         </section>
 
-        <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title" aria-describedby="trip-dialog-description">
+        <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title" aria-describedby="trip-dialog-overview">
             <article class="trip-dialog-panel">
                 <button class="trip-dialog-close" type="button" aria-label="Cerrar detalle">×</button>
                 <a class="trip-dialog-image-link" id="trip-dialog-image-link" href="" target="_blank" rel="noopener noreferrer" aria-label="Abrir la imagen de destino en una pestaña nueva">
@@ -535,85 +535,39 @@
                     <p class="eyebrow" id="trip-dialog-region"></p>
                     <p class="trip-dialog-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
                     <h2 id="trip-dialog-title"></h2>
-                    <div class="trip-dialog-description" id="trip-dialog-description"></div>
-                    <p class="trip-dialog-schedule" id="trip-dialog-schedule"></p>
-                    <p class="trip-dialog-includes">Incluye traslado ida y vuelta y guía durante el recorrido. Consultá por entradas, comidas y actividades no incluidas.</p>
-                    <a class="button poster-cta trip-dialog-whatsapp" id="trip-dialog-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones">Consultar esta excursión por WhatsApp</a>
+                    <section class="trip-dialog-overview-section" id="trip-dialog-overview-section" aria-labelledby="trip-dialog-overview-title" hidden>
+                        <h3 class="trip-dialog-section-title" id="trip-dialog-overview-title">Datos de la salida</h3>
+                        <ul class="trip-dialog-overview" id="trip-dialog-overview"></ul>
+                    </section>
+                    <section class="trip-dialog-itinerary-section" id="trip-dialog-itinerary-section" aria-labelledby="trip-dialog-itinerary-title" hidden>
+                        <h3 class="trip-dialog-section-title" id="trip-dialog-itinerary-title">Itinerario</h3>
+                        <ol class="trip-dialog-timeline" id="trip-dialog-timeline"></ol>
+                    </section>
+                    <section class="trip-dialog-services-section" id="trip-dialog-services-section" aria-label="Servicios del viaje" hidden>
+                        <div class="trip-dialog-services-column">
+                            <h3 class="trip-dialog-section-title">Incluye</h3>
+                            <ul class="trip-dialog-service-list" id="trip-dialog-includes"></ul>
+                        </div>
+                        <div class="trip-dialog-services-column">
+                            <h3 class="trip-dialog-section-title">No incluye</h3>
+                            <ul class="trip-dialog-service-list" id="trip-dialog-excludes"></ul>
+                        </div>
+                        <p class="trip-dialog-service-notes" id="trip-dialog-service-notes" hidden></p>
+                    </section>
+                    <a class="button poster-cta trip-dialog-whatsapp" id="trip-dialog-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones">
+                        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7a12.75 12.75 0 1 0 6.22-23.9Zm0 23.18c-1.93 0-3.82-.52-5.47-1.5l-.4-.24-3.86 1.02 1.03-3.76-.26-.4a10.42 10.42 0 1 1 8.96 4.88Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.7.16-.2.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53a9.3 9.3 0 0 1-1.72-2.14c-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.15-.7-1.7-.96-2.33-.25-.61-.51-.53-.7-.54h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.25 3.19c.16.2 2.17 3.3 5.26 4.62.74.32 1.31.52 1.76.66.74.24 1.42.2 1.95.12.6-.09 1.84-.75 2.1-1.47.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
+                        <span id="trip-dialog-whatsapp-label">CONSULTAR DISPONIBILIDAD Y PRECIOS</span>
+                    </a>
                 </div>
             </article>
+            <svg class="trip-dialog-icon-library" aria-hidden="true" focusable="false">
+                <symbol id="trip-icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+                <symbol id="trip-icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+                <symbol id="trip-icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></symbol>
+                <symbol id="trip-icon-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6m0-6-6 6"></path></symbol>
+                <symbol id="trip-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></symbol>
+            </svg>
         </dialog>
-
-        <section class="posters section-wrap" id="afiches" aria-labelledby="afiches-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Propuestas Carmesí · Legajo 17481</p>
-                    <h2 id="afiches-title">Hay un viaje para <em>cada historia.</em></h2>
-                </div>
-                <p class="section-intro">Elegí tu próxima experiencia, consultá los detalles y compartí cada propuesta.</p>
-            </div>
-            <div class="poster-grid">
-                <article class="poster-card" id="afiche-educativos">
-                <img class="poster-image" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85" alt="Estudiantes participando de una experiencia educativa en grupo" loading="lazy">
-                    <div class="poster-content">
-                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
-                        <p class="card-kicker">Aprender viajando</p>
-                        <h3>Viajes educativos</h3>
-                    <p>Salidas para aprender en el territorio, con propuestas de naturaleza, historia, ciencia y cultura productiva.</p>
-                    <p class="poster-details">Ideas de visita: Mar Chiquita · Camino Real · Caroya · Córdoba Natural. Destinos y fechas a confirmar.</p>
-                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos">CONSULTÁ AHORA</a>
-                        <div class="poster-share">
-                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes educativos">Compartir por WhatsApp</a>
-                            <a href="#contacto" data-share-facebook>Facebook</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="poster-card" id="afiche-excursiones">
-                    <img class="poster-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Paisaje de montaña junto a un lago para una excursión" loading="lazy">
-                    <div class="poster-content">
-                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
-                        <p class="card-kicker">Descubrí nuevos paisajes</p>
-                        <h3>Excursiones</h3>
-                        <p>Recorridos para disfrutar Córdoba, sus sierras y sus rincones con toda la organización resuelta.</p>
-                        <p class="poster-details">Salidas, fechas y disponibilidad a consultar</p>
-                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones">CONSULTÁ AHORA</a>
-                        <div class="poster-share">
-                            <a href="#contacto" data-share-whatsapp data-share-title="Excursiones">Compartir por WhatsApp</a>
-                            <a href="#contacto" data-share-facebook>Facebook</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="poster-card" id="afiche-nacionales">
-                    <img class="poster-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=85" alt="Montañas argentinas bajo un cielo estrellado" loading="lazy">
-                    <div class="poster-content">
-                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
-                        <p class="card-kicker">Argentina te espera</p>
-                        <h3>Viajes nacionales</h3>
-                        <p>Contanos qué lugar querés conocer y te ayudamos a consultar las opciones de viaje por Argentina.</p>
-                        <p class="poster-details">Propuestas, destinos y fechas: consultá disponibilidad.</p>
-                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales">CONSULTÁ AHORA</a>
-                        <div class="poster-share">
-                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes nacionales">Compartir por WhatsApp</a>
-                            <a href="#contacto" data-share-facebook>Facebook</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="poster-card" id="afiche-internacionales">
-                    <img class="poster-image" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1100&q=85" alt="Paisaje costero de un destino internacional" loading="lazy">
-                    <div class="poster-content">
-                        <p class="poster-brand">Carmesí Viajes y Turismo <span>· Legajo 17481</span></p>
-                        <p class="card-kicker">El mundo, más cerca</p>
-                        <h3>Viajes internacionales</h3>
-                        <p>Decinos cuál es tu próximo destino y consultanos por opciones para viajar fuera del país.</p>
-                        <p class="poster-details">Propuestas, destinos y fechas: consultá disponibilidad.</p>
-                        <a class="button poster-cta" href="#contacto" data-whatsapp-link data-whatsapp-category="internacionales">CONSULTÁ AHORA</a>
-                        <div class="poster-share">
-                            <a href="#contacto" data-share-whatsapp data-share-title="Viajes internacionales">Compartir por WhatsApp</a>
-                            <a href="#contacto" data-share-facebook>Facebook</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
 
         <section class="education section-wrap" id="viajes-educativos" aria-labelledby="education-title">
             <div class="section-heading">
