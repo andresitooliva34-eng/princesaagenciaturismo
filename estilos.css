@@ -618,8 +618,8 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 }
 .experience-actions a:focus-visible { outline-color: #F5DDBB; outline-offset: 4px; }
 
-/* Excursiones: la información actual vive en el reverso, sin alterar los itinerarios. */
-#excursiones .destination-card.has-flip-card {
+/* Excursiones y viajes educativos: se conserva la información en el reverso. */
+.destination-card.has-flip-card {
     display: block;
     min-height: 540px;
     overflow: visible;
@@ -628,7 +628,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     box-shadow: none;
     perspective: 1400px;
 }
-#excursiones .destination-card.has-flip-card:hover {
+.destination-card.has-flip-card:hover {
     z-index: 10;
     transform: none;
     border-color: transparent;
@@ -646,7 +646,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     box-shadow: 0 10px 28px rgba(40,25,24,.13);
 }
 .destination-card.is-flipped .destination-card-flipper { transform: rotateY(180deg); }
-.destination-card-front, #excursiones .destination-card.has-flip-card .destination-info {
+.destination-card-front, .destination-card.has-flip-card .destination-info {
     position: relative;
     grid-area: 1 / 1;
     min-width: 0;
@@ -663,7 +663,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     isolation: isolate;
     background: var(--green-dark);
 }
-#excursiones .destination-card.has-flip-card .destination-photo {
+.destination-card.has-flip-card .destination-photo {
     position: relative;
     inset: auto;
     flex: 0 0 auto;
@@ -672,19 +672,19 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     aspect-ratio: 1.8;
     background: #c6d2c4;
 }
-#excursiones .destination-card.has-flip-card .destination-photo::after {
+.destination-card.has-flip-card .destination-photo::after {
     inset: auto 0 0;
     height: 20%;
     background: linear-gradient(0deg, rgba(18,20,19,.24), transparent);
 }
-#excursiones .destination-card.has-flip-card .destination-photo img {
+.destination-card.has-flip-card .destination-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     transition: none;
 }
-#excursiones .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
+.destination-card.has-flip-card:hover .destination-photo img { transform: none; }
 .destination-card-front-copy {
     position: relative;
     inset: auto;
@@ -725,7 +725,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 }
 .destination-flip-trigger:hover, .destination-flip-back:hover { background: rgba(84,16,27,.72); transform: translateY(-1px); }
 .destination-flip-trigger:focus-visible, .destination-flip-back:focus-visible { outline: 3px solid #E6C79C; outline-offset: 3px; }
-#excursiones .destination-card.has-flip-card .destination-info {
+.destination-card.has-flip-card .destination-info {
     height: 100%;
     flex-direction: column;
     padding: 20px 18px 18px;
@@ -733,7 +733,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     background-color: var(--paper);
     background-image:
         linear-gradient(180deg, rgba(84,16,27,.18) 0%, rgba(245,239,230,.94) 70%, var(--paper) 100%),
-        var(--excursion-photo);
+        var(--card-photo);
     background-position: top center;
     background-repeat: no-repeat;
     background-size: 100% 190px, 100% 190px;
@@ -743,18 +743,18 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 }
 .destination-flip-back { align-self: flex-start; margin-bottom: 17px; border-color: rgba(122,22,38,.3); background: rgba(255,255,255,.84); color: var(--green-dark); }
 .destination-flip-back:hover { background: #fff; }
-#excursiones .destination-card.has-flip-card .destination-info h3 { font-size: 18px; line-height: 1.25; }
-#excursiones .destination-card.has-flip-card .destination-info > p:not(.card-kicker) { font-size: 11px; line-height: 1.55; }
-#excursiones .destination-card.has-flip-card .destination-info > .trip-details {
+.destination-card.has-flip-card .destination-info h3 { font-size: 18px; line-height: 1.25; }
+.destination-card.has-flip-card .destination-info > p:not(.card-kicker) { font-size: 11px; line-height: 1.55; }
+.destination-card.has-flip-card .destination-info > .trip-details {
     margin-top: 0;
     padding: 9px;
     background: rgba(255,255,255,.72);
     font-size: 9px;
 }
-#excursiones .destination-card.has-flip-card .trip-detail-button { margin-bottom: 12px; }
-#excursiones .destination-card.has-flip-card .card-actions { margin-top: auto; }
-#excursiones .destination-card.has-flip-card a:focus-visible,
-#excursiones .destination-card.has-flip-card button:focus-visible { outline-color: #7A1626; outline-offset: 3px; }
+.destination-card.has-flip-card .trip-detail-button { margin-bottom: 12px; }
+.destination-card.has-flip-card .card-actions { margin-top: auto; }
+.destination-card.has-flip-card a:focus-visible,
+.destination-card.has-flip-card button:focus-visible { outline-color: #7A1626; outline-offset: 3px; }
 
 @media (max-width: 1000px) {
     .experience-card { height: 420px; }
@@ -767,10 +767,10 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .experience-card-content { padding: 22px 16px 16px; }
     .experience-card h3 { font-size: 18px; }
     .experience-description { font-size: 11px; }
-    #excursiones .destination-card.has-flip-card, .destination-card-flipper,
-    .destination-card-front, #excursiones .destination-card.has-flip-card .destination-info { min-height: 520px; }
-    #excursiones .destination-card.has-flip-card .destination-info { padding: 17px 15px 18px; }
-    #excursiones .destination-card.has-flip-card .card-actions { margin: 22px 0 0; }
+    .destination-card.has-flip-card, .destination-card-flipper,
+    .destination-card-front, .destination-card.has-flip-card .destination-info { min-height: 520px; }
+    .destination-card.has-flip-card .destination-info { padding: 17px 15px 18px; }
+    .destination-card.has-flip-card .card-actions { margin: 22px 0 0; }
     .destination-card-front-copy { padding: 18px 17px; }
 }
 
@@ -785,5 +785,5 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 @media (hover: none) {
     .experience-card:hover { transform: none; }
     .experience-card:hover .experience-photo img { transform: none; }
-    #excursiones .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
+    .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
 }

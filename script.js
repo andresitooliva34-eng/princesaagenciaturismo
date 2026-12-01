@@ -3,6 +3,7 @@ const mainNav = document.querySelector(".main-nav");
 const navDropdowns = [...mainNav.querySelectorAll(".nav-dropdown")];
 const filterButtons = document.querySelectorAll(".filter-button");
 const destinationCards = document.querySelectorAll("#excursiones .destination-card");
+const educationCards = document.querySelectorAll(".education-grid .education-card");
 const tripDialog = document.querySelector("#trip-dialog");
 const tripDialogClose = tripDialog.querySelector(".trip-dialog-close");
 const tripDialogImageLink = document.querySelector("#trip-dialog-image-link");
@@ -80,10 +81,11 @@ document.querySelectorAll(".destination-card [data-map-route]").forEach((link) =
 	link.setAttribute("aria-label", `Ver ruta de ${destination} en Google Maps`);
 });
 
-destinationCards.forEach((card) => {
+const enhanceFlipCard = (card, actionLabel) => {
 	const photo = card.querySelector(".destination-photo");
 	const info = card.querySelector(".destination-info");
 	const image = photo.querySelector("img");
+	const educationSource = card.querySelector(".education-source");
 	const title = info.querySelector("h3");
 	const description = [...info.querySelectorAll(":scope > p:not(.card-kicker):not(.trip-details)")]
 		.map((paragraph) => paragraph.textContent.trim())
@@ -108,8 +110,8 @@ destinationCards.forEach((card) => {
 	showDetails.className = "destination-flip-trigger";
 	showDetails.type = "button";
 	showDetails.dataset.cardFlip = "back";
-	showDetails.setAttribute("aria-label", `Descubrir excursión: ${title.textContent.trim()}`);
-	showDetails.innerHTML = 'Descubrir excursión <span aria-hidden="true">→</span>';
+	showDetails.setAttribute("aria-label", `${actionLabel}: ${title.textContent.trim()}`);
+	showDetails.innerHTML = `${actionLabel} <span aria-hidden="true">→</span>`;
 	backButton.className = "destination-flip-back";
 	backButton.type = "button";
 	backButton.dataset.cardFlip = "front";
@@ -117,7 +119,7 @@ destinationCards.forEach((card) => {
 	photoFrame.className = photo.className;
 	photoFrame.append(...photo.childNodes);
 	photo.replaceWith(photoFrame);
-	info.style.setProperty("--excursion-photo", `url("${image.currentSrc || image.src}")`);
+	info.style.setProperty("--card-photo", `url("${image.currentSrc || image.src}")`);
 	info.prepend(backButton);
 
 	frontCopy.append(frontKicker, frontTitle, frontDescription, showDetails);
@@ -127,6 +129,9 @@ destinationCards.forEach((card) => {
 	info.inert = true;
 	flipContainer.append(front, info);
 	card.replaceChildren(flipContainer);
+	if (educationSource) {
+		card.append(educationSource);
+	}
 	card.classList.add("has-flip-card");
 
 	const setCardFace = (showBack) => {
@@ -160,7 +165,10 @@ destinationCards.forEach((card) => {
 			setCardFace(false);
 		}
 	});
-});
+};
+
+destinationCards.forEach((card) => enhanceFlipCard(card, "Descubrir excursión"));
+educationCards.forEach((card) => enhanceFlipCard(card, "Descubrir viaje educativo"));
 
 const createTripIcon = (name) => {
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
