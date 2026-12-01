@@ -223,17 +223,24 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .educational-photo-gallery { margin-top: 30px; }
 .educational-photo-gallery h4 { margin: 0 0 16px; color: var(--green-dark); font-size: 18px; }
 .educational-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.educational-photo-tile { min-width: 0; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border-radius: 14px; background: #382426; }
-.educational-photo-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: -webkit-optimize-contrast; transition: transform .5s ease-in-out; }
-.educational-photo-tile:hover img { transform: scale(1.08); }
+.educational-photo-tile { position: relative; z-index: 0; min-width: 0; aspect-ratio: 4 / 3; margin: 0; overflow: visible; border-radius: 14px; background: #382426; transition: z-index 0s linear .4s; }
+.educational-photo-tile:hover, .educational-photo-tile:focus-within { z-index: 10; transition-delay: 0s; }
+.educational-photo-tile img { position: relative; z-index: 0; display: block; width: 100%; height: 100%; border-radius: 14px; object-fit: cover; object-position: center; image-rendering: -webkit-optimize-contrast; transform-origin: center; transition: transform .4s cubic-bezier(.25, 1, .5, 1), box-shadow .4s ease; }
+.educational-photo-tile:hover img, .educational-photo-tile:focus-within img { z-index: 1; transform: scale(1.6); box-shadow: 0 20px 30px rgba(0,0,0,.5); }
+.educational-photo-tile:nth-child(4n + 1) img { transform-origin: left center; }
+.educational-photo-tile:nth-child(4n) img { transform-origin: right center; }
 @media (max-width: 1000px) {
     .educational-moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .educational-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .educational-photo-tile:nth-child(3n + 1) img { transform-origin: left center; }
+    .educational-photo-tile:nth-child(3n) img { transform-origin: right center; }
 }
 @media (max-width: 700px) {
     .educational-moments { margin-top: 34px; }
     .educational-moments-grid { gap: 14px; }
     .educational-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .educational-photo-tile:nth-child(2n + 1) img { transform-origin: left center; }
+    .educational-photo-tile:nth-child(2n) img { transform-origin: right center; }
     .educational-moment-card { border-radius: 15px; }
     .educational-moment-copy { right: 16px; bottom: 16px; left: 16px; }
 }
@@ -243,7 +250,8 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 }
 @media (hover: none) {
     .educational-moment-card:active img { transform: scale(1.1); }
-    .educational-photo-tile:active img { transform: scale(1.08); }
+    .educational-photo-tile:active { z-index: 10; transition-delay: 0s; }
+    .educational-photo-tile:active img { z-index: 1; transform: scale(1.12); box-shadow: 0 12px 20px rgba(0,0,0,.35); }
 }
 .trip-dialog { width: min(1040px, calc(100% - 36px)); max-width: 1040px; max-height: min(88vh, 820px); padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: var(--white); color: var(--ink); box-shadow: 0 28px 90px rgba(40,22,25,.34); }
 .trip-dialog[open] { animation: trip-dialog-enter .3s cubic-bezier(.2,.8,.2,1) both; }
