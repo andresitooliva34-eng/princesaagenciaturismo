@@ -1,8 +1,56 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
+const bouncingTitles = document.querySelectorAll(".bouncing-title");
+
+bouncingTitles.forEach((title) => {
+	const originalText = title.textContent.trim();
+	title.setAttribute("aria-label", originalText);
+	title.textContent = "";
+
+	let letterIndex = 0;
+	Array.from(originalText).forEach((character) => {
+		if (character === " ") {
+			const space = document.createElement("span");
+			space.className = "bounce-space";
+			space.setAttribute("aria-hidden", "true");
+			title.append(space);
+			return;
+		}
+
+		const letter = document.createElement("span");
+		letter.className = "bounce-letter";
+		letter.textContent = character;
+		letter.setAttribute("aria-hidden", "true");
+		letter.style.setProperty("--letter-index", letterIndex);
+		title.append(letter);
+		letterIndex += 1;
+	});
+});
 const navDropdowns = [...mainNav.querySelectorAll(".nav-dropdown")];
 const filterButtons = document.querySelectorAll(".filter-button");
 const destinationCards = document.querySelectorAll("#excursiones .destination-card");
+const excursionOrder = [
+	"excursion-city-tour-san-antonio",
+	"excursion-dique-campo",
+	"excursion-circuito-brocheriano",
+	"excursion-observatorio-bosque-alegre",
+	"excursion-alta-gracia",
+	"excursion-cascada-achala",
+	"excursion-tuneles-pocho",
+	"excursion-villa-general-belgrano",
+	"excursion-cumbrecita-vgb",
+	"excursion-capilla-monte",
+	"excursion-caroya-jesus-maria",
+	"excursion-villa-rosas-nono",
+	"excursion-mar-ansenuza",
+];
+const excursionGrid = document.querySelector("#excursiones .destination-grid");
+if (excursionGrid) {
+	excursionOrder.forEach((id) => {
+		const card = document.getElementById(id);
+		if (card) excursionGrid.append(card);
+	});
+}
 const educationCards = document.querySelectorAll(".education-grid .education-card");
 const tripDialog = document.querySelector("#trip-dialog");
 const tripDialogClose = tripDialog.querySelector(".trip-dialog-close");
@@ -578,18 +626,19 @@ if (!window.L) {
 	originMarker.bindPopup("<strong class=\"map-popup-title\">Agencia Carmesí</strong><span class=\"map-popup-region\">Punto de referencia · San Antonio de Arredondo</span>");
 
 	const mapTrips = [
-		{ id: "excursion-mina-clavero", coordinates: [-31.72, -65.01], route: "traslasierra" },
-		{ id: "excursion-circuito-brocheriano", coordinates: [-31.70, -65.02], route: "traslasierra" },
-		{ id: "excursion-tuneles-pocho", coordinates: [-31.39, -65.42], route: "traslasierra" },
-		{ id: "excursion-villa-rosas-nono", coordinates: [-31.88, -65.03], route: "traslasierra" },
-		{ id: "excursion-cascada-achala", coordinates: [-31.62, -64.82], route: "traslasierra" },
-		{ id: "excursion-cumbrecita-vgb", coordinates: [-31.93, -64.66], route: "calamuchita" },
-		{ id: "excursion-villa-general-belgrano", coordinates: [-31.98, -64.56], route: "calamuchita" },
-		{ id: "excursion-caroya-jesus-maria", coordinates: [-31.00, -64.09], route: "norte" },
-		{ id: "excursion-dique-campo", coordinates: [-31.81, -64.56], route: "calamuchita" },
-		{ id: "excursion-alta-gracia", coordinates: [-31.66, -64.43], route: "calamuchita" },
-		{ id: "excursion-capilla-monte", coordinates: [-30.86, -64.53], route: "punilla" },
 		{ id: "excursion-city-tour-san-antonio", coordinates: [-31.735, -64.535], route: "local" },
+		{ id: "excursion-dique-campo", coordinates: [-31.81, -64.56], route: "calamuchita" },
+		{ id: "excursion-circuito-brocheriano", coordinates: [-31.70, -65.02], route: "traslasierra" },
+		{ id: "excursion-observatorio-bosque-alegre", coordinates: [-31.60, -64.55], route: "paravachasca" },
+		{ id: "excursion-alta-gracia", coordinates: [-31.66, -64.43], route: "calamuchita" },
+		{ id: "excursion-cascada-achala", coordinates: [-31.62, -64.82], route: "traslasierra" },
+		{ id: "excursion-tuneles-pocho", coordinates: [-31.39, -65.42], route: "traslasierra" },
+		{ id: "excursion-villa-general-belgrano", coordinates: [-31.98, -64.56], route: "calamuchita" },
+		{ id: "excursion-cumbrecita-vgb", coordinates: [-31.93, -64.66], route: "calamuchita" },
+		{ id: "excursion-capilla-monte", coordinates: [-30.86, -64.53], route: "punilla" },
+		{ id: "excursion-caroya-jesus-maria", coordinates: [-31.00, -64.09], route: "norte" },
+		{ id: "excursion-villa-rosas-nono", coordinates: [-31.88, -65.03], route: "traslasierra" },
+		{ id: "excursion-mar-ansenuza", coordinates: [-30.75, -62.60], route: "norte" },
 	];
 	const mapBounds = L.latLngBounds([mapOrigin]);
 	mapTrips.forEach(({ id, coordinates, route }) => {

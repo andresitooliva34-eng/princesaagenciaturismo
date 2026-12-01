@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="estilos.css?v=education-itinerary-photos">
+    <link rel="stylesheet" href="estilos.css?v=excursion-itinerary-button-20261201">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
     <script src="script.js?v=education-itinerary-photos" defer></script>
 </head>
@@ -75,18 +75,19 @@
                 <details>
                     <summary>Excursiones</summary>
                     <ul class="nav-dropdown-menu">
-                        <li><a href="#excursion-mina-clavero">Mina Clavero y Villa Cura Brochero</a></li>
-                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
-                        <li><a href="#excursion-tuneles-pocho">Los Túneles y Valle de Pocho</a></li>
-                        <li><a href="#excursion-villa-rosas-nono">Villa de Las Rosas y Río Nono</a></li>
-                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
-                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
-                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
-                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-city-tour-san-antonio">City Tour de San Antonio</a></li>
                         <li><a href="#excursion-dique-campo">Vuelta al Dique y Día de Campo</a></li>
+                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
+                        <li><a href="#excursion-observatorio-bosque-alegre">Observatorio de Bosque Alegre</a></li>
                         <li><a href="#excursion-alta-gracia">Alta Gracia</a></li>
+                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
+                        <li><a href="#excursion-tuneles-pocho">Los Túneles</a></li>
+                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
+                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
                         <li><a href="#excursion-capilla-monte">Capilla del Monte</a></li>
-                        <li><a href="#excursion-city-tour-san-antonio">City Tour San Antonio de Arredondo</a></li>
+                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-villa-rosas-nono">Villa Las Rosas con Nono</a></li>
+                        <li><a href="#excursion-mar-ansenuza">Mar de Ansenuza (Mar Chiquita)</a></li>
                     </ul>
                 </details>
             </div>
@@ -128,7 +129,12 @@
             </div>
             <div class="hero-content">
                 <p class="eyebrow hero-eyebrow"><span></span> Carmesí Viajes y Turismo</p>
-                <h1 id="hero-title">Destinos que dejan huella.</h1>
+                <h1 id="hero-title" class="sparkle-title">
+                    <span>Destinos que dejan huella.</span>
+                    <i class="title-spark title-spark-one" aria-hidden="true">✦</i>
+                    <i class="title-spark title-spark-two" aria-hidden="true">✧</i>
+                    <i class="title-spark title-spark-three" aria-hidden="true">✦</i>
+                </h1>
                 <p class="hero-copy">Descubrí Córdoba, Argentina y el mundo con Carmesí.</p>
                 <div class="hero-actions">
                     <a class="button button-light rainbow-hover" href="#experiencias">Explorar viajes <span aria-hidden="true">→</span></a>
@@ -151,7 +157,7 @@
                     <p class="eyebrow">Propuestas Carmesí</p>
                     <div class="experiences-title">
                         <span aria-hidden="true"></span>
-                        <h2 id="experiencias-title">Elegí tu próxima experiencia</h2>
+                        <h2 id="experiencias-title" class="bouncing-title">Elegí tu próxima experiencia</h2>
                         <span aria-hidden="true"></span>
                     </div>
                     <p class="experiences-intro">Elegí una categoría, descubrí los destinos y encontrá tu próxima aventura.</p>
@@ -267,34 +273,13 @@
                 <button class="filter-button rainbow-hover" type="button" data-filter="local" aria-pressed="false">San Antonio y dique</button>
             </div>
             <div class="destination-grid">
-                <article class="destination-card" id="excursion-mina-clavero" data-category="traslasierra">
-                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Mina Clavero y Villa Cura Brochero">
-                        <img src="img/fotos%20deportadas/01_mina_clavero_y_villa_cura_brochero.jpg" alt="Mina Clavero y Villa Cura Brochero, Córdoba" loading="lazy">
-                        <span class="photo-label">Traslasierra</span>
-                    </a>
-                    <div class="destination-info">
-                        <p class="card-kicker">Altas Cumbres · río · paseo histórico</p>
-                        <h3>Mina Clavero y Villa Cura Brochero</h3>
-                        <p>Paradas panorámicas por las Altas Cumbres, tiempo para recorrer la Plaza Brocheriana y tarde junto al río de Mina Clavero.</p>
-                        <p class="trip-details">
-                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 08:00 · Regreso 19:00</span></span>
-                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos.</span></span>
-                        </p>
-                        <div class="trip-itinerary" hidden><p>El recorrido atraviesa el Camino de las Altas Cumbres, con paradas técnicas y panorámicas para disfrutar el paisaje serrano y tomar fotografías.</p><p>En Villa Cura Brochero hay tiempo libre para almorzar y conocer la Plaza Brocheriana.</p><p>Por la tarde, visita a Mina Clavero con tiempo libre junto al río o para recorrer el centro y compartir unos mates.</p></div>
-                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
-                        <div class="card-actions">
-                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Mina Clavero y Villa Cura Brochero">💬 Consultar por WhatsApp</a>
-                            <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
-                        </div>
-                    </div>
-                </article>
                 <article class="destination-card" id="excursion-circuito-brocheriano" data-category="traslasierra">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle del Circuito Brocheriano">
-                        <img src="img/fotos%20deportadas/02_circuito_brocheriano.jpg" alt="Circuito Brocheriano, Traslasierra" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/cura%20brochero.jfif" alt="Circuito Brocheriano, Traslasierra" loading="lazy">
                         <span class="photo-label">Historia · Traslasierra</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Altas Cumbres · Parque Brocheriano</p>
+                        <p class="card-kicker">Circuito religioso · Parque Brocheriano</p>
                         <h3>Circuito Brocheriano</h3>
                         <p>Conocé el legado del Cura Brochero y visitá el Parque Temático Brocheriano y la Plaza Brocheriana.</p>
                         <p class="trip-details">
@@ -310,14 +295,14 @@
                     </div>
                 </article>
                 <article class="destination-card" id="excursion-tuneles-pocho" data-category="traslasierra">
-                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Los Túneles y Valle de Pocho">
-                        <img src="img/fotos%20deportadas/03_los_tuneles_y_valle_de_pocho.jpg" alt="Los Túneles y Valle de Pocho, Córdoba" loading="lazy">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Los Túneles">
+                        <img src="img/fotos%20de%20portada%20excusiones/Tunnels.jfif" alt="Los Túneles, Córdoba" loading="lazy">
                         <span class="photo-label">Valle de Pocho</span>
                     </a>
                     <div class="destination-info">
                         <p class="card-kicker">Altas Cumbres · Iglesia de Las Palmas</p>
-                        <h3>Los Túneles y Valle de Pocho</h3>
-                        <p>Visitá la capilla colonial de Las Palmas, los paisajes de Los Túneles y terminá la tarde a orillas del río en Mina Clavero.</p>
+                        <h3>Los Túneles</h3>
+                        <p>Recorré el paisaje serrano de Las Palmas y Los Túneles en el Valle de Pocho.</p>
                         <p class="trip-details">
                             <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 07:00 · Regreso 19:00</span></span>
                             <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos · comidas no incluidas.</span></span>
@@ -325,19 +310,19 @@
                         <div class="trip-itinerary" hidden><p>Recorrido por el Camino de las Altas Cumbres hacia Traslasierra y el Valle de Pocho, con paradas panorámicas.</p><p>Visitamos la Iglesia de Las Palmas, una capilla de época colonial, y seguimos por el camino de Los Túneles para disfrutar sus vistas serranas.</p><p>Tiempo libre para almorzar por cuenta propia. Por la tarde, parada en Mina Clavero para disfrutar el río y compartir unos mates.</p></div>
                         <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
                         <div class="card-actions">
-                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Los Túneles y Valle de Pocho">💬 Consultar por WhatsApp</a>
+                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Los Túneles">💬 Consultar por WhatsApp</a>
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
                 </article>
                 <article class="destination-card" id="excursion-villa-rosas-nono" data-category="traslasierra">
-                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Villa de Las Rosas y Río Nono">
-                        <img src="img/fotos%20deportadas/04_villa_de_las_rosas_y_rio_nono.jpg" alt="Villa de Las Rosas y Río Nono, Traslasierra" loading="lazy">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Villa Las Rosas con Nono">
+                        <img src="img/fotos%20de%20portada%20excusiones/villa%20de%20las%20rosas.jfif" alt="Villa Las Rosas con Nono, Traslasierra" loading="lazy">
                         <span class="photo-label">Sabores · naturaleza</span>
                     </a>
                     <div class="destination-info">
                         <p class="card-kicker">Feria artesanal · Río Nono</p>
-                        <h3>Villa de Las Rosas y Río Nono</h3>
+                        <h3>Villa Las Rosas con Nono</h3>
                         <p>Recorré la feria artesanal y gastronómica de los sábados y descansá junto al río antes de visitar Nono.</p>
                         <p class="trip-details">
                             <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 07:00 · Regreso 19:00</span></span>
@@ -346,14 +331,14 @@
                         <div class="trip-itinerary" hidden><p>Viajamos por el Camino de las Altas Cumbres con paradas panorámicas y tiempo para disfrutar de las sierras.</p><p>Al mediodía llegamos a Villa de Las Rosas para recorrer la feria artesanal y gastronómica tradicional de los sábados.</p><p>Por la tarde, tiempo libre en el Río Nono y visita a la Iglesia San Juan Bautista antes del regreso.</p></div>
                         <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
                         <div class="card-actions">
-                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Villa de Las Rosas y Río Nono">💬 Consultar por WhatsApp</a>
+                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Villa Las Rosas con Nono">💬 Consultar por WhatsApp</a>
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
                 </article>
                 <article class="destination-card" id="excursion-cascada-achala" data-category="traslasierra">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Cascada Escondida y Pampa de Achala">
-                        <img src="img/fotos%20deportadas/05_cascada_escondida_y_pampa_de_achala.jpg" alt="Cascada Escondida y Pampa de Achala" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/cascada%20escondida.jfif" alt="Cascada Escondida y Pampa de Achala" loading="lazy">
                         <span class="photo-label">Naturaleza · aventura</span>
                     </a>
                     <div class="destination-info">
@@ -374,7 +359,7 @@
                 </article>
                 <article class="destination-card" id="excursion-cumbrecita-vgb" data-category="calamuchita paravachasca">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de La Cumbrecita y Villa General Belgrano">
-                        <img src="img/fotos%20deportadas/06_la_cumbrecita.jpg" alt="La Cumbrecita, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/La%20Cumbrecita.jfif" alt="La Cumbrecita, Córdoba" loading="lazy">
                         <span class="photo-label">Calamuchita</span>
                     </a>
                     <div class="destination-info">
@@ -395,7 +380,7 @@
                 </article>
                 <article class="destination-card" id="excursion-villa-general-belgrano" data-category="calamuchita paravachasca">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Villa General Belgrano">
-                        <img src="img/fotos%20deportadas/07_villa_general_belgrano.jpg" alt="Villa General Belgrano, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/villa%20general%20belgrano.jfif" alt="Villa General Belgrano, Córdoba" loading="lazy">
                         <span class="photo-label">Pueblo · sabores</span>
                     </a>
                     <div class="destination-info">
@@ -416,7 +401,7 @@
                 </article>
                 <article class="destination-card" id="excursion-caroya-jesus-maria" data-category="norte">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Colonia Caroya y Jesús María">
-                        <img src="img/fotos%20deportadas/10_colonia_caroya_y_jesus_maria.jpg" alt="Colonia Caroya y Jesús María, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/Colonia%20caroya.jfif" alt="Colonia Caroya y Jesús María, Córdoba" loading="lazy">
                         <span class="photo-label">Historia · sabores</span>
                     </a>
                     <div class="destination-info">
@@ -437,7 +422,7 @@
                 </article>
                 <article class="destination-card" id="excursion-dique-campo" data-category="local punilla">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Vuelta al Dique y Día de Campo">
-                        <img src="img/fotos%20deportadas/09_dique_san_roque.jpg" alt="Dique San Roque, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/Dique%20San%20Roque%2C%20Carlos%20paz.jfif" alt="Dique San Roque, Córdoba" loading="lazy">
                         <span class="photo-label">Día de campo</span>
                     </a>
                     <div class="destination-info">
@@ -458,11 +443,11 @@
                 </article>
                 <article class="destination-card" id="excursion-alta-gracia" data-category="paravachasca">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Alta Gracia">
-                        <img src="img/fotos%20deportadas/08_alta_gracia.jpg" alt="Alta Gracia, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/Half%20Day%20Tour%20to%20Alta%20Gracia%20from%20Cordoba.jfif" alt="Alta Gracia, Córdoba" loading="lazy">
                         <span class="photo-label">Historia · Paravachasca</span>
                     </a>
                     <div class="destination-info">
-                        <p class="card-kicker">Casa Museo del Che · Estancia Jesuítica</p>
+                        <p class="card-kicker">Recorrido histórico y religioso · Estancia Jesuítica</p>
                         <h3>Alta Gracia</h3>
                         <p>Visitá la Casa Museo del Che Guevara, la Gruta de Lourdes y la Estancia Jesuítica en el centro histórico.</p>
                         <p class="trip-details">
@@ -477,9 +462,30 @@
                         </div>
                     </div>
                 </article>
+                <article class="destination-card" id="excursion-observatorio-bosque-alegre" data-category="punilla">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle del Observatorio de Bosque Alegre">
+                        <img src="img/fotos%20de%20portada%20excusiones/sector%20avistamiento%20de%20ovnis%20cerro%20Uritorco%20-%20Diaz%20De%20Vivar%20Gustavo.jfif" alt="Observatorio de Bosque Alegre, Córdoba" loading="lazy">
+                        <span class="photo-label">Astronomía · ciencia</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Observación astronómica · naturaleza</p>
+                        <h3>Observatorio de Bosque Alegre</h3>
+                        <p>Conocé uno de los observatorios astronómicos más importantes del país y disfrutá una jornada de observación y aprendizaje.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Horario y frecuencia a coordinar</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos · consultá entradas y disponibilidad.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorrido hacia el Observatorio Astronómico de Bosque Alegre, ubicado en las sierras de Córdoba.</p><p>La visita incluye una propuesta de astronomía y observación sujeta a las condiciones climáticas y a la programación del lugar.</p><p>Consultanos por horarios, edad recomendada, servicios incluidos y disponibilidad de la salida.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
+                        <div class="card-actions">
+                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Observatorio de Bosque Alegre">💬 Consultar por WhatsApp</a>
+                            <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
+                        </div>
+                    </div>
+                </article>
                 <article class="destination-card" id="excursion-capilla-monte" data-category="punilla">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Capilla del Monte">
-                        <img src="img/fotos%20deportadas/11_capilla_del_monte.jpg" alt="Capilla del Monte, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/Calle%20techada_%20Capilla%20del%20Monte.%20C%C3%B3rdoba%2C%20Argentina_" alt="Capilla del Monte, Córdoba" loading="lazy">
                         <span class="photo-label">Valle de Punilla</span>
                     </a>
                     <div class="destination-info">
@@ -498,14 +504,35 @@
                         </div>
                     </div>
                 </article>
+                <article class="destination-card" id="excursion-mar-ansenuza" data-category="norte">
+                    <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle de Mar de Ansenuza y Mar Chiquita">
+                        <img src="img/fotos%20de%20portada%20excusiones/marchiquita.jfif" alt="Mar de Ansenuza y Mar Chiquita, Córdoba" loading="lazy">
+                        <span class="photo-label">Humedales · naturaleza</span>
+                    </a>
+                    <div class="destination-info">
+                        <p class="card-kicker">Mar Chiquita · Miramar · Ansenuza</p>
+                        <h3>Mar de Ansenuza (Mar Chiquita)</h3>
+                        <p>Descubrí el paisaje de uno de los humedales más grandes de Sudamérica y sus costas en Miramar de Ansenuza.</p>
+                        <p class="trip-details">
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Horario y frecuencia a coordinar</span></span>
+                            <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="11" height="10" rx="2"></rect><path d="M2.5 6.2h11M4.5 9.2h.01m7 0h.01M4.5 12v1.2m7-1.2v1.2"></path></svg><span>Traslado y guía incluidos · consultá comidas y entradas.</span></span>
+                        </p>
+                        <div class="trip-itinerary" hidden><p>Recorremos el norte cordobés hasta la región de Mar de Ansenuza y Mar Chiquita.</p><p>Visitamos Miramar de Ansenuza y sus espacios costeros para conocer el ambiente natural del humedal y la fauna asociada.</p><p>Las paradas y actividades se confirman según la salida, el clima y la disponibilidad de cada lugar.</p></div>
+                        <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
+                        <div class="card-actions">
+                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="Mar de Ansenuza (Mar Chiquita)">💬 Consultar por WhatsApp</a>
+                            <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
+                        </div>
+                    </div>
+                </article>
                 <article class="destination-card" id="excursion-city-tour-san-antonio" data-category="local">
                     <a class="destination-photo" href="#excursiones" data-open-trip aria-label="Ver detalle del City Tour de San Antonio de Arredondo">
-                        <img src="img/fotos%20deportadas/12_san_antonio_de_arredondo.jpg" alt="San Antonio de Arredondo, Córdoba" loading="lazy">
+                        <img src="img/fotos%20de%20portada%20excusiones/san%20anotnio%20de%20arredondos.jfif" alt="San Antonio de Arredondo, Córdoba" loading="lazy">
                         <span class="photo-label">Nuestra localidad</span>
                     </a>
                     <div class="destination-info">
                         <p class="card-kicker">Martes y jueves · paseo guiado</p>
-                        <h3>City Tour San Antonio de Arredondo</h3>
+                        <h3>City Tour de San Antonio</h3>
                         <p>Costanera, Vado Las Brisas, artesanías, Capilla de San Antonio y mirador del Cura Brochero.</p>
                         <p class="trip-details">
                             <span class="trip-details-row"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.5v3.8l2.4 1.4"></path></svg><span>Salida 10:00 · Regreso 13:00</span></span>
@@ -514,7 +541,7 @@
                         <div class="trip-itinerary" hidden><p>Salida los martes y jueves. Comenzamos por el Monumento a los Héroes de Malvinas y continuamos por la costanera hasta el Vado Las Brisas.</p><p>Visitamos el Mercadito de La Posta para conocer artesanías regionales y recorremos la Ruta Provincial 14 y las iglesias de la zona.</p><p>Descendemos en la Capilla de San Antonio y finalizamos en el Mirador José Gabriel del Rosario Brochero.</p></div>
                         <button class="trip-detail-button" type="button" data-open-trip>Ver itinerario completo <span aria-hidden="true">→</span></button>
                         <div class="card-actions">
-                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="City Tour San Antonio de Arredondo">💬 Consultar por WhatsApp</a>
+                            <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="excursiones" data-whatsapp-destination="City Tour de San Antonio">💬 Consultar por WhatsApp</a>
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
@@ -537,18 +564,19 @@
                 <nav class="map-destination-nav" aria-label="Destinos de excursiones en el mapa">
                     <h3>Destinos disponibles</h3>
                     <ul>
-                        <li><a href="#excursion-mina-clavero">Mina Clavero y Villa Cura Brochero</a></li>
-                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
-                        <li><a href="#excursion-tuneles-pocho">Los Túneles y Valle de Pocho</a></li>
-                        <li><a href="#excursion-villa-rosas-nono">Villa de Las Rosas y Río Nono</a></li>
-                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
-                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
-                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
-                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-city-tour-san-antonio">City Tour de San Antonio</a></li>
                         <li><a href="#excursion-dique-campo">Vuelta al Dique y Día de Campo</a></li>
+                        <li><a href="#excursion-circuito-brocheriano">Circuito Brocheriano</a></li>
+                        <li><a href="#excursion-observatorio-bosque-alegre">Observatorio de Bosque Alegre</a></li>
                         <li><a href="#excursion-alta-gracia">Alta Gracia</a></li>
+                        <li><a href="#excursion-cascada-achala">Cascada Escondida y Pampa de Achala</a></li>
+                        <li><a href="#excursion-tuneles-pocho">Los Túneles</a></li>
+                        <li><a href="#excursion-villa-general-belgrano">Villa General Belgrano</a></li>
+                        <li><a href="#excursion-cumbrecita-vgb">La Cumbrecita y Villa General Belgrano</a></li>
                         <li><a href="#excursion-capilla-monte">Capilla del Monte</a></li>
-                        <li><a href="#excursion-city-tour-san-antonio">City Tour San Antonio de Arredondo</a></li>
+                        <li><a href="#excursion-caroya-jesus-maria">Colonia Caroya y Jesús María</a></li>
+                        <li><a href="#excursion-villa-rosas-nono">Villa Las Rosas con Nono</a></li>
+                        <li><a href="#excursion-mar-ansenuza">Mar de Ansenuza (Mar Chiquita)</a></li>
                     </ul>
                 </nav>
             </div>
