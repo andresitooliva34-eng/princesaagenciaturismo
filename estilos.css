@@ -220,7 +220,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .educational-moment-copy h4 { margin: 0 0 8px; color: #fff; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.25; text-shadow: 0 2px 12px rgba(0,0,0,.24); }
 .educational-moment-copy p { margin: 0; color: rgba(255,255,255,.92); font-size: 12px; line-height: 1.55; }
 .educational-moment-card:hover img, .educational-moment-card:focus-within img { transform: scale(1.1); }
-.educational-photo-gallery { margin-top: 30px; }
+.educational-photo-gallery { margin-top: 30px; scroll-margin-top: 90px; }
 .educational-photo-gallery h4 { margin: 0 0 16px; color: var(--green-dark); font-size: 18px; }
 .educational-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .educational-photo-tile { position: relative; z-index: 0; min-width: 0; aspect-ratio: 4 / 3; margin: 0; overflow: visible; border-radius: 14px; background: #382426; transition: z-index 0s linear .4s; }
@@ -307,6 +307,10 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .trip-dialog-whatsapp svg { width: 22px; height: 22px; flex: 0 0 22px; fill: currentColor; }
 .trip-dialog-whatsapp:hover { transform: translateY(-2px); background: #36df75; box-shadow: 0 11px 24px rgba(37,211,102,.28); }
 .trip-dialog-whatsapp:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.trip-dialog-photos-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 15px; border: 1px solid rgba(122,22,38,.22); border-radius: 999px; background: var(--paper); color: var(--green-dark); font-size: 12px; font-weight: 700; text-decoration: none; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.trip-dialog-photos-link[hidden] { display: none; }
+.trip-dialog-photos-link:hover { transform: translateY(-2px); background: var(--green-dark); color: var(--white); }
+.trip-dialog-photos-link:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .trip-dialog-icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .text-link { display: inline-flex; align-items: center; gap: 12px; margin-top: auto; color: var(--green); font-size: 12px; font-weight: 700; }
 .text-link span { transition: transform .2s ease; }

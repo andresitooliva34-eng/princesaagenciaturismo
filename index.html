@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="estilos.css?v=education-hover-zoom-2">
+    <link rel="stylesheet" href="estilos.css?v=education-itinerary-photos">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    <script src="script.js?v=educational-flips" defer></script>
+    <script src="script.js?v=education-itinerary-photos" defer></script>
 </head>
 <body>
     <div class="page-aurora" aria-hidden="true">
@@ -572,6 +572,9 @@
                     <section class="trip-dialog-itinerary-section" id="trip-dialog-itinerary-section" aria-labelledby="trip-dialog-itinerary-title" hidden>
                         <h3 class="trip-dialog-section-title" id="trip-dialog-itinerary-title">Itinerario</h3>
                         <ol class="trip-dialog-timeline" id="trip-dialog-timeline"></ol>
+                        <a class="trip-dialog-photos-link" id="trip-dialog-photos-link" href="#fotos-viajes-estudiantiles" aria-controls="fotos-viajes-estudiantiles" hidden>
+                            Ver fotos de los viajes estudiantiles <span aria-hidden="true">↗</span>
+                        </a>
                     </section>
                     <section class="trip-dialog-services-section" id="trip-dialog-services-section" aria-label="Servicios del viaje" hidden>
                         <div class="trip-dialog-services-column">
@@ -793,7 +796,7 @@
                         </div>
                     </article>
                 </div>
-                <div class="educational-photo-gallery">
+                <div class="educational-photo-gallery" id="fotos-viajes-estudiantiles" tabindex="-1">
                     <h4>Más fotos de nuestras experiencias educativas</h4>
                     <div class="educational-photo-grid">
                         <figure class="educational-photo-tile"><img src="img/chicos%20de%20celeste/20220317_171905183.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>

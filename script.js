@@ -6,6 +6,7 @@ const destinationCards = document.querySelectorAll("#excursiones .destination-ca
 const educationCards = document.querySelectorAll(".education-grid .education-card");
 const tripDialog = document.querySelector("#trip-dialog");
 const tripDialogClose = tripDialog.querySelector(".trip-dialog-close");
+const tripDialogPhotosLink = document.querySelector("#trip-dialog-photos-link");
 const tripDialogImageLink = document.querySelector("#trip-dialog-image-link");
 const tripDialogImage = document.querySelector("#trip-dialog-image");
 const tripDialogRegion = document.querySelector("#trip-dialog-region");
@@ -411,6 +412,7 @@ const openTripDialog = (card) => {
 	const itinerary = card.querySelector(".trip-itinerary");
 	const isEducational = card.dataset.whatsappCategory === "educativos";
 
+	tripDialogPhotosLink.hidden = !isEducational;
 	tripDialogImage.src = image.currentSrc || image.src;
 	const fullPageImage = card.querySelector(".education-source")?.dataset.detailImage;
 	tripDialogImageLink.href = fullPageImage
@@ -716,6 +718,27 @@ const closeTripDialog = () => {
 	};
 	tripDialog.addEventListener("animationend", finishClosing);
 };
+
+tripDialogPhotosLink.addEventListener("click", (event) => {
+	event.preventDefault();
+	const photoGallery = document.querySelector(tripDialogPhotosLink.getAttribute("href"));
+	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const navigateToPhotoGallery = () => {
+		window.history.replaceState(null, "", tripDialogPhotosLink.hash);
+		photoGallery.scrollIntoView({
+			behavior: prefersReducedMotion ? "auto" : "smooth",
+			block: "start",
+		});
+		photoGallery.focus({ preventScroll: true });
+	};
+	if (prefersReducedMotion) {
+		closeTripDialog();
+		navigateToPhotoGallery();
+		return;
+	}
+	tripDialog.addEventListener("close", navigateToPhotoGallery, { once: true });
+	closeTripDialog();
+});
 
 tripDialogClose.addEventListener("click", closeTripDialog);
 tripDialog.addEventListener("cancel", (event) => {
