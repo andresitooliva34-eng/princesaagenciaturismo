@@ -542,3 +542,235 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Categorías principales: fotografías a pantalla completa con contenido de marca. */
+.experiences-grid { align-items: stretch; }
+.experience-card {
+    position: relative;
+    height: clamp(360px, 38vw, 460px);
+    overflow: hidden;
+    border: 1px solid rgba(122,22,38,.16);
+    border-radius: 20px;
+    background: #382426;
+    box-shadow: 0 12px 30px rgba(40,25,24,.12);
+    transition: transform .35s cubic-bezier(.25, 1, .5, 1), box-shadow .35s ease, border-color .35s ease;
+}
+.experience-card:hover, .experience-card:focus-within {
+    transform: translateY(-6px);
+    border-color: rgba(122,22,38,.38);
+    box-shadow: 0 20px 42px rgba(40,25,24,.2);
+}
+.experience-photo { position: absolute; inset: 0; height: auto; flex: none; padding: 0; }
+.experience-photo-frame { height: 100%; overflow: hidden; border-radius: 0; }
+.experience-photo-frame::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24,16,18,.03) 20%, rgba(24,16,18,.18) 48%, rgba(24,16,18,.88) 100%);
+    content: "";
+}
+.experience-photo img { height: 100%; object-fit: cover; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+.experience-card:hover .experience-photo img, .experience-card:focus-within .experience-photo img { transform: scale(1.09); }
+.experience-badge { display: none; }
+.experience-card-content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 28px 24px 22px;
+    color: #fff;
+    text-align: left;
+    pointer-events: none;
+}
+.experience-tag { color: #F5DDBB; font-size: 9px; }
+.experience-card h3 {
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.25;
+    text-shadow: 0 2px 12px rgba(0,0,0,.24);
+}
+.experience-description { margin-bottom: 8px; color: rgba(255,255,255,.92); font-size: 12px; font-style: normal; line-height: 1.55; }
+.experience-details {
+    margin-bottom: 10px;
+    padding: 0;
+    background: transparent;
+    color: rgba(255,255,255,.78);
+    font-size: 10px;
+}
+.experience-actions { flex-flow: row wrap; justify-content: flex-start; align-items: center; gap: 5px 14px; margin-top: 0; }
+.experience-actions .btn-ver-excursiones {
+    min-height: 38px;
+    padding: 0;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: .08em;
+    pointer-events: auto;
+}
+.experience-actions .btn-whatsapp-tarjeta {
+    width: auto;
+    min-height: 38px;
+    padding-inline: 13px;
+    border-color: rgba(255,255,255,.64);
+    background-color: rgba(30,70,46,.92);
+    font-size: 9px;
+    pointer-events: auto;
+}
+.experience-actions a:focus-visible { outline-color: #F5DDBB; outline-offset: 4px; }
+
+/* Excursiones: la información actual vive en el reverso, sin alterar los itinerarios. */
+#excursiones .destination-card.has-flip-card {
+    display: block;
+    min-height: 540px;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    perspective: 1400px;
+}
+#excursiones .destination-card.has-flip-card:hover {
+    z-index: 10;
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+.destination-card-flipper {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    border-radius: 18px;
+    transform-style: preserve-3d;
+    transition: transform .85s cubic-bezier(.2,.72,.2,1);
+    box-shadow: 0 10px 28px rgba(40,25,24,.13);
+}
+.destination-card.is-flipped .destination-card-flipper { transform: rotateY(180deg); }
+.destination-card-front, #excursiones .destination-card.has-flip-card .destination-info {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 540px;
+    overflow: hidden;
+    border: 1px solid rgba(122,22,38,.16);
+    border-radius: 18px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.destination-card-front { isolation: isolate; }
+#excursiones .destination-card.has-flip-card .destination-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    background: #c6d2c4;
+}
+#excursiones .destination-card.has-flip-card .destination-photo::after {
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17,21,19,.08) 18%, rgba(17,21,19,.16) 42%, rgba(18,20,19,.86) 100%);
+}
+#excursiones .destination-card.has-flip-card .destination-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+#excursiones .destination-card.has-flip-card:hover .destination-photo img { transform: scale(1.07); }
+.destination-card-front-copy {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 68px 22px 22px;
+    color: #fff;
+}
+.destination-card-front-copy .card-kicker { margin-bottom: 7px; color: #F5DDBB; font-size: 9px; }
+.destination-card-front-copy h3 {
+    margin-bottom: 9px;
+    color: #fff;
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.22;
+    text-shadow: 0 2px 12px rgba(0,0,0,.3);
+}
+.destination-card-front-copy > p:not(.card-kicker) { margin-bottom: 14px; color: rgba(255,255,255,.9); font-size: 11px; line-height: 1.55; }
+.destination-flip-trigger, .destination-flip-back {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.78);
+    border-radius: 999px;
+    background: rgba(84,16,27,.38);
+    color: #fff;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.destination-flip-trigger:hover, .destination-flip-back:hover { background: rgba(84,16,27,.72); transform: translateY(-1px); }
+.destination-flip-trigger:focus-visible, .destination-flip-back:focus-visible { outline: 3px solid #E6C79C; outline-offset: 3px; }
+#excursiones .destination-card.has-flip-card .destination-info {
+    height: 100%;
+    flex-direction: column;
+    padding: 20px 18px 18px;
+    overflow-y: auto;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(180deg, rgba(84,16,27,.18) 0%, rgba(245,239,230,.94) 70%, var(--paper) 100%),
+        var(--excursion-photo);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: 100% 190px, 100% 190px;
+    transform: rotateY(180deg);
+    scrollbar-color: rgba(122,22,38,.45) transparent;
+    scrollbar-width: thin;
+}
+.destination-flip-back { align-self: flex-start; margin-bottom: 17px; border-color: rgba(122,22,38,.3); background: rgba(255,255,255,.84); color: var(--green-dark); }
+.destination-flip-back:hover { background: #fff; }
+#excursiones .destination-card.has-flip-card .destination-info h3 { font-size: 18px; line-height: 1.25; }
+#excursiones .destination-card.has-flip-card .destination-info > p:not(.card-kicker) { font-size: 11px; line-height: 1.55; }
+#excursiones .destination-card.has-flip-card .destination-info > .trip-details {
+    margin-top: 0;
+    padding: 9px;
+    background: rgba(255,255,255,.72);
+    font-size: 9px;
+}
+#excursiones .destination-card.has-flip-card .trip-detail-button { margin-bottom: 12px; }
+#excursiones .destination-card.has-flip-card .card-actions { margin-top: auto; }
+#excursiones .destination-card.has-flip-card a:focus-visible,
+#excursiones .destination-card.has-flip-card button:focus-visible { outline-color: #7A1626; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+    .experience-card { height: 420px; }
+    .experience-card h3 { font-size: 21px; }
+}
+
+@media (max-width: 700px) {
+    .experiences-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .experience-card { height: 370px; border-radius: 16px; }
+    .experience-card-content { padding: 22px 16px 16px; }
+    .experience-card h3 { font-size: 18px; }
+    .experience-description { font-size: 11px; }
+    #excursiones .destination-card.has-flip-card, .destination-card-flipper,
+    .destination-card-front, #excursiones .destination-card.has-flip-card .destination-info { min-height: 520px; }
+    #excursiones .destination-card.has-flip-card .destination-info { padding: 17px 15px 18px; }
+    #excursiones .destination-card.has-flip-card .card-actions { margin: 22px 0 0; }
+    .destination-card-front-copy { padding: 62px 17px 17px; }
+}
+
+@media (max-width: 480px) {
+    .experiences-grid { grid-template-columns: 1fr; gap: 14px; }
+    .experience-card { height: 350px; }
+    .experience-card-content { padding: 25px 22px 20px; }
+    .experience-card h3 { font-size: 20px; }
+    .experience-description { font-size: 12px; }
+}
+
+@media (hover: none) {
+    .experience-card:hover { transform: none; }
+    .experience-card:hover .experience-photo img { transform: none; }
+    #excursiones .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
+}

@@ -80,6 +80,88 @@ document.querySelectorAll(".destination-card [data-map-route]").forEach((link) =
 	link.setAttribute("aria-label", `Ver ruta de ${destination} en Google Maps`);
 });
 
+destinationCards.forEach((card) => {
+	const photo = card.querySelector(".destination-photo");
+	const info = card.querySelector(".destination-info");
+	const image = photo.querySelector("img");
+	const title = info.querySelector("h3");
+	const description = [...info.querySelectorAll(":scope > p:not(.card-kicker):not(.trip-details)")]
+		.map((paragraph) => paragraph.textContent.trim())
+		.join(" ");
+	const flipContainer = document.createElement("div");
+	const front = document.createElement("div");
+	const frontCopy = document.createElement("div");
+	const frontKicker = document.createElement("p");
+	const frontTitle = document.createElement("h3");
+	const frontDescription = document.createElement("p");
+	const showDetails = document.createElement("button");
+	const backButton = document.createElement("button");
+	const photoFrame = document.createElement("div");
+
+	flipContainer.className = "destination-card-flipper";
+	front.className = "destination-card-front";
+	frontCopy.className = "destination-card-front-copy";
+	frontKicker.className = "card-kicker";
+	frontKicker.textContent = info.querySelector(".card-kicker").textContent.trim();
+	frontTitle.textContent = title.textContent.trim();
+	frontDescription.textContent = description;
+	showDetails.className = "destination-flip-trigger";
+	showDetails.type = "button";
+	showDetails.dataset.cardFlip = "back";
+	showDetails.setAttribute("aria-label", `Descubrir excursión: ${title.textContent.trim()}`);
+	showDetails.innerHTML = 'Descubrir excursión <span aria-hidden="true">→</span>';
+	backButton.className = "destination-flip-back";
+	backButton.type = "button";
+	backButton.dataset.cardFlip = "front";
+	backButton.innerHTML = '<span aria-hidden="true">←</span> Volver a la foto';
+	photoFrame.className = photo.className;
+	photoFrame.append(...photo.childNodes);
+	photo.replaceWith(photoFrame);
+	info.style.setProperty("--excursion-photo", `url("${image.currentSrc || image.src}")`);
+	info.prepend(backButton);
+
+	frontCopy.append(frontKicker, frontTitle, frontDescription, showDetails);
+	front.append(photoFrame, frontCopy);
+	front.setAttribute("aria-hidden", "false");
+	info.setAttribute("aria-hidden", "true");
+	info.inert = true;
+	flipContainer.append(front, info);
+	card.replaceChildren(flipContainer);
+	card.classList.add("has-flip-card");
+
+	const setCardFace = (showBack) => {
+		card.classList.toggle("is-flipped", showBack);
+		front.setAttribute("aria-hidden", String(showBack));
+		info.setAttribute("aria-hidden", String(!showBack));
+		front.inert = showBack;
+		info.inert = !showBack;
+	};
+
+	showDetails.addEventListener("click", () => {
+		setCardFace(true);
+		backButton.focus();
+	});
+	backButton.addEventListener("click", () => {
+		setCardFace(false);
+		showDetails.focus();
+	});
+	card.addEventListener("pointerenter", (event) => {
+		if (event.pointerType === "mouse") {
+			setCardFace(true);
+		}
+	});
+	card.addEventListener("pointerleave", (event) => {
+		if (event.pointerType === "mouse" && !card.contains(document.activeElement)) {
+			setCardFace(false);
+		}
+	});
+	card.addEventListener("focusout", (event) => {
+		if (!card.contains(event.relatedTarget) && !card.matches(":hover")) {
+			setCardFace(false);
+		}
+	});
+});
+
 const createTripIcon = (name) => {
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 	const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
