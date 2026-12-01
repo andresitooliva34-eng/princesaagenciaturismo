@@ -657,33 +657,44 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
-.destination-card-front { isolation: isolate; }
+.destination-card-front {
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    background: var(--green-dark);
+}
 #excursiones .destination-card.has-flip-card .destination-photo {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
     width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 1.8;
     background: #c6d2c4;
 }
 #excursiones .destination-card.has-flip-card .destination-photo::after {
-    inset: 0;
-    background: linear-gradient(180deg, rgba(17,21,19,.08) 18%, rgba(17,21,19,.16) 42%, rgba(18,20,19,.86) 100%);
+    inset: auto 0 0;
+    height: 20%;
+    background: linear-gradient(0deg, rgba(18,20,19,.24), transparent);
 }
 #excursiones .destination-card.has-flip-card .destination-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    image-rendering: -webkit-optimize-contrast;
     transition: none;
 }
 #excursiones .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
 .destination-card-front-copy {
-    position: absolute;
-    inset: auto 0 0;
+    position: relative;
+    inset: auto;
     z-index: 2;
-    padding: 68px 22px 22px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 22px;
     color: #fff;
 }
 .destination-card-front-copy .card-kicker { margin-bottom: 7px; color: #F5DDBB; font-size: 9px; }
@@ -760,7 +771,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .destination-card-front, #excursiones .destination-card.has-flip-card .destination-info { min-height: 520px; }
     #excursiones .destination-card.has-flip-card .destination-info { padding: 17px 15px 18px; }
     #excursiones .destination-card.has-flip-card .card-actions { margin: 22px 0 0; }
-    .destination-card-front-copy { padding: 62px 17px 17px; }
+    .destination-card-front-copy { padding: 18px 17px; }
 }
 
 @media (max-width: 480px) {
