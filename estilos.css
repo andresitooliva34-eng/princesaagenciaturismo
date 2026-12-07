@@ -717,13 +717,23 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .experience-actions { flex-flow: row wrap; justify-content: flex-start; align-items: center; gap: 5px 14px; margin-top: 0; }
 .experience-actions .btn-ver-excursiones {
     min-height: 38px;
-    padding: 0;
+    padding: 8px 18px;
+    border-radius: 50px;
+    background-color: #e63946;
     color: #fff;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(230, 57, 70, .4);
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    transition: all .3s ease;
     pointer-events: auto;
+}
+.experience-actions .btn-ver-excursiones:hover {
+    background-color: #d90429;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(230, 57, 70, .6);
 }
 .experience-actions .btn-whatsapp-tarjeta {
     width: auto;
