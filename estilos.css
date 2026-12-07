@@ -238,10 +238,45 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .trip-detail-button:hover span { transform: translateX(4px); }
 .education { padding-top: 85px; padding-bottom: 95px; }
 .education-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
-.education-approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-.education-approach article { padding: 20px; border: 1px solid var(--line); background: #fbf6ed; }
-.education-approach h3 { margin-bottom: 8px; color: var(--green-dark); font-size: 15px; }
-.education-approach p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.viajes-educativos-info { position: relative; isolation: isolate; margin-bottom: 34px; }
+.header-educativo { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; text-align: center; }
+.header-educativo h2 { margin: 0; color: var(--green-dark); font-family: var(--display); font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.18; }
+.header-educativo p { max-width: 640px; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.flight-decoration { position: absolute; z-index: 0; width: clamp(96px, 12vw, 150px); height: auto; opacity: .8; pointer-events: none; }
+.flight-decoration-left { top: -38px; left: 3%; }
+.flight-decoration-right { top: -34px; right: 3%; }
+.grid-informacion { position: relative; z-index: 1; display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+.info-card { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: visible; padding: 30px 24px; border: 1px solid rgba(212,163,143,.2); border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.06); transition: transform .3s ease, box-shadow .3s ease; }
+.info-card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,0,0,.1); }
+.info-card .card-icon { display: inline-block; width: auto; height: auto; margin-bottom: 15px; background: transparent; font-size: 32px; }
+.info-card h3 { margin: 0 0 12px; color: #4a2c2a; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.info-card p { margin: 0 0 20px; color: #666; font-size: 14px; line-height: 1.6; }
+.lista-detalles, .lista-checks { display: block; margin: 0; padding: 0; list-style: none; }
+.lista-detalles li, .lista-checks li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #eaeaea; color: #444; font-size: 13.5px; line-height: 1.5; }
+.lista-detalles li::before { flex: 0 0 auto; color: var(--green); content: "✓"; font-weight: 800; }
+.info-card ul li:last-child { border-bottom: none; }
+.education-illustration { position: absolute; z-index: -1; top: 50%; width: 150px; height: auto; filter: drop-shadow(0 8px 8px rgba(80,54,46,.12)); pointer-events: none; transform: translateY(-50%); }
+.education-illustration-transport { left: -70px; }
+.education-illustration-planning { right: -70px; }
+.info-card:first-child { padding-left: 80px; padding-bottom: 72px; }
+.info-card:last-child { padding-right: 82px; padding-bottom: 72px; }
+.card-badges { position: absolute; right: 20px; bottom: 18px; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.info-badge { display: inline-flex; align-items: center; justify-content: center; padding: 7px 13px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; white-space: nowrap; box-shadow: 0 3px 8px rgba(40,34,33,.12); }
+.badge-a-medida { background: #2b9eb3; }
+.badge-a-viajes { background: #a3b139; }
+.badge-todo-incluido { align-self: flex-start; margin: 0 0 13px; background: #e0919e; }
+.badge-servicios { position: absolute; right: 20px; bottom: 18px; z-index: 1; background: #d9822b; }
+.info-card.destacado { padding-bottom: 70px; border: 1px solid rgba(212,163,143,.2); border-top: 6px solid #8a1c33; background: linear-gradient(145deg, #fff, #fdf8f6); box-shadow: 0 12px 35px rgba(200,109,81,.15); }
+.info-card.destacado:hover { box-shadow: 0 15px 35px rgba(200,109,81,.24); }
+.info-card.destacado .lista-checks { display: grid; gap: 8px; }
+.info-card.destacado .lista-checks li { align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(200,109,81,.16); border-radius: 12px; background: rgba(255,255,255,.82); font-size: 12px; }
+.info-card.destacado .included-icon { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 10px; font-size: 16px; }
+.info-card.destacado .lista-checks li:nth-child(1) .included-icon { background: #fff0cf; }
+.info-card.destacado .lista-checks li:nth-child(2) .included-icon { background: #dff1f2; }
+.info-card.destacado .lista-checks li:nth-child(3) .included-icon { background: #e4f2e8; }
+.info-card.destacado .lista-checks li:nth-child(4) .included-icon { background: #fbe5e8; }
+.info-card.destacado .lista-checks li:nth-child(5) .included-icon { background: #eee8f8; }
+.education-compass { position: absolute; right: 14px; bottom: 12px; z-index: 1; width: 50px; height: 50px; filter: drop-shadow(0 3px 4px rgba(40,34,33,.12)); pointer-events: none; }
 .education-card .destination-info { min-height: 300px; }
 .education-note { margin: 22px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .educational-moments { margin-top: 42px; }
@@ -488,6 +523,12 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .destination-info { min-height: 200px; }
     .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-informacion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .education-illustration { width: 125px; }
+    .education-illustration-transport { left: -54px; }
+    .education-illustration-planning { right: -54px; }
+    .info-card:first-child { padding-left: 62px; }
+    .info-card:last-child { padding-right: 62px; }
     .trip-dialog-panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
     .trip-dialog-image-link { min-height: 380px; }
     .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -554,8 +595,11 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .excursion-map-layout { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
     .excursion-map { min-height: 390px; }
     .map-destination-nav { max-height: 320px; padding: 16px; }
-    .education-approach { grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
-    .education-approach article { padding: 16px; }
+    .grid-informacion { grid-auto-rows: auto; grid-template-columns: 1fr; gap: 12px; margin-top: 22px; padding: 0; }
+    .info-card { padding: 20px; }
+    .info-card:first-child, .info-card:last-child { padding: 20px 20px 72px; }
+    .info-card.destacado { padding: 20px 20px 70px; }
+    .education-illustration, .flight-decoration { display: none; }
     .filter-bar { gap: 7px; margin-top: 24px; overflow-x: auto; padding-bottom: 3px; }
     .filter-button { flex: 0 0 auto; padding-inline: 12px; }
     .destination-grid { gap: 12px; }

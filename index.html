@@ -631,27 +631,103 @@
         </dialog>
 
         <section class="education section-wrap" id="viajes-educativos" aria-labelledby="education-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Viajes educativos · Carmesí Viajes</p>
-                    <h2 id="education-title">Aprender también es <em>salir a explorar.</em></h2>
+            <section class="viajes-educativos-info" aria-labelledby="education-title">
+                <header class="header-educativo">
+                    <h2 id="education-title">Aprender también es salir a explorar.</h2>
+                    <p>Propuestas de Córdoba con contenidos de historia natural, ciencia, ambiente y producción.</p>
+                </header>
+
+                <svg class="flight-decoration flight-decoration-left" viewBox="0 0 170 100" aria-hidden="true" focusable="false">
+                    <path d="M7 82C38 34 85 15 155 43" fill="none" stroke="#b8d7dc" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="2"/>
+                    <path d="m138 20 24 24-31-5 9-6-10-7 8-6Z" fill="#fff" stroke="#2b9eb3" stroke-linejoin="round" stroke-width="2"/>
+                </svg>
+                <svg class="flight-decoration flight-decoration-right" viewBox="0 0 170 100" aria-hidden="true" focusable="false">
+                    <path d="M9 49C63 12 111 27 161 78" fill="none" stroke="#e8c5cb" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="2"/>
+                    <path d="m25 23-22 26 31-8-9-5 9-8-9-5Z" fill="#fff" stroke="#c86d81" stroke-linejoin="round" stroke-width="2"/>
+                </svg>
+
+                <div class="grid-informacion">
+                    <article class="info-card">
+                        <svg class="education-illustration education-illustration-transport" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
+                            <g stroke="#b77755" stroke-linejoin="round" stroke-width="3">
+                                <path d="M18 27c0-7 5-12 12-12h92c8 0 14 6 14 14v50H18V27Z" fill="#f5cf68"/>
+                                <path d="M30 28h31v25H30zM69 28h31v25H69zM108 28h16v25h-16z" fill="#cfe8e9"/>
+                                <path d="M18 61h118v18H18z" fill="#f0b955"/>
+                                <circle cx="45" cy="80" r="11" fill="#6d6470"/>
+                                <circle cx="111" cy="80" r="11" fill="#6d6470"/>
+                                <circle cx="45" cy="80" r="4" fill="#f7eee2" stroke="none"/>
+                                <circle cx="111" cy="80" r="4" fill="#f7eee2" stroke="none"/>
+                                <path d="m23 105 35-9 24 9 31-10 27 10v42l-27-10-31 10-24-10-35 10v-42Z" fill="#fff9ed"/>
+                                <path d="m58 96-1 41m25-32v42m31-52v41" fill="none" stroke="#8ab7bd"/>
+                                <path d="m34 126 12-9 11 3 10-12m27 6 9-7 9 2" fill="none" stroke="#df9a7e" stroke-linecap="round"/>
+                                <circle cx="174" cy="124" r="25" fill="#fff" stroke="#7ab5bf"/>
+                                <path d="M174 109v16l12 7" fill="none" stroke="#7ab5bf" stroke-linecap="round"/>
+                                <path d="M174 99v5m0 40v5m25-25h-5m-40 0h-5" fill="none" stroke="#7ab5bf" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                        <div class="card-icon" aria-hidden="true">🏛️</div>
+                        <h3>Modalidad de trabajo</h3>
+                        <p>En Carmesí Viajes, cada experiencia educativa se diseña a medida de cada institución. Nuestras propuestas son flexibles: media jornada o jornada completa, combinando valles, rutas y localidades según los intereses del grupo.</p>
+                        <ul class="lista-detalles">
+                            <li>Cronograma personalizado con horarios y traslados.</li>
+                            <li>Acompañamiento de guías profesionales registrados en Córdoba.</li>
+                            <li>El docente elige y nosotros hacemos posible el recorrido.</li>
+                        </ul>
+                        <div class="card-badges" aria-label="Modalidad del servicio">
+                            <span class="info-badge badge-a-medida">A medida</span>
+                            <span class="info-badge badge-a-viajes">A Viajes</span>
+                        </div>
+                    </article>
+
+                    <article class="info-card destacado">
+                        <div class="card-icon" aria-hidden="true">🎒</div>
+                        <span class="info-badge badge-todo-incluido">Todo incluido</span>
+                        <h3>¿Qué incluyen nuestros viajes?</h3>
+                        <p>Pensamos cada detalle para que la experiencia sea cómoda, organizada y enriquecedora:</p>
+                        <ul class="lista-checks">
+                            <li><span class="included-icon" aria-hidden="true">🚌</span><span>Transporte en bus durante el recorrido.</span></li>
+                            <li><span class="included-icon" aria-hidden="true">🧭</span><span>Guía profesional registrado en la Provincia de Córdoba.</span></li>
+                            <li><span class="included-icon" aria-hidden="true">💧</span><span>Puntos de hidratación para los estudiantes.</span></li>
+                            <li><span class="included-icon" aria-hidden="true">🍎</span><span>Snack para disfrutar durante la experiencia.</span></li>
+                            <li><span class="included-icon" aria-hidden="true">📅</span><span>Planificación integral de itinerarios y cronogramas.</span></li>
+                        </ul>
+                        <svg class="education-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                            <circle cx="32" cy="32" r="25" fill="#fff8ed" stroke="#d7a866" stroke-width="2"/>
+                            <circle cx="32" cy="32" r="19" fill="none" stroke="#e9c98d" stroke-width="1.5"/>
+                            <path d="m39 22-5 14-10 6 5-14 10-6Z" fill="#c86d81" stroke="#8a1c33" stroke-linejoin="round" stroke-width="1.5"/>
+                            <circle cx="32" cy="32" r="2.5" fill="#8a1c33"/>
+                            <path d="M32 10v4m0 36v4M10 32h4m36 0h4" stroke="#d7a866" stroke-linecap="round" stroke-width="2"/>
+                        </svg>
+                    </article>
+
+                    <article class="info-card">
+                        <svg class="education-illustration education-illustration-planning" viewBox="0 0 200 190" aria-hidden="true" focusable="false">
+                            <g stroke="#7798a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+                                <path d="M25 19h89a8 8 0 0 1 8 8v126a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8V27a8 8 0 0 1 8-8Z" fill="#fffaf1"/>
+                                <path d="M39 19v142" stroke="#e1a6a8"/>
+                                <path d="M34 34h10m-10 20h10m-10 20h10m-10 20h10m-10 20h10m-10 20h10" stroke="#e1a6a8"/>
+                                <path d="m54 51 5 5 9-11m-14 39 5 5 9-11m-14 39 5 5 9-11" fill="none" stroke="#83a96e"/>
+                                <path d="M78 52h31M78 91h31M78 130h26" stroke="#bdd0d1"/>
+                                <path d="M53 15v9m18-9v9m18-9v9m18-9v9" stroke="#c86d81"/>
+                                <path d="m153 32 20 18-44 51-18 7 3-19 39-57Z" fill="#f3cf75" stroke="#b77755"/>
+                                <path d="m146 41 20 18m-55 43 9 7" stroke="#fff3d4"/>
+                                <path d="M119 107c-4 9-1 19 6 25l14 12 8 22 17-5-4-25c-1-8-5-14-12-19l-13-10-7 10-9-8Z" fill="#f0c2ae" stroke="#bd8170"/>
+                                <path d="m123 126 17 10m-12-20 11 9m-3 17 10 5" fill="none" stroke="#bd8170"/>
+                            </g>
+                        </svg>
+                        <div class="card-icon" aria-hidden="true">📋</div>
+                        <h3>¿De qué nos ocupamos?</h3>
+                        <p>Nos encargamos de la organización integral, acompañando a la institución desde la planificación inicial hasta el regreso:</p>
+                        <ul class="lista-detalles">
+                            <li>Gestión de turnos y reservas en atractivos.</li>
+                            <li>Armado de la carpeta de viaje (Ministerio de Educación).</li>
+                            <li>Asesoramiento docente y reuniones informativas para familias.</li>
+                            <li>Coordinación y seguimiento ante imprevistos.</li>
+                        </ul>
+                        <span class="info-badge badge-servicios">Servicios 360°</span>
+                    </article>
                 </div>
-                <p class="section-intro">Propuestas de Córdoba con contenidos de historia, naturaleza, ciencia, ambiente y producción. Abrí cada ficha para ver el recorrido y la imagen del folleto.</p>
-            </div>
-            <div class="education-approach" aria-label="Cómo organizamos los viajes educativos">
-                <article>
-                    <h3>Diseño pedagógico</h3>
-                    <p>Comenzamos con una reunión presencial o por Meet y diseñamos la salida según los objetivos educativos y la planificación de cada institución.</p>
-                </article>
-                <article>
-                    <h3>Acompañamiento y materiales</h3>
-                    <p>Preparamos la carpeta del viaje, autorizaciones impresas y un PDF del destino para trabajar en clase. Acompañamos antes, durante y después.</p>
-                </article>
-                <article>
-                    <h3>Servicios y seguridad</h3>
-                    <p>Coordinamos transporte, turnos y servicios; el folleto contempla guías profesionales, coordinación, agua y snack. Incluye seguro al viajero y transporte habilitado y asegurado.</p>
-                </article>
-            </div>
+            </section>
             <div class="education-grid">
                 <article class="destination-card education-card" id="educativo-cordoba-capital" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Córdoba Capital">
