@@ -82,6 +82,7 @@ const whatsappConfig = {
 	},
 	messages: {
 		default: "Hola, quiero consultar por los servicios de Carmesí Viajes y Turismo.",
+		hero: "Hola, vi los destinos que dejan huella y quiero descubrir opciones para mi próximo viaje. ¿Me comparten información y fechas disponibles?",
 		educativos: "Hola, quiero consultar por los viajes educativos de Carmesí Viajes.",
 		excursiones: "Hola, quiero recibir información sobre las excursiones disponibles.",
 		nacionales: "Hola, quiero consultar por los viajes nacionales.",
@@ -89,15 +90,15 @@ const whatsappConfig = {
 	},
 };
 
-const setWhatsappLink = (link) => {
+const setWhatsappLink = (link, messageOverride) => {
 	const destination = link.dataset.whatsappDestination;
 	const category = link.dataset.whatsappCategory;
 	const categoryMessage = category && whatsappConfig.messages[category]
 		? whatsappConfig.messages[category]
 		: whatsappConfig.messages.default;
-	const message = destination
+	const message = messageOverride || (destination
 		? `${categoryMessage} Me interesa ${destination}.`
-		: categoryMessage;
+		: categoryMessage);
 	const query = new URLSearchParams({ text: message });
 	const phone = whatsappConfig.recipients[link.dataset.whatsappRecipient] || whatsappConfig.phone;
 	link.href = `https://wa.me/${phone}?${query.toString()}`;
@@ -872,3 +873,41 @@ if (cursorTrail && !prefersReducedMotion.matches) {
 		}
 	}, { passive: true });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+	const hero = document.querySelector(".hero-section");
+	if (!hero) {
+		return;
+	}
+
+	const heroWhatsappLink = hero.querySelector(".hero-actions .button-whatsapp");
+	const heroImage = hero.querySelector(".hero-image");
+
+	if (heroWhatsappLink) {
+		heroWhatsappLink.addEventListener("click", () => {
+			setWhatsappLink(heroWhatsappLink, whatsappConfig.messages.hero);
+		});
+	}
+
+	if (prefersReducedMotion.matches) {
+		return;
+	}
+
+	hero.classList.add("is-entering");
+
+	if (heroImage) {
+		let animationFramePending = false;
+		window.addEventListener("scroll", () => {
+			if (animationFramePending) {
+				return;
+			}
+
+			animationFramePending = true;
+			window.requestAnimationFrame(() => {
+				const offset = Math.min(window.scrollY * 0.025, 12);
+				heroImage.style.setProperty("--hero-parallax-y", `${offset}px`);
+				animationFramePending = false;
+			});
+		}, { passive: true });
+	}
+});

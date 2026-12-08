@@ -97,10 +97,20 @@ button { color: inherit; font: inherit; }
 .hero { position: relative; isolation: isolate; display: flex; width: 100%; height: min(82vh, 850px); min-height: 75vh; max-height: 85vh; align-items: flex-end; overflow: hidden; background: #382426; color: var(--white); }
 .hero-video-container { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .hero-image, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-image { z-index: 0; object-fit: cover; object-position: center 54%; filter: blur(12px) brightness(.78); opacity: .78; transform: scale(1.05); }
+.hero-image { z-index: 0; object-fit: cover; object-position: center 54%; filter: blur(12px) brightness(.78); opacity: .78; transform: translate3d(0, var(--hero-parallax-y, 0px), 0) scale(1.05); }
 .hero-bg-video { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; object-position: 72% 25%; }
 .hero-overlay { z-index: 2; background: linear-gradient(to top right, rgba(0, 0, 0, .75) 0%, rgba(0, 0, 0, .25) 45%, rgba(0, 0, 0, 0) 100%); }
-.hero-content { position: relative; z-index: 3; width: min(540px, calc(100% - 96px)); max-width: 540px; margin: 0 auto 0 max(48px, calc((100vw - 1160px) / 2)); padding: 0 0 124px; animation: rise-in .7s ease both; }
+.hero-content { position: relative; z-index: 3; width: min(540px, calc(100% - 96px)); max-width: 540px; margin: 0 auto 0 max(48px, calc((100vw - 1160px) / 2)); padding: 0 0 124px; }
+.hero.is-entering .hero-content > *, .hero.is-entering .hero-scroll { animation: hero-element-enter .55s ease both; }
+.hero.is-entering .hero-eyebrow { animation-delay: .06s; }
+.hero.is-entering #hero-title { animation-delay: .14s; }
+.hero.is-entering .hero-copy { animation-delay: .22s; }
+.hero.is-entering .hero-actions { animation-delay: .3s; }
+.hero.is-entering .hero-scroll { animation-delay: .38s; }
+.hero-title-copy { display: inline; }
+.hero-keywords { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .12em .22em; margin-left: .08em; color: #E6C79C; font-size: .72em; animation: hero-keywords-hop 2.2s ease-in-out infinite; }
+.hero-keywords > span { display: inline-block; color: #E6C79C; -webkit-text-fill-color: #E6C79C; text-shadow: 0 1px 7px rgba(230,199,156,.45); }
+.hero-keywords > span + span::before { content: "·"; margin-right: .18em; color: #F3D28C; -webkit-text-fill-color: #F3D28C; }
 .eyebrow { margin: 0 0 19px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
 .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--white); text-shadow: 0 2px 3px rgba(0, 0, 0, .5); }
 .hero-eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
@@ -142,6 +152,16 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: 0; }
 @keyframes title-sparkle {
     0%, 100% { opacity: 0; transform: scale(.35) rotate(0deg); }
     38%, 62% { opacity: 1; transform: scale(1) rotate(38deg); }
+}
+@keyframes hero-element-enter {
+    from { opacity: 0; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+}
+@keyframes hero-keywords-hop {
+    0%, 72%, 100% { transform: translateY(0); }
+    80% { transform: translateY(-5px); }
+    87% { transform: translateY(0); }
+    93% { transform: translateY(-2px); }
 }
 h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 .hero-copy { max-width: 540px; margin-bottom: 16px; color: rgba(255,255,255,.92); font-size: clamp(.7rem, 1.1vw, .92rem); line-height: 1.4; text-shadow: 0 2px 3px rgba(0, 0, 0, .5); white-space: nowrap; }
@@ -704,6 +724,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .landscape-bus-motion { display: none; }
     .title-spark { opacity: .75; }
+    .hero-keywords { animation: none; }
     .bouncing-title .bounce-letter { transform: none !important; }
 }
 
