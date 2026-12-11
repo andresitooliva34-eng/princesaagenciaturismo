@@ -498,7 +498,7 @@ const educationalPhotoPacks = {
 		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo el centro histórico de Córdoba" },
 	],
 	"educativo-punilla-san-roque": [
-		{ src: "img/Educativos/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
+		{ src: "img/Educativos/punilla y dique san roque/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
 	],
 	"educativo-punilla-la-cumbre": [
 		{ src: "img/Educativos/06-punilla-la-cumbre-foto.jpg", alt: "Fauna serrana en Punilla y La Cumbre" },
