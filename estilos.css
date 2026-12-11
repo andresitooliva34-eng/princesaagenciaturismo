@@ -264,7 +264,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .education-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
 .viajes-educativos-info { position: relative; isolation: isolate; margin: 40px 0 34px; padding-top: 20px; }
 .header-educativo { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding-top: 20px; text-align: center; }
-.header-educativo h2 { margin: 0; color: var(--green-dark); font-family: var(--display); font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.18; }
+.header-educativo h2 { margin: 0; background: linear-gradient(100deg, #7a1626, #c86d51 28%, #d29b39 52%, #2b9eb3 76%, #1e462e); background-size: 200% 100%; background-position: 0 50%; background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 7px rgba(122,22,38,.14)); font-family: var(--display); font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.18; animation: education-title-color-shift 7s ease-in-out infinite alternate; }
 .header-educativo p { max-width: 640px; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .flight-decoration { position: absolute; z-index: 0; width: clamp(96px, 12vw, 150px); height: auto; opacity: .8; pointer-events: none; }
 .flight-decoration-left { top: -38px; left: 3%; }
@@ -546,6 +546,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 @keyframes trip-dialog-backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rise-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes rainbowAnimation { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes education-title-color-shift { from { background-position: 0 50%; } to { background-position: 100% 50%; } }
 @keyframes pageAuroraMove { from { transform: translate3d(-12%, -8%, 0) scale(.9); } to { transform: translate3d(14%, 12%, 0) scale(1.14); } }
 @keyframes mountainDrift { from { translate: -1.5% 0; } to { translate: 1.5% -1.2%; } }
 @keyframes riverDrift { from { translate: -2% 1%; } to { translate: 2% -1%; } }
