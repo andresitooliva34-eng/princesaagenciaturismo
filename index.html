@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="estilos.css?v=hero-keywords-hop-20261208">
+    <link rel="stylesheet" href="estilos.css?v=educational-photo-packs-20261211">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    <script src="script.js?v=hero-keywords-hop-20261208" defer></script>
+    <script src="script.js?v=educational-photo-packs-20261211" defer></script>
 </head>
 <body>
     <div class="page-aurora" aria-hidden="true">
@@ -178,7 +178,7 @@
                 <div class="experiences-grid">
                     <article class="experience-card">
                         <div class="experience-photo">
-                            <span class="experience-photo-frame"><img src="img/imagenes%20principales/descarga%20%284%29.jfif" alt="Viajes educativos" loading="lazy"></span>
+                            <span class="experience-photo-frame"><img src="img/nueva2.jpeg" alt="Viajes educativos" loading="lazy"></span>
                             <span class="experience-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11v5c3 2.5 7 2.5 10 0v-5M21 9v6"/></svg></span>
                         </div>
                         <div class="experience-card-content">
@@ -613,9 +613,10 @@
                     <section class="trip-dialog-itinerary-section" id="trip-dialog-itinerary-section" aria-labelledby="trip-dialog-itinerary-title" hidden>
                         <h3 class="trip-dialog-section-title" id="trip-dialog-itinerary-title">Itinerario</h3>
                         <ol class="trip-dialog-timeline" id="trip-dialog-timeline"></ol>
-                        <a class="trip-dialog-photos-link" id="trip-dialog-photos-link" href="#fotos-viajes-estudiantiles" aria-controls="fotos-viajes-estudiantiles" hidden>
-                            Ver fotos de los viajes estudiantiles <span aria-hidden="true">↗</span>
-                        </a>
+                    </section>
+                    <section class="trip-dialog-photo-pack" id="trip-dialog-photo-pack" aria-labelledby="trip-dialog-photo-pack-title" hidden>
+                        <h3 class="trip-dialog-section-title" id="trip-dialog-photo-pack-title">Fotos del destino</h3>
+                        <div class="trip-dialog-photo-grid" id="trip-dialog-photo-grid"></div>
                     </section>
                     <section class="trip-dialog-services-section" id="trip-dialog-services-section" aria-label="Servicios del viaje" hidden>
                         <div class="trip-dialog-services-column">
@@ -640,6 +641,7 @@
                 <symbol id="trip-icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path></symbol>
                 <symbol id="trip-icon-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6m0-6-6 6"></path></symbol>
                 <symbol id="trip-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5m0-8h.01"></path></symbol>
+                <symbol id="trip-icon-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21.5v-16Z"></path><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"></path><path d="M6 7h2m-2 3h2m8-3h2m-2 3h2"></path></symbol>
             </svg>
         </dialog>
 
@@ -662,7 +664,7 @@
                 <div class="grid-informacion">
                     <article class="info-card">
                         <div class="foto-sede-container">
-                            <img class="foto-sede-badge" src="img/princesa.jpeg" alt="Jessi, integrante de Carmesí Viajes y Turismo" loading="lazy" decoding="async">
+                            <img class="foto-sede-badge" src="img/nueva.jpeg" alt="Experiencia educativa en museo" loading="lazy" decoding="async">
                         </div>
                         <svg class="education-illustration education-illustration-transport" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
                             <g stroke="#b77755" stroke-linejoin="round" stroke-width="3">
@@ -711,7 +713,7 @@
 
                     <article class="info-card">
                         <div class="foto-sede-container">
-                            <img class="foto-sede-badge" src="img/princesa.jpeg" alt="Jessi, integrante de Carmesí Viajes y Turismo" loading="lazy" decoding="async">
+                            <img class="foto-sede-badge" src="img/nueva.jpeg" alt="Experiencia educativa en museo" loading="lazy" decoding="async">
                         </div>
                         <svg class="education-illustration education-illustration-planning" viewBox="0 0 200 190" aria-hidden="true" focusable="false">
                             <g stroke="#7798a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
@@ -743,26 +745,26 @@
             <div class="education-grid">
                 <article class="destination-card education-card" id="educativo-cordoba-capital" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Córdoba Capital">
-                        <img src="img/portada%20viajes%20educativos/C%C3%B3rdoba%20Capital%2C%20%20Argentina.jfif" alt="Córdoba Capital, Argentina" loading="lazy">
+                        <img src="img/Educativos/04-cordoba-capital-foto.jpg" alt="Córdoba Capital, Argentina" loading="lazy">
                         <span class="photo-label">Ciudad · patrimonio</span>
                     </a>
                     <div class="destination-info">
                         <p class="card-kicker">Historia · cultura · naturaleza</p>
                         <h3>Córdoba Capital</h3>
-                        <p>Un recorrido urbano para descubrir patrimonio colonial, museos, espacios culturales y propuestas de ciencia y naturaleza.</p>
-                        <p class="trip-details">Contenidos y paradas se coordinan según el grupo y la salida.</p>
-                        <div class="trip-itinerary" hidden><p>El folleto reúne alternativas de cultura y deporte, naturaleza y ciencias, e historia: Estadio Kempes, Paseo del Buen Pastor y Museo del Cuarteto; Reserva San Martín, Parque de la Biodiversidad, Museo Cielo y Tierra y Museo de Ciencias Naturales; Plaza San Martín, Manzana Jesuítica y Museo de Antropología.</p><p>La propuesta permite combinar espacios según los objetivos y el grupo. El folleto también menciona Canal 12 y Paseo Andalucía.</p><p>Consultanos para organizar el itinerario, nivel educativo, fechas y disponibilidad.</p></div>
+                        <p>Descubrí Córdoba desde una mirada educativa, cultural, histórica y científica!</p>
+                        <p class="trip-details">Te proponemos diferentes <em>ejes temáticos</em>, pensados para acompañar los contenidos de la currícula escolar y transformar el aprendizaje en una experiencia vivencial.</p>
+                        <div class="trip-itinerary" hidden><p>Cada docente podrá seleccionar el eje que desea trabajar, combinando diferentes temáticas y espacios de interés según los objetivos pedagógicos de su grupo.</p><p>¡Vos elegís los contenidos, nosotros diseñamos el recorrido!</p><p>Carmesí Viajes te invita a llevar el aula más allá de sus paredes. ❤️</p></div>
                         <button class="trip-detail-button" type="button" data-open-trip>Ver propuesta y folleto <span aria-hidden="true">↗</span></button>
                         <div class="card-actions">
                             <a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="educativos" data-whatsapp-destination="Córdoba Capital">💬 Consultar por WhatsApp</a>
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/C%C3%B3rdoba%20Capital%2C%20%20Argentina.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/04-cordoba-capital-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-punilla-san-roque" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo por Punilla y el Dique San Roque">
-                        <img src="img/portada%20viajes%20educativos/El%20San%20Roque%20a%20full_%20Este%20jueves%20el%20lago%20lleg%C3%B3%20al%20nivel%20del%20vertedero%20%E2%80%93%20VIDEO.jfif" alt="Dique San Roque, Punilla" loading="lazy">
+                        <img src="img/Educativos/05-punilla-foto.jpg" alt="Paisaje del Dique San Roque, Punilla" loading="lazy">
                         <span class="photo-label">Punilla · diques</span>
                     </a>
                     <div class="destination-info">
@@ -777,11 +779,11 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/El%20San%20Roque%20a%20full_%20Este%20jueves%20el%20lago%20lleg%C3%B3%20al%20nivel%20del%20vertedero%20%E2%80%93%20VIDEO.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/05-punilla-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-punilla-la-cumbre" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo Punilla y La Cumbre">
-                        <img src="img/portada%20viajes%20educativos/Valle%20de%20Punilla%20-%20C%C3%B3rdoba%20-%20Argentina.jfif" alt="Valle de Punilla, Córdoba" loading="lazy">
+                        <img src="img/Educativos/06-punilla-la-cumbre-foto.jpg" alt="Fauna serrana en Punilla y La Cumbre" loading="lazy">
                         <span class="photo-label">La Cumbre · naturaleza</span>
                     </a>
                     <div class="destination-info">
@@ -796,11 +798,11 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/Valle%20de%20Punilla%20-%20C%C3%B3rdoba%20-%20Argentina.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/06-punilla-la-cumbre-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-ansenuza" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Mar Chiquita y Ansenuza">
-                        <img src="img/portada%20viajes%20educativos/mar%20chiquita.jfif" alt="Mar Chiquita y Ansenuza, Córdoba" loading="lazy">
+                        <img src="img/Educativos/07-mar-chiquita-foto.jpg" alt="Paisaje del Hotel Viena en Mar Chiquita" loading="lazy">
                         <span class="photo-label">Ansenuza · humedal</span>
                     </a>
                     <div class="destination-info">
@@ -815,11 +817,11 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/mar%20chiquita.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/07-mar-chiquita-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-cerro-colorado" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Cerro Colorado">
-                        <img src="img/portada%20viajes%20educativos/cerro%20colorado.jfif" alt="Cerro Colorado, Córdoba" loading="lazy">
+                        <img src="img/Educativos/08-cerro-colorado-foto.jpg" alt="Arquitectura tradicional de Cerro Colorado" loading="lazy">
                         <span class="photo-label">Reserva natural y cultural</span>
                     </a>
                     <div class="destination-info">
@@ -834,11 +836,11 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/cerro%20colorado.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/08-cerro-colorado-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-caroya-jesus-maria" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle del viaje educativo a Colonia Caroya y Jesús María">
-                        <img src="img/portada%20viajes%20educativos/Iglesia%20de%20Jesus%20Maria.jfif" alt="Iglesia de Jesús María" loading="lazy">
+                        <img src="img/Educativos/09-caroya-jesus-maria-foto.jpg" alt="Estancia Jesuítica de Jesús María" loading="lazy">
                         <span class="photo-label">Producción · historia</span>
                     </a>
                     <div class="destination-info">
@@ -853,11 +855,11 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/Iglesia%20de%20Jesus%20Maria.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/09-caroya-jesus-maria-foto.jpg" hidden></span>
                 </article>
                 <article class="destination-card education-card" id="educativo-granjas" data-whatsapp-category="educativos">
                     <a class="destination-photo" href="#viajes-educativos" data-open-trip aria-label="Ver detalle de las granjas educativas">
-                        <img src="img/portada%20viajes%20educativos/Granja%20educativa.jfif" alt="Granja educativa en Córdoba" loading="lazy">
+                        <img src="img/Educativos/10-granjas-educativas-foto.jpg" alt="Visita educativa a una granja en Córdoba" loading="lazy">
                         <span class="photo-label">Campo · experiencias</span>
                     </a>
                     <div class="destination-info">
@@ -872,7 +874,7 @@
                             <a class="card-map-link" href="https://www.google.com/maps/dir/?api=1" data-map-route target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Ver ruta en Mapa</span></a>
                         </div>
                     </div>
-                    <span class="education-source" data-detail-image="img/portada%20viajes%20educativos/Granja%20educativa.jfif" hidden></span>
+                    <span class="education-source" data-detail-image="img/Educativos/10-granjas-educativas-foto.jpg" hidden></span>
                 </article>
             </div>
             <p class="education-note">Las imágenes ilustran los destinos de cada propuesta educativa. Las actividades, fechas y servicios se confirman al consultar.</p>
@@ -915,56 +917,14 @@
                 <div class="educational-photo-gallery" id="fotos-viajes-estudiantiles" tabindex="-1">
                     <h4>Más fotos de nuestras experiencias educativas</h4>
                     <div class="educational-photo-grid">
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_171905183.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172050534.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172116612.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172131967.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172147338.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172159392.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_172355062.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_173047300.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/20220317_173133170.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
                         <figure class="educational-photo-tile"><img src="img/primeras%20fotos/buen%20pastor.jpg" alt="Paseo del Buen Pastor" loading="lazy" decoding="async"></figure>
                         <figure class="educational-photo-tile"><img src="img/primeras%20fotos/Fachada-Legislatura.jpg" alt="Fachada de la Legislatura" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/fadea%2B.png" alt="Visita educativa a FAdeA" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104826962_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104833575_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104843529_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104844665_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104851379_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104852644_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_153434563_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_153436368_MFNR.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0228.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0239.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0240.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0241.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0242.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0243.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0244.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0245.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0246.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0247%281%29.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0247.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220316-WA0248.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0093.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0094.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0096.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0097.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0098.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0100.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0101.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG-20220317-WA0102.jpg" alt="Fotografía de una experiencia educativa" loading="lazy" decoding="async"></figure>
+                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/IMG_20250930_104826962_MFNR.jpg" alt="Grupo de estudiantes en una visita a la Manzana Jesuítica" loading="lazy" decoding="async"></figure>
                         <figure class="educational-photo-tile"><img src="img/primeras%20fotos/kempes.jpg" alt="Estadio Mario Alberto Kempes" loading="lazy" decoding="async"></figure>
                         <figure class="educational-photo-tile"><img src="img/primeras%20fotos/Manzana-Jesu%C3%ADta.jpg" alt="Manzana Jesuítica" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/museo%20de%20zoologia.jpg" alt="Museo de Zoología" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/Museo-Sobremonte-01-1.jpg" alt="Museo Sobremonte" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/museozoo.jpg" alt="Museo de Zoología" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/parque%20biodiversidad.jpg" alt="Parque de la Biodiversidad" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/paseo%20nueva%20andalucia.jpg" alt="Paseo Nueva Andalucía" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/plaza%20san%20martin.jpg" alt="Plaza San Martín" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/plaza-cielo-tierra-42.jpg" alt="Plaza Cielo Tierra" loading="lazy" decoding="async"></figure>
-                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/reserva%20natural%20san%20martin.jpg" alt="Reserva Natural San Martín" loading="lazy" decoding="async"></figure>
+                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/parque%20biodiversidad.jpg" alt="Paisaje verde del Parque de la Biodiversidad" loading="lazy" decoding="async"></figure>
+                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/plaza-cielo-tierra-42.jpg" alt="Interior del centro de ciencias Plaza Cielo Tierra" loading="lazy" decoding="async"></figure>
+                        <figure class="educational-photo-tile"><img src="img/primeras%20fotos/reserva%20natural%20san%20martin.jpg" alt="Vista aérea de la Reserva Natural San Martín" loading="lazy" decoding="async"></figure>
                     </div>
                 </div>
             </div>

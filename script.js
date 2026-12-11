@@ -54,7 +54,6 @@ if (excursionGrid) {
 const educationCards = document.querySelectorAll(".education-grid .education-card");
 const tripDialog = document.querySelector("#trip-dialog");
 const tripDialogClose = tripDialog.querySelector(".trip-dialog-close");
-const tripDialogPhotosLink = document.querySelector("#trip-dialog-photos-link");
 const tripDialogImageLink = document.querySelector("#trip-dialog-image-link");
 const tripDialogImage = document.querySelector("#trip-dialog-image");
 const tripDialogRegion = document.querySelector("#trip-dialog-region");
@@ -69,6 +68,8 @@ const tripDialogServicesSection = document.querySelector("#trip-dialog-services-
 const tripDialogIncludes = document.querySelector("#trip-dialog-includes");
 const tripDialogExcludes = document.querySelector("#trip-dialog-excludes");
 const tripDialogServiceNotes = document.querySelector("#trip-dialog-service-notes");
+const tripDialogPhotoPack = document.querySelector("#trip-dialog-photo-pack");
+const tripDialogPhotoGrid = document.querySelector("#trip-dialog-photo-grid");
 const tripDialogWhatsapp = document.querySelector("#trip-dialog-whatsapp");
 const tripDialogWhatsappLabel = document.querySelector("#trip-dialog-whatsapp-label");
 const excursionMapElement = document.querySelector("#excursion-map");
@@ -278,7 +279,7 @@ const renderTripOverview = (title, detailsText, isEducational) => {
 	appendOverviewItem("Destino", title, "pin");
 	if (isEducational) {
 		if (detailsText) {
-			appendOverviewItem("Organización", detailsText, "info");
+			appendOverviewItem("Organización", detailsText, "book");
 		}
 		tripDialogOverviewSection.hidden = tripDialogOverview.childElementCount === 0;
 		return { departure: null, returnTime: null };
@@ -313,7 +314,7 @@ const getItineraryTitle = (text, isEducational) => {
 			return "Alternativas del folleto";
 		}
 		if (/consult|fechas?|disponibilidad|coordina|confirm/i.test(text)) {
-			return "A coordinar";
+			return "Coordinación previa";
 		}
 		if (/objetivos?|combinar|elección|personaliza/i.test(text)) {
 			return "Diseño de la propuesta";
@@ -344,14 +345,14 @@ const getItineraryTitle = (text, isEducational) => {
 	return "Actividad";
 };
 
-const appendTimelineItem = (time, title, description, isEndpoint = false) => {
+const appendTimelineItem = (time, title, description, isEndpoint = false, isEducational = false) => {
 	const item = document.createElement("li");
 	const timeElement = document.createElement("span");
 	const marker = document.createElement("span");
 	const copy = document.createElement("div");
 	const heading = document.createElement("h4");
 	const paragraph = document.createElement("p");
-	item.className = `trip-dialog-timeline-item${isEndpoint ? " is-endpoint" : ""}`;
+	item.className = `trip-dialog-timeline-item${isEndpoint ? " is-endpoint" : ""}${isEducational ? " is-educational" : ""}`;
 	timeElement.className = "trip-dialog-timeline-time";
 	marker.className = "trip-dialog-timeline-marker";
 	marker.setAttribute("aria-hidden", "true");
@@ -359,6 +360,9 @@ const appendTimelineItem = (time, title, description, isEndpoint = false) => {
 	timeElement.textContent = time;
 	heading.textContent = title;
 	paragraph.textContent = description;
+	if (description === "¡Vos elegís los contenidos, nosotros diseñamos el recorrido!") {
+		paragraph.className = "trip-dialog-timeline-callout";
+	}
 	copy.append(heading, paragraph);
 	item.append(timeElement, marker, copy);
 	tripDialogTimeline.append(item);
@@ -374,9 +378,18 @@ const renderTripTimeline = (itinerary, times, isEducational) => {
 	paragraphs.forEach((paragraph) => {
 		const text = paragraph.textContent.trim();
 		if (text) {
-			appendTimelineItem(isEducational ? "A coordinar" : getItineraryTiming(text), getItineraryTitle(text, isEducational), text);
+			appendTimelineItem(isEducational ? "" : getItineraryTiming(text), getItineraryTitle(text, isEducational), text, false, isEducational);
 		}
 	});
+	if (isEducational) {
+		appendTimelineItem(
+			"",
+			"Almuerzos",
+			"Almuerzo opcional. Los costos se consultan en el día.",
+			false,
+			true,
+		);
+	}
 	if (times.returnTime) {
 		const returnLabel = `${times.returnTime[1]} hs${times.returnTime[2] ? " · aprox." : ""}`;
 		appendTimelineItem(returnLabel, "Regreso", `Horario de regreso informado: ${returnLabel}`, true);
@@ -437,6 +450,10 @@ const renderServiceList = (list, services, iconName, fallback) => {
 };
 
 const renderTripServices = (card, tripDetails, isEducational) => {
+	if (isEducational) {
+		tripDialogServicesSection.hidden = true;
+		return;
+	}
 	const services = parseServices(card, tripDetails, !isEducational);
 	const fallback = isEducational
 		? "No detallado en esta propuesta."
@@ -470,13 +487,66 @@ const renderTripServices = (card, tripDetails, isEducational) => {
 	tripDialogServicesSection.hidden = false;
 };
 
+const educationalPhotoPacks = {
+	"educativo-cordoba-capital": [
+		{ src: "img/Educativos/04-cordoba-capital-foto.jpg", alt: "Iglesia de los Capuchinos en Córdoba" },
+		{ src: "img/Educativos/cordoba/cordoba.jpeg", alt: "Estudiantes en una visita educativa por Córdoba" },
+		{ src: "img/Educativos/cordoba/cordoba4.jpeg", alt: "Grupo escolar frente al monumento AMO CBA" },
+		{ src: "img/Educativos/cordoba/kempes.jpeg", alt: "Estudiantes durante una visita al estadio Kempes" },
+		{ src: "img/Educativos/cordoba/museocordoba.jpeg", alt: "Estudiantes recorriendo un museo de Córdoba" },
+		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.08.13 AM.jpeg", alt: "Estudiantes explorando una exhibición interactiva" },
+		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo el centro histórico de Córdoba" },
+	],
+	"educativo-punilla-san-roque": [
+		{ src: "img/Educativos/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
+	],
+	"educativo-punilla-la-cumbre": [
+		{ src: "img/Educativos/06-punilla-la-cumbre-foto.jpg", alt: "Fauna serrana en Punilla y La Cumbre" },
+	],
+	"educativo-ansenuza": [
+		{ src: "img/Educativos/07-mar-chiquita-foto.jpg", alt: "Hotel Viena junto a la laguna de Mar Chiquita" },
+		{ src: "img/Educativos/mar chiquita/marchiquita.jpeg", alt: "Cartel de Miramar de Ansenuza" },
+		{ src: "img/Educativos/mar chiquita/marchiquita2.jpeg", alt: "Grupo de estudiantes en la costa de Ansenuza" },
+	],
+	"educativo-cerro-colorado": [
+		{ src: "img/Educativos/08-cerro-colorado-foto.jpg", alt: "Construcción tradicional de Cerro Colorado" },
+	],
+	"educativo-caroya-jesus-maria": [
+		{ src: "img/Educativos/09-caroya-jesus-maria-foto.jpg", alt: "Estancia Jesuítica de Jesús María" },
+	],
+	"educativo-granjas": [
+		{ src: "img/Educativos/10-granjas-educativas-foto.jpg", alt: "Estudiantes conociendo animales en una granja educativa" },
+	],
+};
+
+const renderTripPhotoPack = (card, isEducational) => {
+	const photos = isEducational ? educationalPhotoPacks[card.id] || [] : [];
+	tripDialogPhotoGrid.replaceChildren();
+	tripDialogPhotoPack.hidden = photos.length === 0;
+	photos.forEach(({ src, alt }) => {
+		const link = document.createElement("a");
+		const image = document.createElement("img");
+		const imageUrl = new URL(src, document.baseURI).href;
+		link.className = "trip-dialog-photo-link";
+		link.href = imageUrl;
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+		link.setAttribute("aria-label", `Abrir foto: ${alt}`);
+		image.src = imageUrl;
+		image.alt = alt;
+		image.loading = "lazy";
+		image.decoding = "async";
+		link.append(image);
+		tripDialogPhotoGrid.append(link);
+	});
+};
+
 const openTripDialog = (card) => {
 	const title = card.querySelector("h3").textContent.trim();
 	const image = card.querySelector(".destination-photo img");
 	const itinerary = card.querySelector(".trip-itinerary");
 	const isEducational = card.dataset.whatsappCategory === "educativos";
 
-	tripDialogPhotosLink.hidden = !isEducational;
 	tripDialogImage.src = image.currentSrc || image.src;
 	const fullPageImage = card.querySelector(".education-source")?.dataset.detailImage;
 	tripDialogImageLink.href = fullPageImage
@@ -493,6 +563,7 @@ const openTripDialog = (card) => {
 	const times = renderTripOverview(title, detailsText, isEducational);
 	renderTripTimeline(itinerary, times, isEducational);
 	renderTripServices(card, tripDetails, isEducational);
+	renderTripPhotoPack(card, isEducational);
 	tripDialogWhatsapp.dataset.whatsappCategory = card.dataset.whatsappCategory || "excursiones";
 	tripDialogWhatsapp.dataset.whatsappDestination = title;
 	tripDialog.classList.toggle("is-educational", isEducational);
@@ -783,27 +854,6 @@ const closeTripDialog = () => {
 	};
 	tripDialog.addEventListener("animationend", finishClosing);
 };
-
-tripDialogPhotosLink.addEventListener("click", (event) => {
-	event.preventDefault();
-	const photoGallery = document.querySelector(tripDialogPhotosLink.getAttribute("href"));
-	const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const navigateToPhotoGallery = () => {
-		window.history.replaceState(null, "", tripDialogPhotosLink.hash);
-		photoGallery.scrollIntoView({
-			behavior: prefersReducedMotion ? "auto" : "smooth",
-			block: "start",
-		});
-		photoGallery.focus({ preventScroll: true });
-	};
-	if (prefersReducedMotion) {
-		closeTripDialog();
-		navigateToPhotoGallery();
-		return;
-	}
-	tripDialog.addEventListener("close", navigateToPhotoGallery, { once: true });
-	closeTripDialog();
-});
 
 tripDialogClose.addEventListener("click", closeTripDialog);
 tripDialog.addEventListener("cancel", (event) => {
