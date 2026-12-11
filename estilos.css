@@ -401,6 +401,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .trip-dialog-service-notes { display: grid; grid-column: 1 / -1; gap: 4px; margin: 0; padding: 12px 14px; border-radius: 10px; background: #fbf6ed; color: var(--muted); font-size: 11px; line-height: 1.55; }
 .trip-dialog-service-notes[hidden] { display: none; }
 .trip-dialog-service-notes strong { color: var(--green-dark); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+.trip-dialog-service-notes ul { display: grid; gap: 3px; margin: 0; padding-left: 18px; }
 .trip-dialog-whatsapp { display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; padding: 12px 16px; border: 0; border-radius: 999px; background: #25d366; color: #073b24; font-size: 12px; font-weight: 800; letter-spacing: .035em; text-align: center; box-shadow: 0 8px 20px rgba(37,211,102,.2); transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
 .trip-dialog-whatsapp svg { width: 22px; height: 22px; flex: 0 0 22px; fill: currentColor; }
 .trip-dialog-whatsapp:hover { transform: translateY(-2px); background: #36df75; box-shadow: 0 11px 24px rgba(37,211,102,.28); }

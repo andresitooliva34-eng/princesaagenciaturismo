@@ -444,13 +444,28 @@ const renderTripServices = (card, tripDetails, isEducational) => {
 	renderServiceList(tripDialogIncludes, services.included, "check", fallback);
 	renderServiceList(tripDialogExcludes, services.excluded, "cross", fallback);
 	tripDialogServiceNotes.replaceChildren();
-	tripDialogServiceNotes.hidden = services.notes.length === 0;
-	if (services.notes.length) {
+	const educationalChecklist = isEducational
+		? ["Equipo de mate", "Proyector solar", "Ropa cómoda", "Campera liviana", "Ropa para el río"]
+		: [];
+	tripDialogServiceNotes.hidden = services.notes.length === 0 && educationalChecklist.length === 0;
+	if (!tripDialogServiceNotes.hidden) {
 		const label = document.createElement("strong");
-		const text = document.createElement("span");
 		label.textContent = "A tener en cuenta";
-		text.textContent = services.notes.join(" · ");
-		tripDialogServiceNotes.append(label, text);
+		tripDialogServiceNotes.append(label);
+		if (services.notes.length) {
+			const text = document.createElement("span");
+			text.textContent = services.notes.join(" · ");
+			tripDialogServiceNotes.append(text);
+		}
+		if (educationalChecklist.length) {
+			const list = document.createElement("ul");
+			educationalChecklist.forEach((itemText) => {
+				const item = document.createElement("li");
+				item.textContent = itemText;
+				list.append(item);
+			});
+			tripDialogServiceNotes.append(list);
+		}
 	}
 	tripDialogServicesSection.hidden = false;
 };
