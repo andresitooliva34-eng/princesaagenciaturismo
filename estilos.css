@@ -733,7 +733,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    .landscape-bus-motion { display: none; }
+    .landscape-bus-motion, .landscape-plane-motion { display: none; }
     .title-spark { opacity: .75; }
     .hero-keywords { animation: none; }
     .bouncing-title .bounce-letter { transform: none !important; }
