@@ -294,10 +294,10 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .foto-sede-container { position: relative; width: 100%; height: clamp(150px, 16vw, 190px); overflow: hidden; margin-bottom: 18px; border: 1px solid rgba(138,28,51,.14); border-radius: 16px; background: #fdf3f2; }
 .info-card:first-child .foto-sede-container { width: calc(100% + 54px); margin-left: -54px; }
 .info-card:last-child .foto-sede-container { width: calc(100% + 56px); margin-right: -56px; }
-.foto-sede-badge { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.foto-sede-badge { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .tag-incluido { align-self: flex-start; margin: 0 0 10px; padding: 5px 12px; border-radius: 20px; background: #8a1c33; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .info-card.destacado-con-foto { overflow: hidden; }
-.info-card.destacado-con-foto::before { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.9) 52%, rgba(255,255,255,.97)), url("img/foto%20de%20sede.jfif"); background-position: center, center 56%; background-repeat: no-repeat; background-size: cover; content: ""; pointer-events: none; }
+.info-card.destacado-con-foto::before { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.9) 52%, rgba(255,255,255,.97)), url("img/princesa.jpeg"); background-position: center, center 56%; background-repeat: no-repeat; background-size: cover; content: ""; pointer-events: none; }
 .lista-iconos-lindos { display: grid; gap: 8px; margin: 15px 0 0; padding: 0; list-style: none; }
 .info-card.destacado-con-foto .lista-iconos-lindos li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border: 1px solid #f0eae1; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.03); color: #333; font-size: 13px; line-height: 1.5; transition: transform .2s ease, border-color .2s ease; }
 .info-card.destacado-con-foto .lista-iconos-lindos li:hover { transform: translateX(3px); border-color: #d4a38f; }
