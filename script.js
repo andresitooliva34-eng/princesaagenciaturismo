@@ -173,6 +173,11 @@ const enhanceFlipCard = (card, actionLabel) => {
 	if (card.classList.contains("education-card")) {
 		const brochureButton = info.querySelector('button.trip-detail-button[data-open-trip]');
 		if (brochureButton) {
+			const backProposalButton = brochureButton.cloneNode(true);
+			backProposalButton.className = "trip-detail-button education-back-proposal";
+			backProposalButton.textContent = "";
+			backProposalButton.insertAdjacentHTML("afterbegin", 'Itinerario y propuesta <span aria-hidden="true">↗</span>');
+			brochureButton.before(backProposalButton);
 			brochureButton.className = "education-photo-brochure-button";
 			photoFrame.append(brochureButton);
 		}

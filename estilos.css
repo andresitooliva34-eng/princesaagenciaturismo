@@ -1018,6 +1018,19 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .destination-flip-back:hover { background: #fff; }
 .destination-card.has-flip-card .destination-info h3 { font-size: 18px; line-height: 1.25; }
 .destination-card.has-flip-card .destination-info > p:not(.card-kicker) { font-size: 11px; line-height: 1.55; }
+.education-card-description {
+    margin: 0 0 12px;
+    color: #4a2c2a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.education-card-description em {
+    color: #800020;
+    font-size: 1.08em;
+    font-style: normal;
+}
 .destination-card.has-flip-card .destination-info > .trip-details {
     margin-top: 0;
     padding: 9px;
