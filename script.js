@@ -523,18 +523,19 @@ const educationalPhotoPacks = {
 		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo Córdoba" },
 	],
 	"educativo-punilla": [
-		{ src: "img/Educativos/punilla/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
+		{ src: "img/portada viajes educativos/capilla del monte3.jfif", alt: "Capilla del Monte y Valle de Punilla" },
 		{ src: "img/Educativos/punilla/IMG_20251016_091156336_MFNR.jpg", alt: "Paisaje educativo de Punilla" },
 		{ src: "img/Educativos/punilla/IMG_20251016_092425849_MFNR.jpg", alt: "Salida educativa por Punilla" },
 		{ src: "img/Educativos/punilla/IMG_20251016_092426658_MFNR.jpg", alt: "Grupo recorriendo Punilla" },
 		{ src: "img/Educativos/cordoba/paseo nueva andalucia.jpg", alt: "Paisaje de Punilla" },
 	],
 	"educativo-paravachasca-calamuchita": [
-		{ src: "img/fotos deportadas/06_la_cumbrecita.jpg", alt: "La Cumbrecita" },
+		{ src: "img/portada viajes educativos/Valle de Calamuchita, Provincia de Córdoba_.jfif", alt: "Valle de Calamuchita" },
 		{ src: "img/fotos deportadas/07_villa_general_belgrano.jpg", alt: "Villa General Belgrano" },
 		{ src: "img/fotos deportadas/08_alta_gracia.jpg", alt: "Alta Gracia" },
 	],
 	"educativo-norte": [
+		{ src: "img/portada viajes educativos/marchiquita.jfif", alt: "Laguna Mar Chiquita y Ansenuza" },
 		{ src: "img/Educativos/norte/IMG_20190309_123856360_HDR.jpg", alt: "Paisaje del norte cordobés" },
 		{ src: "img/Educativos/norte/IMG_20190309_124141398_HDR.jpg", alt: "Recorrido educativo en el norte" },
 		{ src: "img/Educativos/norte/IMG_20190309_125329430.jpg", alt: "Cerro Colorado" },
@@ -553,7 +554,7 @@ const educationalPhotoPacks = {
 		{ src: "img/Educativos/mar chiquita/marchiquita2.jpeg", alt: "Grupo de estudiantes en la costa de Ansenuza" },
 	],
 	"educativo-campamentos": [
-		{ src: "img/fotos deportadas/12_san_antonio_de_arredondo.jpg", alt: "Actividad educativa al aire libre" },
+		{ src: "img/portada viajes educativos/Villa General Belgrano 📍.jfif", alt: "Villa General Belgrano" },
 		{ src: "img/Excursiones/villa gral belgrano/villagrlabelgrano2.jpeg", alt: "Villa General Belgrano" },
 		{ src: "img/fotos de portada excusiones/villa general belgrano.jfif", alt: "Villa General Belgrano" },
 	],

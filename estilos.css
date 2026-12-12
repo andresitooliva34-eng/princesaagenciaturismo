@@ -925,7 +925,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .destination-card.has-flip-card .destination-photo::after {
     inset: 0;
     height: auto;
-    background: linear-gradient(180deg, rgba(18,20,19,.2) 0%, rgba(18,20,19,.32) 42%, rgba(84,16,27,.76) 100%);
+    background: transparent;
 }
 .destination-card.has-flip-card .destination-photo img {
     width: 100%;
