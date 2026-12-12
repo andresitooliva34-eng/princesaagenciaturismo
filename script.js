@@ -170,6 +170,13 @@ const enhanceFlipCard = (card, actionLabel) => {
 	photoFrame.className = photo.className;
 	photoFrame.append(...photo.childNodes);
 	photo.replaceWith(photoFrame);
+	if (card.classList.contains("education-card")) {
+		const brochureButton = info.querySelector('button.trip-detail-button[data-open-trip]');
+		if (brochureButton) {
+			brochureButton.className = "education-photo-brochure-button";
+			photoFrame.append(brochureButton);
+		}
+	}
 	info.style.setProperty("--card-photo", `url("${image.currentSrc || image.src}")`);
 	info.prepend(backButton);
 
@@ -219,7 +226,7 @@ const enhanceFlipCard = (card, actionLabel) => {
 };
 
 destinationCards.forEach((card) => enhanceFlipCard(card, "Descubrir excursión"));
-educationCards.forEach((card) => enhanceFlipCard(card, "Descubrir viaje educativo"));
+educationCards.forEach((card) => enhanceFlipCard(card, "Explorar ejes temáticos"));
 
 const createTripIcon = (name) => {
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -488,34 +495,51 @@ const renderTripServices = (card, tripDetails, isEducational) => {
 };
 
 const educationalPhotoPacks = {
-	"educativo-cordoba-capital": [
-		{ src: "img/Educativos/04-cordoba-capital-foto.jpg", alt: "Iglesia de los Capuchinos en Córdoba" },
-		{ src: "img/Educativos/cordoba/cordoba.jpeg", alt: "Estudiantes en una visita educativa por Córdoba" },
+	"educativo-cordoba": [
+		{ src: "img/Educativos/cordoba/cordoba.jpeg", alt: "Estudiantes recorriendo Córdoba" },
 		{ src: "img/Educativos/cordoba/cordoba4.jpeg", alt: "Grupo escolar frente al monumento AMO CBA" },
-		{ src: "img/Educativos/cordoba/kempes.jpeg", alt: "Estudiantes durante una visita al estadio Kempes" },
-		{ src: "img/Educativos/cordoba/museocordoba.jpeg", alt: "Estudiantes recorriendo un museo de Córdoba" },
-		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.08.13 AM.jpeg", alt: "Estudiantes explorando una exhibición interactiva" },
-		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo el centro histórico de Córdoba" },
+		{ src: "img/Educativos/cordoba/capuchinos.jpg", alt: "Iglesia de los Capuchinos" },
+		{ src: "img/Educativos/cordoba/catedral.jpg", alt: "Catedral de Córdoba" },
+		{ src: "img/Educativos/cordoba/kempes.jpeg", alt: "Estadio Kempes" },
+		{ src: "img/Educativos/cordoba/museocordoba.jpeg", alt: "Estudiantes en un museo de Córdoba" },
+		{ src: "img/Educativos/cordoba/parque biodiversidad.jpg", alt: "Parque de la Biodiversidad" },
 	],
-	"educativo-punilla-san-roque": [
-		{ src: "img/Educativos/punilla y dique san roque/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
+	"educativo-punilla": [
+		{ src: "img/Educativos/punilla/05-punilla-foto.jpg", alt: "Dique San Roque y paisaje de Punilla" },
+		{ src: "img/Educativos/punilla/IMG_20251016_091156336_MFNR.jpg", alt: "Paisaje educativo de Punilla" },
+		{ src: "img/Educativos/punilla/IMG_20251016_092425849_MFNR.jpg", alt: "Salida educativa por Punilla" },
+		{ src: "img/Educativos/punilla/IMG_20251016_092426658_MFNR.jpg", alt: "Grupo recorriendo Punilla" },
 	],
-	"educativo-punilla-la-cumbre": [
-		{ src: "img/Educativos/06-punilla-la-cumbre-foto.jpg", alt: "Fauna serrana en Punilla y La Cumbre" },
+	"educativo-paravachasca-calamuchita": [
+		{ src: "img/fotos deportadas/06_la_cumbrecita.jpg", alt: "La Cumbrecita" },
+		{ src: "img/fotos deportadas/07_villa_general_belgrano.jpg", alt: "Villa General Belgrano" },
+		{ src: "img/fotos deportadas/08_alta_gracia.jpg", alt: "Alta Gracia" },
 	],
-	"educativo-ansenuza": [
-		{ src: "img/Educativos/07-mar-chiquita-foto.jpg", alt: "Hotel Viena junto a la laguna de Mar Chiquita" },
+	"educativo-norte": [
+		{ src: "img/Educativos/norte/IMG_20190309_123856360_HDR.jpg", alt: "Paisaje del norte cordobés" },
+		{ src: "img/Educativos/norte/IMG_20190309_124141398_HDR.jpg", alt: "Recorrido educativo en el norte" },
+		{ src: "img/Educativos/norte/IMG_20190309_125329430.jpg", alt: "Cerro Colorado" },
+		{ src: "img/Educativos/norte/IMG_20190309_125338761.jpg", alt: "Paisaje y patrimonio del norte" },
 		{ src: "img/Educativos/mar chiquita/marchiquita.jpeg", alt: "Cartel de Miramar de Ansenuza" },
 		{ src: "img/Educativos/mar chiquita/marchiquita2.jpeg", alt: "Grupo de estudiantes en la costa de Ansenuza" },
 	],
-	"educativo-cerro-colorado": [
-		{ src: "img/Educativos/08-cerro-colorado-foto.jpg", alt: "Construcción tradicional de Cerro Colorado" },
+	"educativo-campamentos": [
+		{ src: "img/fotos deportadas/12_san_antonio_de_arredondo.jpg", alt: "Actividad educativa al aire libre" },
 	],
-	"educativo-caroya-jesus-maria": [
-		{ src: "img/Educativos/09-caroya-jesus-maria-foto.jpg", alt: "Estancia Jesuítica de Jesús María" },
+	"educativo-nacionales": [
+		{ src: "img/imagenes principales/Argentina, Patagônia_ Geleira Perito Moreno.jfif", alt: "Paisaje nacional argentino" },
 	],
-	"educativo-granjas": [
-		{ src: "img/Educativos/10-granjas-educativas-foto.jpg", alt: "Estudiantes conociendo animales en una granja educativa" },
+	"educativo-peques": [
+		{ src: "img/Educativos/para los mas peques/IMG_20200119_143227.jpg", alt: "Experiencia educativa para niños" },
+		{ src: "img/Educativos/para los mas peques/IMG_20200119_143233.jpg", alt: "Actividad para los más pequeños" },
+		{ src: "img/Educativos/para los mas peques/IMG_20200119_143253.jpg", alt: "Salida educativa infantil" },
+		{ src: "img/Educativos/para los mas peques/IMG_20200119_143308.jpg", alt: "Aprendizaje y juego" },
+		{ src: "img/Educativos/para los mas peques/IMG_20200119_143315.jpg", alt: "Experiencia educativa infantil" },
+	],
+	"educativo-traslasierra": [
+		{ src: "img/fotos deportadas/02_circuito_brocheriano.jpg", alt: "Circuito educativo por Traslasierra" },
+		{ src: "img/fotos deportadas/03_los_tuneles_y_valle_de_pocho.jpg", alt: "Los Túneles de Taninga" },
+		{ src: "img/fotos deportadas/04_villa_de_las_rosas_y_rio_nono.jpg", alt: "Nono y Villa de Las Rosas" },
 	],
 };
 
