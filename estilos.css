@@ -962,18 +962,32 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     bottom: 14px;
     left: 14px;
     max-width: calc(100% - 28px);
-    min-height: 36px;
-    padding: 8px 11px;
+    min-height: 32px;
+    padding: 7px 10px;
     border: 1px solid rgba(255,255,255,.75);
     border-radius: 999px;
     background: rgba(84,16,27,.88);
     box-shadow: 0 5px 14px rgba(32,16,18,.22);
     color: #fff;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     line-height: 1.2;
     text-align: left;
+}
+.education-photo-axes-button {
+    position: absolute;
+    z-index: 4;
+    bottom: 52px;
+    left: 14px;
+    max-width: calc(100% - 28px);
+    min-height: 32px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.75);
+    background: rgba(84,16,27,.88);
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 0;
 }
 .education-photo-brochure-button:hover,
 .education-photo-brochure-button:focus-visible {

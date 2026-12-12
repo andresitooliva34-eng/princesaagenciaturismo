@@ -161,8 +161,10 @@ const enhanceFlipCard = (card, actionLabel) => {
 	showDetails.className = "destination-flip-trigger";
 	showDetails.type = "button";
 	showDetails.dataset.cardFlip = "back";
-	showDetails.setAttribute("aria-label", `${actionLabel}: ${title.textContent.trim()}`);
-	showDetails.innerHTML = `${actionLabel} <span aria-hidden="true">→</span>`;
+	showDetails.setAttribute("aria-label", `${card.classList.contains("education-card") ? "Ver ejes temáticos" : actionLabel}: ${title.textContent.trim()}`);
+	showDetails.innerHTML = card.classList.contains("education-card")
+		? 'Ejes temáticos <span aria-hidden="true">↓</span>'
+		: `${actionLabel} <span aria-hidden="true">→</span>`;
 	backButton.className = "destination-flip-back";
 	backButton.type = "button";
 	backButton.dataset.cardFlip = "front";
@@ -185,7 +187,13 @@ const enhanceFlipCard = (card, actionLabel) => {
 	info.style.setProperty("--card-photo", `url("${image.currentSrc || image.src}")`);
 	info.prepend(backButton);
 
-	frontCopy.append(frontKicker, frontTitle, frontDescription, showDetails);
+	frontCopy.append(frontKicker, frontTitle, frontDescription);
+	if (card.classList.contains("education-card")) {
+		showDetails.classList.add("education-photo-axes-button");
+		photoFrame.append(showDetails);
+	} else {
+		frontCopy.append(showDetails);
+	}
 	front.append(photoFrame, frontCopy);
 	front.setAttribute("aria-hidden", "false");
 	info.setAttribute("aria-hidden", "true");
