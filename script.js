@@ -195,6 +195,14 @@ const enhanceFlipCard = (card, actionLabel) => {
 		frontCopy.append(showDetails);
 	}
 	front.append(photoFrame, frontCopy);
+	if (card.classList.contains("education-card")) {
+		photoFrame.addEventListener("click", (event) => {
+			if (!event.target.closest("button, a")) {
+				setCardFace(true);
+				backButton.focus();
+			}
+		});
+	}
 	front.setAttribute("aria-hidden", "false");
 	info.setAttribute("aria-hidden", "true");
 	info.inert = true;
@@ -509,33 +517,33 @@ const renderTripServices = (card, tripDetails, isEducational) => {
 
 const educationalPhotoPacks = {
 	"educativo-cordoba": [
-		{ src: "img/Educativos/cordoba/cordoba.jpeg", alt: "Estudiantes recorriendo Córdoba" },
-		{ src: "img/Educativos/cordoba/cordoba4.jpeg", alt: "Grupo escolar frente al monumento AMO CBA" },
-		{ src: "img/Educativos/cordoba/capuchinos.jpg", alt: "Iglesia de los Capuchinos" },
-		{ src: "img/Educativos/cordoba/catedral.jpg", alt: "Catedral de Córdoba" },
-		{ src: "img/Educativos/cordoba/kempes.jpeg", alt: "Estadio Kempes" },
-		{ src: "img/Educativos/cordoba/museocordoba.jpeg", alt: "Estudiantes en un museo de Córdoba" },
-		{ src: "img/Educativos/cordoba/parque biodiversidad.jpg", alt: "Parque de la Biodiversidad" },
-		{ src: "img/Educativos/cordoba/Manzana-Jesuíta.jpg", alt: "Manzana Jesuítica" },
-		{ src: "img/Educativos/cordoba/Museo-Sobremonte-01-1.jpg", alt: "Museo Marqués de Sobremonte" },
-		{ src: "img/Educativos/cordoba/buen pastor.jpg", alt: "Paseo del Buen Pastor" },
-		{ src: "img/Educativos/cordoba/ciencias naturales.jpg", alt: "Museo de Ciencias Naturales" },
-		{ src: "img/Educativos/cordoba/compania de jesus.jpg", alt: "Compañía de Jesús" },
-		{ src: "img/Educativos/cordoba/museo de zoologia.jpg", alt: "Museo de Zoología" },
-		{ src: "img/Educativos/cordoba/museozoo.jpg", alt: "Museo Zoo" },
-		{ src: "img/Educativos/cordoba/paseo nueva andalucia.jpg", alt: "Paseo Nueva Andalucía" },
-		{ src: "img/Educativos/cordoba/plaza san martin.jpg", alt: "Plaza San Martín" },
-		{ src: "img/Educativos/cordoba/plaza-cielo-tierra-42.jpg", alt: "Museo Cielo y Tierra" },
-		{ src: "img/Educativos/cordoba/reserva natural san martin.jpg", alt: "Reserva Natural Urbana San Martín" },
-		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.08.13 AM.jpeg", alt: "Experiencia educativa en Córdoba" },
-		{ src: "img/Educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo Córdoba" },
+		{ src: "img/educativos/cordoba/cordoba.jpeg", alt: "Estudiantes recorriendo Córdoba" },
+		{ src: "img/educativos/cordoba/cordoba4.jpeg", alt: "Grupo escolar frente al monumento AMO CBA" },
+		{ src: "img/educativos/cordoba/capuchinos.jpg", alt: "Iglesia de los Capuchinos" },
+		{ src: "img/educativos/cordoba/catedral.jpg", alt: "Catedral de Córdoba" },
+		{ src: "img/educativos/cordoba/kempes.jpeg", alt: "Estadio Kempes" },
+		{ src: "img/educativos/cordoba/museocordoba.jpeg", alt: "Estudiantes en un museo de Córdoba" },
+		{ src: "img/educativos/cordoba/parque biodiversidad.jpg", alt: "Parque de la Biodiversidad" },
+		{ src: "img/educativos/cordoba/Manzana-Jesuíta.jpg", alt: "Manzana Jesuítica" },
+		{ src: "img/educativos/cordoba/Museo-Sobremonte-01-1.jpg", alt: "Museo Marqués de Sobremonte" },
+		{ src: "img/educativos/cordoba/buen pastor.jpg", alt: "Paseo del Buen Pastor" },
+		{ src: "img/educativos/cordoba/ciencias naturales.jpg", alt: "Museo de Ciencias Naturales" },
+		{ src: "img/educativos/cordoba/compania de jesus.jpg", alt: "Compañía de Jesús" },
+		{ src: "img/educativos/cordoba/museo de zoologia.jpg", alt: "Museo de Zoología" },
+		{ src: "img/educativos/cordoba/museozoo.jpg", alt: "Museo Zoo" },
+		{ src: "img/educativos/cordoba/paseo nueva andalucia.jpg", alt: "Paseo Nueva Andalucía" },
+		{ src: "img/educativos/cordoba/plaza san martin.jpg", alt: "Plaza San Martín" },
+		{ src: "img/educativos/cordoba/plaza-cielo-tierra-42.jpg", alt: "Museo Cielo y Tierra" },
+		{ src: "img/educativos/cordoba/reserva natural san martin.jpg", alt: "Reserva Natural Urbana San Martín" },
+		{ src: "img/educativos/cordoba/WhatsApp Image 2026-12-10 at 11.08.13 AM.jpeg", alt: "Experiencia educativa en Córdoba" },
+		{ src: "img/educativos/cordoba/WhatsApp Image 2026-12-10 at 11.09.23 AM.jpeg", alt: "Grupo escolar recorriendo Córdoba" },
 	],
 	"educativo-punilla": [
 		{ src: "img/portada viajes educativos/capilla del monte3.jfif", alt: "Capilla del Monte y Valle de Punilla" },
-		{ src: "img/Educativos/punilla/IMG_20251016_091156336_MFNR.jpg", alt: "Paisaje educativo de Punilla" },
-		{ src: "img/Educativos/punilla/IMG_20251016_092425849_MFNR.jpg", alt: "Salida educativa por Punilla" },
-		{ src: "img/Educativos/punilla/IMG_20251016_092426658_MFNR.jpg", alt: "Grupo recorriendo Punilla" },
-		{ src: "img/Educativos/cordoba/paseo nueva andalucia.jpg", alt: "Paisaje de Punilla" },
+		{ src: "img/educativos/punilla/IMG_20251016_091156336_MFNR.jpg", alt: "Paisaje educativo de Punilla" },
+		{ src: "img/educativos/punilla/IMG_20251016_092425849_MFNR.jpg", alt: "Salida educativa por Punilla" },
+		{ src: "img/educativos/punilla/IMG_20251016_092426658_MFNR.jpg", alt: "Grupo recorriendo Punilla" },
+		{ src: "img/educativos/cordoba/paseo nueva andalucia.jpg", alt: "Paisaje de Punilla" },
 	],
 	"educativo-paravachasca-calamuchita": [
 		{ src: "img/portada viajes educativos/Valle de Calamuchita, Provincia de Córdoba_.jfif", alt: "Valle de Calamuchita" },
@@ -544,22 +552,22 @@ const educationalPhotoPacks = {
 	],
 	"educativo-norte": [
 		{ src: "img/portada viajes educativos/marchiquita.jfif", alt: "Laguna Mar Chiquita y Ansenuza" },
-		{ src: "img/Educativos/norte/IMG_20190309_123856360_HDR.jpg", alt: "Paisaje del norte cordobés" },
-		{ src: "img/Educativos/norte/IMG_20190309_124141398_HDR.jpg", alt: "Recorrido educativo en el norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_125329430.jpg", alt: "Cerro Colorado" },
-		{ src: "img/Educativos/norte/IMG_20190309_125338761.jpg", alt: "Paisaje y patrimonio del norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_125354324.jpg", alt: "Paisaje cultural del norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_125408487.jpg", alt: "Recorrido por el norte cordobés" },
-		{ src: "img/Educativos/norte/IMG_20190309_125422219.jpg", alt: "Entorno natural del norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_125427654.jpg", alt: "Patrimonio del norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_132344495_HDR.jpg", alt: "Paisaje serrano del norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_173431394.jpg", alt: "Salida educativa por el norte" },
-		{ src: "img/Educativos/norte/IMG_20190309_180810539.jpg", alt: "Cerro Colorado" },
-		{ src: "img/Educativos/norte/IMG_20190309_193756863.jpg", alt: "Paisaje natural del norte" },
-		{ src: "img/Educativos/norte/FB_IMG_1552344921137.jpg", alt: "Patrimonio cultural del norte" },
-		{ src: "img/Educativos/norte/FB_IMG_1552344943583.jpg", alt: "Recorrido histórico del norte" },
-		{ src: "img/Educativos/mar chiquita/marchiquita.jpeg", alt: "Cartel de Miramar de Ansenuza" },
-		{ src: "img/Educativos/mar chiquita/marchiquita2.jpeg", alt: "Grupo de estudiantes en la costa de Ansenuza" },
+		{ src: "img/educativos/norte/IMG_20190309_123856360_HDR.jpg", alt: "Paisaje del norte cordobés" },
+		{ src: "img/educativos/norte/IMG_20190309_124141398_HDR.jpg", alt: "Recorrido educativo en el norte" },
+		{ src: "img/educativos/norte/IMG_20190309_125329430.jpg", alt: "Cerro Colorado" },
+		{ src: "img/educativos/norte/IMG_20190309_125338761.jpg", alt: "Paisaje y patrimonio del norte" },
+		{ src: "img/educativos/norte/IMG_20190309_125354324.jpg", alt: "Paisaje cultural del norte" },
+		{ src: "img/educativos/norte/IMG_20190309_125408487.jpg", alt: "Recorrido por el norte cordobés" },
+		{ src: "img/educativos/norte/IMG_20190309_125422219.jpg", alt: "Entorno natural del norte" },
+		{ src: "img/educativos/norte/IMG_20190309_125427654.jpg", alt: "Patrimonio del norte" },
+		{ src: "img/educativos/norte/IMG_20190309_132344495_HDR.jpg", alt: "Paisaje serrano del norte" },
+		{ src: "img/educativos/norte/IMG_20190309_173431394.jpg", alt: "Salida educativa por el norte" },
+		{ src: "img/educativos/norte/IMG_20190309_180810539.jpg", alt: "Cerro Colorado" },
+		{ src: "img/educativos/norte/IMG_20190309_193756863.jpg", alt: "Paisaje natural del norte" },
+		{ src: "img/educativos/norte/FB_IMG_1552344921137.jpg", alt: "Patrimonio cultural del norte" },
+		{ src: "img/educativos/norte/FB_IMG_1552344943583.jpg", alt: "Recorrido histórico del norte" },
+		{ src: "img/educativos/mar chiquita/marchiquita.jpeg", alt: "Cartel de Miramar de Ansenuza" },
+		{ src: "img/educativos/mar chiquita/marchiquita2.jpeg", alt: "Grupo de estudiantes en la costa de Ansenuza" },
 	],
 	"educativo-campamentos": [
 		{ src: "img/portada viajes educativos/Villa General Belgrano 📍.jfif", alt: "Villa General Belgrano" },
@@ -571,13 +579,13 @@ const educationalPhotoPacks = {
 		{ src: "img/imagenes principales/florianopolis.jfif", alt: "Destino nacional e internacional" },
 	],
 	"educativo-peques": [
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143227.jpg", alt: "Experiencia educativa para niños" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143233.jpg", alt: "Actividad para los más pequeños" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143253.jpg", alt: "Salida educativa infantil" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143308.jpg", alt: "Aprendizaje y juego" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143315.jpg", alt: "Experiencia educativa infantil" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143321.jpg", alt: "Conociendo animales" },
-		{ src: "img/Educativos/para los mas peques/IMG_20200119_143325.jpg", alt: "Actividad grupal para niños" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143227.jpg", alt: "Experiencia educativa para niños" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143233.jpg", alt: "Actividad para los más pequeños" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143253.jpg", alt: "Salida educativa infantil" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143308.jpg", alt: "Aprendizaje y juego" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143315.jpg", alt: "Experiencia educativa infantil" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143321.jpg", alt: "Conociendo animales" },
+		{ src: "img/educativos/para los mas peques/IMG_20200119_143325.jpg", alt: "Actividad grupal para niños" },
 	],
 	"educativo-traslasierra": [
 		{ src: "img/fotos deportadas/02_circuito_brocheriano.jpg", alt: "Circuito educativo por Traslasierra" },

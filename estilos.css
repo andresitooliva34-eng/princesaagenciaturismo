@@ -1096,6 +1096,23 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .destination-card.has-flip-card .destination-info { padding: 17px 15px 18px; }
     .destination-card.has-flip-card .card-actions { margin: 22px 0 0; }
     .destination-card-front-copy { padding: 18px 17px; }
+    .destination-card.has-flip-card .destination-photo,
+    .destination-card.has-flip-card .destination-photo img {
+        display: block;
+        width: 100%;
+        min-height: 520px;
+    }
+    .destination-card.has-flip-card .destination-photo img {
+        object-fit: cover;
+        object-position: center;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .education-photo-axes-button,
+    .education-photo-brochure-button {
+        min-height: 30px;
+        max-width: calc(100% - 28px);
+        touch-action: manipulation;
+    }
 }
 
 @media (max-width: 480px) {
