@@ -934,6 +934,11 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     object-position: center;
     transition: none;
 }
+#educativo-peques.destination-card.has-flip-card .destination-photo img,
+#educativo-traslasierra.destination-card.has-flip-card .destination-photo img {
+    object-fit: contain;
+    background: #F5EFE6;
+}
 .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
 .destination-card-front-copy {
     position: relative;
@@ -1107,6 +1112,11 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
         object-position: center;
         -webkit-tap-highlight-color: transparent;
     }
+    #educativo-peques.destination-card.has-flip-card .destination-photo img,
+    #educativo-traslasierra.destination-card.has-flip-card .destination-photo img {
+        object-fit: contain;
+        background: #F5EFE6;
+    }
     .education-photo-axes-button,
     .education-photo-brochure-button {
         min-height: 30px;
@@ -1128,4 +1138,48 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .experience-card:focus-within { flex-grow: 2.2; }
     .experience-card:hover .experience-photo img { transform: none; }
     .destination-card.has-flip-card:hover .destination-photo img { transform: none; }
+}
+/* ===== PARCHE DE MEJORAS (pegar al final) ===== */
+
+/* 7. Evita scroll horizontal por elementos que sobresalen */
+html, body { overflow-x: clip; }
+
+/* 4. Filtros: que se acomoden en tablet */
+@media (min-width: 701px) {
+    .filter-bar { flex-wrap: wrap; }
+}
+
+/* 5. Botón "Inicio": abajo a la izquierda en escritorio */
+@media (min-width: 701px) {
+    .back-to-top { top: auto; bottom: 24px; left: 20px; transform: none; }
+    .back-to-top:hover { transform: translateY(-3px); }
+}
+
+/* 3. Altura real en celulares (si el navegador no soporta dvh, ignora esto y usa vh) */
+@media (max-width: 1240px) {
+    .main-nav { max-height: calc(100dvh - 78px); }
+}
+@media (max-width: 700px) {
+    .main-nav { max-height: calc(100dvh - 68px); }
+    .hero { height: min(82dvh, 760px); min-height: min(75dvh, 610px); max-height: 85dvh; }
+    .trip-dialog { max-height: 92dvh; }
+    .trip-dialog-panel { height: 92dvh; max-height: 92dvh; }
+}
+
+/* 2. Excursiones: 1 columna hasta 600px */
+@media (max-width: 600px) {
+    .destination-grid { grid-template-columns: 1fr; }
+    #excursiones .card-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #excursiones .card-actions .card-whatsapp,
+    #excursiones .card-actions .card-map-link { min-height: 54px; }
+}
+
+/* 1. Rendimiento: aliviar el fondo animado en celulares y táctiles */
+@media (max-width: 700px) {
+    .page-aurora-blob { animation: none; filter: blur(60px); }
+    .landscape-ridge, .landscape-river, .landscape-river-current { animation: none; }
+    .landscape-bus-motion, .landscape-plane-motion { display: none; }
+}
+@media (hover: none) {
+    .cursor-trail { display: none; }
 }

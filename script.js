@@ -588,6 +588,7 @@ const educationalPhotoPacks = {
 		{ src: "img/educativos/para los mas peques/IMG_20200119_143325.jpg", alt: "Actividad grupal para niños" },
 	],
 	"educativo-traslasierra": [
+		{ src: "img/educativos/translasierra/TRASLASIEERRA HISTORIA GEOLOGIA Y PAISAJE.jpeg", alt: "Traslasierra: historia, geología y paisajes serranos" },
 		{ src: "img/fotos deportadas/02_circuito_brocheriano.jpg", alt: "Circuito educativo por Traslasierra" },
 		{ src: "img/fotos deportadas/03_los_tuneles_y_valle_de_pocho.jpg", alt: "Los Túneles de Taninga" },
 		{ src: "img/fotos deportadas/04_villa_de_las_rosas_y_rio_nono.jpg", alt: "Nono y Villa de Las Rosas" },
