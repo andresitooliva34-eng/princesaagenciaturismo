@@ -602,7 +602,7 @@ const educationalPhotoPacks = {
 	],
 	"educativo-nacionales": [
 		{ src: "img/imagenes principales/Argentina, Patagônia_ Geleira Perito Moreno.jfif", alt: "Paisaje nacional argentino" },
-		{ src: "img/imagenes principales/florianopolis.jfif", alt: "Destino nacional e internacional" },
+		{ src: "img/imagenes principales/europa%20dos.jfif", alt: "Destino nacional e internacional" },
 	],
 	"educativo-peques": [
 		{ src: "img/educativos/para los mas peques/IMG_20200119_143227.jpg", alt: "Experiencia educativa para niños" },
