@@ -97,7 +97,7 @@ const setWhatsappLink = (link, messageOverride) => {
 	const categoryMessage = category && whatsappConfig.messages[category]
 		? whatsappConfig.messages[category]
 		: whatsappConfig.messages.default;
-	const message = messageOverride || (destination
+	const message = messageOverride || link.dataset.whatsappMessage || (destination
 		? `${categoryMessage} Me interesa ${destination}.`
 		: categoryMessage);
 	const query = new URLSearchParams({ text: message });
@@ -113,6 +113,32 @@ document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
 
 document.querySelectorAll(".card-whatsapp").forEach((link) => {
 	link.prepend(whatsappFloatIcon.cloneNode(true));
+});
+
+const flyerViewer = document.querySelector("#flyer-viewer");
+const flyerViewerImage = flyerViewer?.querySelector(".flyer-viewer-image");
+document.querySelectorAll(".flyer-card").forEach((card) => {
+	const image = card.querySelector(".flyer-image-button img");
+	const title = card.querySelector("h4")?.textContent.trim();
+	const whatsapp = card.querySelector("[data-whatsapp-link]");
+	if (whatsapp && title) {
+		const prefix = whatsapp.dataset.whatsappCategory === "internacionales" ? "al viaje a" : (card.closest(".flyer-events") ? "al viaje de" : "al viaje a");
+		whatsapp.dataset.whatsappMessage = `Hola, quisiera consultar por ${prefix} ${title}.`;
+		setWhatsappLink(whatsapp);
+	}
+	card.querySelector("[data-flyer-open]")?.addEventListener("click", () => {
+		if (!image || !flyerViewer || !flyerViewerImage) return;
+		flyerViewerImage.src = image.currentSrc || image.src;
+		flyerViewerImage.alt = image.alt;
+		flyerViewer.showModal();
+	});
+});
+flyerViewer?.querySelector(".flyer-viewer-close")?.addEventListener("click", () => flyerViewer.close());
+flyerViewer?.addEventListener("click", (event) => {
+	if (event.target === flyerViewer) flyerViewer.close();
+});
+flyerViewer?.addEventListener("close", () => {
+	if (flyerViewerImage) flyerViewerImage.removeAttribute("src");
 });
 
 const mapRouteOrigin = "CCCA San Antonio de Arredondo, Córdoba";
