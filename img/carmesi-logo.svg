@@ -1,18 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="logo-title logo-description">
-  <title id="logo-title">Carmesí Viajes</title>
-  <desc id="logo-description">Logotipo de Carmesí Viajes con un corazón bordó, detalles naranjas y un avión.</desc>
-  <g fill="#a00000">
-    <path d="M20 177C43 79 117 20 213 20c53 0 87 29 132 76C393 49 445 19 505 20c72 1 116 52 124 121 11 99-65 176-133 245L320 553 133 391C64 331-3 260 20 177Z"/>
-    <path d="M25 178c57-20 91-29 127-19-49 39-73 87-72 151-32-44-54-88-55-132Z" fill="#890000"/>
-    <path d="M124 391c91 64 184 93 289 38l-93 124Z" fill="#890000"/>
-    <path d="M367 111c55-61 106-91 151-91-83 44-133 104-188 151-63 55-126 73-190 43 67 60 142 75 227 24 73-44 123-131 206-159 28 21 49 53 56 96-68-42-134-51-196-24-32 14-57 38-83 65l-16-21c22-31 43-57 68-84-17 10-32 23-47 38l-16-38Z" fill="#890000"/>
-    <path d="M93 342c87 67 166 101 246 133 56 22 109 19 157-9l-64 59c-61 26-116 14-170-13-74-37-141-91-169-170Z" fill="#f58220"/>
-    <path d="M110 360c96 65 177 100 246 119 53 15 96 12 135-7l-60 44c-51 21-100 11-148-11-62-29-124-78-173-145Z" fill="#ffad19"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Carmesí Viajes y Turismo</title>
+  <desc id="logo-description">Logotipo de Carmesí Viajes y Turismo en bordó y dorado, con un corazón y un avión.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 119C73 105 31 77 31 48c0-20 14-32 33-32 17 0 29 11 40 27 11-16 23-27 40-27 19 0 33 12 33 32 0 29-42 57-60 71l-13 10-13-10Z" stroke="#861f27" stroke-width="12"/>
+    <path d="M40 86c19 4 35 14 51 26 16 12 25 17 40 17 20 0 38-10 56-27" stroke="#e99528" stroke-width="8"/>
+    <path d="m128 19 24-14-8 17 14 7-3 4-16-4-9 13-4-1 3-16-14-3 1-3 12 0Z" fill="#861f27" stroke="#861f27" stroke-width="2"/>
   </g>
-  <path d="M66 162c20-8 38-8 57-2-16 8-28 21-37 36-10-8-17-19-20-34Z" fill="#f58220"/>
-  <path d="M75 151c-2-15 17-19 24-6 8-13 27-8 23 7-2 10-14 20-24 28-10-9-21-18-23-29Z" fill="#ff851b"/>
-  <path d="m535 23 13-3 2-18 8 1 6 18 17 4 2 7-17 2-7 19-7-1 2-17-14-5Z" fill="#990000" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M70 238c-10 39-2 77 20 109l9-120c-14 1-22 5-29 11ZM543 152c46 18 68 54 73 105 15-50 6-105-25-142-21 8-37 21-48 37Z" fill="#fff"/>
-  <text x="320" y="292" text-anchor="middle" fill="#a00000" font-family="Georgia, 'Times New Roman', serif" font-size="111" font-weight="700" letter-spacing="-3">CARMESÍ</text>
-  <text x="320" y="356" text-anchor="middle" fill="#890000" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="300" letter-spacing="19">VIAJES</text>
+  <text x="218" y="76" fill="#861f27" font-family="Georgia, 'Times New Roman', serif" font-size="55" font-weight="700" letter-spacing="1">CARMESÍ</text>
+  <path d="M222 91h355" stroke="#e99528" stroke-width="2"/>
+  <text x="223" y="124" fill="#62171d" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" letter-spacing="5">VIAJES Y TURISMO</text>
 </svg>
