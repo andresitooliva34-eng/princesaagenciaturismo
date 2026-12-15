@@ -61,8 +61,8 @@ button { color: inherit; font: inherit; }
     backdrop-filter: blur(14px);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 17px; font-weight: 800; letter-spacing: 0; }
-.brand-logo { display: block; width: 78px; height: 68px; border: 0; }
+.brand { display: inline-flex; width: 92px; height: 80px; flex: 0 0 92px; align-items: center; justify-content: center; overflow: hidden; font-family: var(--display); font-size: 17px; font-weight: 800; letter-spacing: 0; }
+.brand-logo { display: block; width: 120px; height: 108px; flex: 0 0 120px; border: 0; background: #fff; transform: translateX(-14px); }
 .brand-mark { display: grid; width: 34px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--green); color: var(--lime); font-family: Georgia, serif; font-size: 20px; font-weight: 400; }
 .brand-light { color: var(--green); font-weight: 500; }
 .main-nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(10px, 1.15vw, 17px); margin-left: 24px; color: var(--green-dark); font-family: "Oswald", sans-serif; font-size: clamp(12px, 1.05vw, 15px); font-weight: 600; letter-spacing: .035em; text-transform: uppercase; }
@@ -562,8 +562,8 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 
 .site-footer { border-top: 1px solid rgba(255,255,255,.2); background: #7A1626; color: #fff; }
 .footer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px 30px; min-height: 150px; padding-top: 24px; padding-bottom: 20px; }
-.footer-signature { display: block; width: 170px; justify-self: start; padding: 6px; border-radius: 8px; background: #fff; }
-.footer-signature object { display: block; width: 100%; height: 156px; border: 0; }
+.footer-signature { display: block; width: 170px; height: 156px; justify-self: start; overflow: hidden; padding: 0; border-radius: 8px; background: #fff; }
+.footer-signature object { position: relative; top: -13px; left: -15px; display: block; width: 200px; height: 182px; border: 0; background: #fff; }
 .footer-social { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .footer-social a { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: #fff; color: #7A1626; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .footer-social a:hover { background: #E6C79C; color: #54101B; transform: translateY(-3px); }
@@ -637,7 +637,8 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .section-wrap, .hero-content { width: calc(100% - 40px); }
     .site-header { min-height: 74px; padding-inline: 20px; }
     .brand { font-size: 16px; }
-    .brand-logo { width: 72px; height: 64px; }
+    .brand { width: 82px; height: 72px; flex-basis: 82px; }
+    .brand-logo { width: 108px; height: 96px; flex-basis: 108px; transform: translateX(-13px); }
     .brand-mark { width: 31px; }
     .menu-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 2px; background: transparent; cursor: pointer; }
     .menu-toggle span { width: 17px; height: 1px; background: var(--ink); transition: transform .2s ease; }
@@ -728,7 +729,8 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .contact-decoration { top: 0; right: -35px; font-size: 200px; }
     .contact-band p:not(.eyebrow) { max-width: 330px; line-height: 1.6; }
     .footer-main { grid-template-columns: 1fr; justify-items: center; gap: 15px; padding-top: 28px; padding-bottom: 26px; }
-    .footer-signature { width: 150px; justify-self: center; text-align: center; }
+    .footer-signature { width: 150px; height: 138px; justify-self: center; text-align: center; }
+    .footer-signature object { top: -12px; left: -13px; width: 176px; height: 160px; }
     .footer-motto { justify-self: center; text-align: center; }
     .footer-motto { font-size: 24px; }
     .footer-social { gap: 11px; }
