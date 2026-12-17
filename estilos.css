@@ -1660,6 +1660,23 @@ html, body { overflow-x: hidden; }
     box-shadow: none;
     opacity: .78;
 }
+#excursiones .destination-photo::after {
+    inset: 7px auto auto 7px;
+    z-index: 2;
+    width: 40px;
+    height: 35px;
+    background-color: transparent;
+    background-image: url("img/LOGO%20CARMESI.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .82;
+}
+#excursiones .photo-label {
+    right: 8px;
+    left: auto;
+    max-width: calc(100% - 56px);
+}
 .international-offer-art { position: relative; }
 .international-offer-art::after {
     top: 8px;
