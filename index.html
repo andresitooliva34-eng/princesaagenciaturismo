@@ -9,100 +9,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="estilos.css?v=traslasierra-cover-20261212">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-    <script src="script.js?v=traslasierra-cover-20261212" defer></script>
+    <link rel="stylesheet" href="estilos.css?v=compatibilidad-movil-20261217">
+    <script src="script.js?v=compatibilidad-movil-20261217" defer></script>
 </head>
 <body>
-    <div class="page-aurora" aria-hidden="true">
-        <span class="page-aurora-blob page-aurora-wine"></span>
-        <span class="page-aurora-blob page-aurora-forest"></span>
-        <span class="page-aurora-blob page-aurora-sand"></span>
-        <svg class="page-landscape" viewBox="0 0 1440 900" preserveAspectRatio="none">
-            <defs>
-                <linearGradient id="mountain-wine" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#7A1626" stop-opacity=".16"></stop>
-                    <stop offset="1" stop-color="#7A1626" stop-opacity=".04"></stop>
-                </linearGradient>
-                <linearGradient id="mountain-forest" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#1E462E" stop-opacity=".16"></stop>
-                    <stop offset="1" stop-color="#1E462E" stop-opacity=".05"></stop>
-                </linearGradient>
-            </defs>
-            <g class="landscape-ridge landscape-ridge-far">
-                <path d="M0 548C115 506 165 405 260 414c88 8 126-88 221-72 92 16 132 108 220 86 82-21 118-99 198-76 76 22 107-71 194-45 95 29 203 112 347 55v538H0Z" fill="url(#mountain-wine)"></path>
-                <path d="M0 548C115 506 165 405 260 414c88 8 126-88 221-72 92 16 132 108 220 86 82-21 118-99 198-76 76 22 107-71 194-45 95 29 203 112 347 55" fill="none" stroke="#7A1626" stroke-opacity=".22" stroke-width="3"></path>
-            </g>
-            <g class="landscape-ridge landscape-ridge-near">
-                <path d="M0 604c137-74 210-37 317-99 93-54 161-30 245 18 115 66 193-62 298-43 110 20 133 94 247 51 115-43 208 1 333-51v420H0Z" fill="url(#mountain-forest)"></path>
-                <path d="M0 604c137-74 210-37 317-99 93-54 161-30 245 18 115 66 193-62 298-43 110 20 133 94 247 51 115-43 208 1 333-51" fill="none" stroke="#1E462E" stroke-opacity=".2" stroke-width="3"></path>
-            </g>
-            <path d="M80 405 300 370" fill="none" stroke="#c9b895" stroke-dasharray="4 9" stroke-linecap="round" stroke-opacity=".8" stroke-width="3"></path>
-            <g class="landscape-plane-motion" aria-hidden="true">
-                <animateMotion dur="40s" repeatCount="indefinite" rotate="auto" path="M300 370 1700 247"></animateMotion>
-                <g transform="scale(1.25)" stroke="#7A1626" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                    <path d="M-37-2.8C-41-8-47-15-51-18q-3-2-5 0l8 16z" fill="#f5e6ca"></path>
-                    <path d="M-38 1C-44 4-51 8-56 11q-3 2-5-1l13-10z" fill="#f5e6ca"></path>
-                    <path d="M-12-2C-20-9-28-16-34-21q-4-3-7 0l17 19z" fill="#f5e6ca"></path>
-                    <path d="M-12 2C-20 9-28 16-34 21q-4 3-7 0l17-19z" fill="#f5e6ca"></path>
-                    <path d="M-52 0C-45-3.8-33-5-20-5h48c13 0 24 1 32 3.8Q67 0 60 1.2C52 4 41 5 28 5h-48C-33 5-45 3.8-52 0Z" fill="#fff3d9"></path>
-                    <path d="M-46 1C-33 4-20 4.3-5 4.3h33c13 0 24-1.2 32-3.3-7 4-18 5.2-32 5.2h-45C-31 6.2-41 4.5-46 1Z" fill="#c86d51" stroke="none"></path>
-                    <path d="M43-2.6C47-3.1 51-3 55-2.2l4 .8C55-.9 49-.7 44-.8Z" fill="#7A1626" stroke="none"></path>
-                    <path d="M-30-4v8m62-8v8" fill="none" stroke="#c86d51" stroke-width="1"></path>
-                    <circle cx="-20" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="-15" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="-10" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="-5" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="0" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="5" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="10" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="15" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="20" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                    <circle cx="25" cy="-1" r=".8" fill="#7A1626" stroke="none"></circle>
-                </g>
-            </g>
-            <g class="landscape-river">
-                <path d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#1E462E" stroke-opacity=".24" stroke-width="46" stroke-linecap="round"></path>
-                <path d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#6E9F91" stroke-opacity=".68" stroke-width="30" stroke-linecap="round"></path>
-                <path class="landscape-river-current" d="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29" fill="none" stroke="#F5EFE6" stroke-opacity=".92" stroke-width="4" stroke-linecap="round"></path>
-                <g class="landscape-bus-motion" aria-hidden="true">
-                    <animateMotion dur="30s" repeatCount="indefinite" rotate="auto" path="M-40 704c180-125 306-67 428-8s190 40 315-44 210-56 314 18 244 112 468-29"></animateMotion>
-                    <g stroke="#7A1626" stroke-linejoin="round" stroke-width="2">
-                        <path d="M-42-15h66a9 9 0 0 1 9 9v20h-83v-20a9 9 0 0 1 8-9Z" fill="#f5cf68"></path>
-                        <path d="M-33-10h15v10h-15zm20 0h15v10h-15zm20 0h14v10H7z" fill="#d9eef0"></path>
-                        <g stroke="#7A1626" stroke-linecap="round" stroke-linejoin="round" stroke-width=".7">
-                            <path d="M-22-5q4-2 4-10" fill="none" stroke="#efb58f" stroke-width="1.5"></path>
-                            <circle cx="-18" cy="-16" r="1.2" fill="#efb58f"></circle>
-                            <circle cx="-26" cy="-5" r="4" fill="#efb58f"></circle>
-                            <path d="M-30-5a4 4 0 0 1 8 0" fill="#5b3a31" stroke="none"></path>
-                            <circle cx="-27.3" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <circle cx="-24.7" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <path d="M-27.5-3.7q1.5 1.3 3 0" fill="none"></path>
-                            <circle cx="-5.5" cy="-5" r="4" fill="#d99569"></circle>
-                            <path d="M-9.5-5a4 4 0 0 1 8 0" fill="#3c302b" stroke="none"></path>
-                            <circle cx="-6.8" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <circle cx="-4.2" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <path d="M-7-3.7q1.5 1.3 3 0" fill="none"></path>
-                            <path d="M-1.5-5q4-2 4-10" fill="none" stroke="#d99569" stroke-width="1.5"></path>
-                            <circle cx="2.5" cy="-16" r="1.2" fill="#d99569"></circle>
-                            <circle cx="14" cy="-5" r="4" fill="#f4cba5"></circle>
-                            <path d="M10-5a4 4 0 0 1 8 0" fill="#493631" stroke="none"></path>
-                            <circle cx="12.7" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <circle cx="15.3" cy="-5" r=".4" fill="#493631" stroke="none"></circle>
-                            <path d="M12.5-3.7q1.5 1.3 3 0" fill="none"></path>
-                        </g>
-                        <path d="M-42 5h75" fill="none"></path>
-                        <path d="M25-7h5v9h-5z" fill="#fff1b8"></path>
-                        <circle cx="-24" cy="14" r="5" fill="#51484a"></circle>
-                        <circle cx="18" cy="14" r="5" fill="#51484a"></circle>
-                        <circle cx="-24" cy="14" r="2" fill="#f5efe6" stroke="none"></circle>
-                        <circle cx="18" cy="14" r="2" fill="#f5efe6" stroke="none"></circle>
-                    </g>
-                </g>
-            </g>
-        </svg>
-    </div>
     <header class="site-header">
         <a class="brand" href="#inicio" aria-label="Carmesí Viajes y Turismo, inicio">
             <img class="brand-logo" src="img/LOGO%20CARMESI.jpg" alt="Carmesí Viajes y Turismo">
@@ -179,9 +89,9 @@
     <main>
         <section class="hero hero-section" id="inicio" aria-labelledby="hero-title">
             <div class="hero-video-container" aria-hidden="true">
-                <img class="hero-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85" alt="" fetchpriority="high">
-                <video class="hero-video hero-bg-video" autoplay loop muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85" tabindex="-1">
-                    <source src="video/reel 4 carmesi.mp4" type="video/mp4">
+                <img class="hero-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=70" alt="" fetchpriority="high">
+                <video class="hero-video hero-bg-video" autoplay loop muted playsinline preload="none" poster="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=70" tabindex="-1">
+                    <source data-src="video/reel 4 carmesi.mp4" type="video/mp4">
                     Tu navegador no soporta el video.
                 </video>
                 <div class="hero-shade hero-overlay"></div>
@@ -305,6 +215,7 @@
                     <article class="flyer-card"><button class="flyer-image-button" type="button" data-flyer-open aria-label="Ampliar folleto Merlo, San Luis"><img src="img/viajes%20nacionales/MERLO%20%E2%80%93%20SAN%20LUIS.jpeg" alt="Folleto de Merlo, San Luis" loading="lazy" decoding="async"></button><div class="flyer-card-content"><span class="flyer-type">Destino nacional</span><h4>Merlo – San Luis</h4><a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales" data-whatsapp-destination="Merlo, San Luis">Consultar disponibilidad</a></div></article>
                     <article class="flyer-card"><button class="flyer-image-button" type="button" data-flyer-open aria-label="Ampliar folleto Monte Hermoso"><img src="img/viajes%20nacionales/nuevas/montehermoso2.jpeg" alt="Folleto de Monte Hermoso" loading="lazy" decoding="async"></button><div class="flyer-card-content"><span class="flyer-type">Destino nacional</span><h4>Monte Hermoso</h4><a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales" data-whatsapp-destination="Monte Hermoso">Consultar disponibilidad</a></div></article>
                     <article class="flyer-card"><button class="flyer-image-button" type="button" data-flyer-open aria-label="Ampliar folleto Patagonia"><img src="img/viajes%20nacionales/patagonia3.jpeg" alt="Folleto de Patagonia: viaje de 14 días, 9 noches, excursiones incluidas y salidas en enero, febrero y marzo" loading="lazy" decoding="async"></button><div class="flyer-card-content"><span class="flyer-type">Destino nacional</span><h4>Patagonia</h4><a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales" data-whatsapp-destination="Patagonia">Consultar disponibilidad</a></div></article>
+                    <article class="flyer-card"><button class="flyer-image-button" type="button" data-flyer-open aria-label="Ampliar folleto Tafí del Valle"><img src="img/viajes%20nacionales/tafi-del-valle.jpg" alt="Folleto de Tafí del Valle, Tucumán: 4 días y 2 noches, salida en mayo, media pensión y excursiones" loading="lazy" decoding="async"></button><div class="flyer-card-content"><span class="flyer-type">Destino nacional</span><h4>Tafí del Valle – Tucumán</h4><a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales" data-whatsapp-destination="Tafí del Valle, Tucumán">Consultar disponibilidad</a></div></article>
                     <article class="flyer-card"><button class="flyer-image-button" type="button" data-flyer-open aria-label="Ampliar folleto Valle Grande, Mendoza"><img src="img/viajes%20nacionales/nuevas/vallegrande2.jpeg" alt="Folleto de Valle Grande, Mendoza" loading="lazy" decoding="async"></button><div class="flyer-card-content"><span class="flyer-type">Destino nacional</span><h4>Valle Grande – Mendoza</h4><a class="button button-whatsapp card-whatsapp" href="#contacto" data-whatsapp-link data-whatsapp-category="nacionales" data-whatsapp-destination="Valle Grande, Mendoza">Consultar disponibilidad</a></div></article>
                 </div>
             </section>
@@ -1042,15 +953,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/buen%20pastor.jpg" alt="Paseo del Buen Pastor en Córdoba Capital" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Buen Pastor · Memoria</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-bordo">Memoria e identidad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Memoria e identidad</span>
                                 <strong class="eje-card-title">Córdoba, la Rebelde</strong>
                                 <span class="education-axis-tagline eje-card-desc">Memoria, resistencia y acontecimientos que transformaron nuestra historia.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1061,15 +977,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/Fachada-Legislatura.jpg" alt="Legislatura Provincial de Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">UNC · Legislatura</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-naranja">Orientación vocacional · 5.º y 6.º año</span>
+                                <span class="education-axis-kicker eje-kicker-text">Orientación vocacional · 5.º y 6.º año</span>
                                 <strong class="eje-card-title">Vida Universitaria</strong>
                                 <span class="education-axis-tagline eje-card-desc">Descubrir vocaciones, explorar oportunidades y empezar a construir el futuro.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1080,15 +1001,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">03</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/fadea%2B.png" alt="Fábrica Argentina de Aviones FAdeA en Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">FAdeA · Industria</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-azul">Industria · tecnología · producción</span>
+                                <span class="education-axis-kicker eje-kicker-text">Industria · Tecnología · Producción</span>
                                 <strong class="eje-card-title">Córdoba Industrial</strong>
                                 <span class="education-axis-tagline eje-card-desc">Conocer la industria, descubrir la tecnología y comprender el desarrollo productivo.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">03</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1099,15 +1025,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">04</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/parque%20biodiversidad.jpg" alt="Parque de la Biodiversidad en Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Biodiversidad · Arte</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-verde">Arte · naturaleza · ciencia</span>
+                                <span class="education-axis-kicker eje-kicker-text">Arte · Naturaleza · Ciencia</span>
                                 <strong class="eje-card-title">Córdoba Cultural y Natural</strong>
                                 <span class="education-axis-tagline eje-card-desc">Explorar la diversidad cultural, artística, científica y natural de la ciudad.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">04</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1118,15 +1049,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">05</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/plaza-cielo-tierra-42.jpg" alt="Museo Cielo y Tierra en Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Cielo y Tierra · Astros</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-violeta">Astronomía · ciencia · cultura</span>
+                                <span class="education-axis-kicker eje-kicker-text">Astronomía · Ciencia · Cultura</span>
                                 <strong class="eje-card-title">El Cielo Estrellado Cordobés</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un viaje por el universo, las estrellas y los misterios del cosmos.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">05</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1137,15 +1073,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">06</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/cordoba/Manzana-Jesu%C3%ADta.jpg" alt="Manzana Jesuítica de Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Manzana Jesuítica</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-dorado">Historia · patrimonio · identidad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Patrimonio · Identidad</span>
                                 <strong class="eje-card-title">Córdoba Histórica</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un recorrido por nuestra historia, identidad y patrimonio cultural.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">06</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1165,15 +1106,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/portada%20viajes%20educativos/Valle%20de%20Punilla%20-%20C%C3%B3rdoba%20-%20Argentina.jfif" alt="Paisaje del Valle de Punilla en Córdoba" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Valle de Punilla</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-bordo">Historia · patrimonio · identidad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Patrimonio · Identidad</span>
                                 <strong class="eje-card-title">Curiosidades del Valle</strong>
                                 <span class="education-axis-tagline eje-card-desc">Historias, personajes, paisajes y experiencias que hacen único a nuestro valle.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1192,15 +1138,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20de%20portada%20excusiones/sector%20avistamiento%20de%20ovnis%20cerro%20Uritorco%20-%20Diaz%20De%20Vivar%20Gustavo.jfif" alt="Cerro Uritorco en Capilla del Monte" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Cerro Uritorco</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-naranja">Geología · naturaleza · aventura</span>
+                                <span class="education-axis-kicker eje-kicker-text">Geología · Naturaleza · Aventura</span>
                                 <strong class="eje-card-title">Capilla del Monte: paisajes y misterios de las sierras</strong>
                                 <span class="education-axis-tagline eje-card-desc">Geología, naturaleza y aventura en uno de los paisajes más emblemáticos de Córdoba.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1216,15 +1167,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">07</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20de%20portada%20excusiones/Dique%20San%20Roque%2C%20Carlos%20paz.jfif" alt="Dique San Roque en Punilla" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Dique San Roque</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-azul">Ambiente · recursos · sociedad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Ambiente · Recursos · Sociedad</span>
                                 <strong class="eje-card-title">El ciclo del agua</strong>
                                 <span class="education-axis-tagline eje-card-desc">Del recurso natural a nuestra vida cotidiana: descubriendo el agua y su importancia en Punilla.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">07</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1242,15 +1198,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">08</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/punilla/05-punilla-foto.jpg" alt="Paisaje de Villa Carlos Paz en el Valle de Punilla" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Villa Carlos Paz</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-verde">Historia · cultura · naturaleza</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Cultura · Naturaleza</span>
                                 <strong class="eje-card-title">Villa Carlos Paz: historia, cultura y naturaleza</strong>
                                 <span class="education-axis-tagline eje-card-desc">Descubriendo la identidad, las historias y los atractivos de nuestra ciudad serrana.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">08</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1277,15 +1238,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20de%20portada%20excusiones/La%20Cumbrecita.jfif" alt="Paisaje de La Cumbrecita en Calamuchita" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Alta Gracia · Cumbrecita</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-violeta">Historia · naturaleza · inmigrantes</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Naturaleza · Inmigrantes</span>
                                 <strong class="eje-card-title">Historia, naturaleza e inmigrantes en las sierras</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un recorrido por el tiempo, las culturas y los paisajes que dieron identidad a nuestras sierras.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1301,15 +1267,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/portada%20viajes%20educativos/Valle%20de%20Calamuchita%2C%20Provincia%20de%20C%C3%B3rdoba_.jfif" alt="Embalse y sierras en el Valle de Calamuchita" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Dique · Embalse</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-dorado">Ciencia · recursos · tecnología</span>
+                                <span class="education-axis-kicker eje-kicker-text">Ciencia · Recursos · Tecnología</span>
                                 <strong class="eje-card-title">Valle de Calamuchita: las energías</strong>
                                 <span class="education-axis-tagline eje-card-desc">Descubriendo cómo se produce la energía y su importancia para el desarrollo regional.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1325,15 +1296,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">03</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20de%20portada%20excusiones/Half%20Day%20Tour%20to%20Alta%20Gracia%20from%20Cordoba.jfif" alt="Estancia Jesuítica de Alta Gracia" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Alta Gracia · VGB</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-bordo">Ciencia · historia · producción</span>
+                                <span class="education-axis-kicker eje-kicker-text">Ciencia · Historia · Producción</span>
                                 <strong class="eje-card-title">Paravachasca y Calamuchita: el circuito productivo</strong>
                                 <span class="education-axis-tagline eje-card-desc">Ciencia, historia, producción y desarrollo regional.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">03</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1360,15 +1336,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20deportadas/15_cerro_colorado.jpg" alt="Pictografías y paisaje de Cerro Colorado" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Cerro Colorado</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-naranja">Arqueología · arte · patrimonio</span>
+                                <span class="education-axis-kicker eje-kicker-text">Arqueología · Arte · Patrimonio</span>
                                 <strong class="eje-card-title">Cerro Colorado: arte rupestre, cultura y memoria ancestral</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un viaje a través del tiempo, descubriendo las huellas de quienes habitaron nuestras tierras.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1385,15 +1366,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/mar%20chiquita/marchiquita2.jpeg" alt="Estudiantes en la costa de Miramar de Ansenuza" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">La Para · Ansenuza</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-azul">Ambiente · residuos · sostenibilidad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Ambiente · Residuos · Sostenibilidad</span>
                                 <strong class="eje-card-title">Ansenuza: reciclaje y cuidado del medio ambiente</strong>
                                 <span class="education-axis-tagline eje-card-desc">Conocer, cuidar y proteger uno de los humedales más importantes de Córdoba.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1410,15 +1396,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">03</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/mar%20chiquita/marchiquita.jpeg" alt="Laguna Mar Chiquita en Miramar de Ansenuza" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Mar Chiquita</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-verde">Naturaleza · biodiversidad · paleontología</span>
+                                <span class="education-axis-kicker eje-kicker-text">Naturaleza · Biodiversidad · Paleontología</span>
                                 <strong class="eje-card-title">Ansenuza: naturaleza, biodiversidad y megafauna</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un viaje para descubrir la riqueza natural, la vida silvestre y los paisajes de Ansenuza.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">03</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1435,15 +1426,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">04</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/portada%20viajes%20educativos/Iglesia%20de%20Jesus%20Maria.jfif" alt="Estancia Jesuítica de Jesús María en el Camino Real" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Camino Real · Sinsacate</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-violeta">Historia · colonial · tradiciones</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Colonial · Tradiciones</span>
                                 <strong class="eje-card-title">Camino Real: historia, viajes y tradiciones coloniales</strong>
                                 <span class="education-axis-tagline eje-card-desc">Tras las huellas de los antiguos caminos que conectaban nuestra historia.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">04</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1460,15 +1456,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">05</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20de%20portada%20excusiones/Colonia%20caroya.jfif" alt="Colonia Caroya y recorrido hacia Salinas Grandes" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Caroya · Salinas</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-dorado">Paisajes · producción · economía</span>
+                                <span class="education-axis-kicker eje-kicker-text">Paisajes · Producción · Economía</span>
                                 <strong class="eje-card-title">Salinas Grandes de Córdoba: historia, producción y paisajes</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un recorrido desde las tradiciones productivas hasta los inmensos paisajes de sal.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">05</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1495,15 +1496,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Excursiones/villa%20gral%20belgrano/villagrlabelgrano2.jpeg" alt="Villa General Belgrano y Parque Recreativo El Arca" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">VGB · Parque El Arca</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-bordo">Día parque · naturaleza · recreación</span>
+                                <span class="education-axis-kicker eje-kicker-text">Día parque · Naturaleza · Recreación</span>
                                 <strong class="eje-card-title">Villa General Belgrano y Parque Recreativo El Arca</strong>
                                 <span class="education-axis-tagline eje-card-desc">Un día para descubrir, jugar, compartir y disfrutar de la naturaleza.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1526,15 +1532,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/portada%20viajes%20educativos/san%20antonio%20arredondos.jfif" alt="Río San Antonio de Arredondo para días de convivencia" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Sol y Río · Ecoparque</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-naranja">Convivencia · integración · naturaleza</span>
+                                <span class="education-axis-kicker eje-kicker-text">Convivencia · Integración · Naturaleza</span>
                                 <strong class="eje-card-title">Días de convivencia</strong>
                                 <span class="education-axis-tagline eje-card-desc">Dos propuestas para compartir, disfrutar y fortalecer los vínculos fuera del aula.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1554,15 +1565,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/01-la-rioja-san-juan.jpg" alt="Paredones rojizos de Talampaya en La Rioja" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Talampaya · Ischigualasto</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-azul">La Rioja y San Juan · geología · paleontología</span>
+                                <span class="education-axis-kicker eje-kicker-text">La Rioja y San Juan · Geología</span>
                                 <strong class="eje-card-title">La Rioja y San Juan: geología, paleontología y desarrollo regional</strong>
                                 <span class="education-axis-tagline eje-card-desc">Millones de años de historia natural, paisajes únicos y actividades que transforman la región.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1592,15 +1608,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">02</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/02-san-luis.jpg" alt="Sierras y embalse en San Luis" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Sierras puntanas</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-verde">San Luis · independencia · minería</span>
+                                <span class="education-axis-kicker eje-kicker-text">San Luis · Independencia · Minería</span>
                                 <strong class="eje-card-title">San Luis: historia de la independencia, minería y relieve serrano</strong>
                                 <span class="education-axis-tagline eje-card-desc">Viaje de 2 días y 1 noche por la historia nacional y los orígenes mineros puntanos.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">02</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1615,15 +1636,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">03</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/03-mendoza.jpg" alt="Cordillera de los Andes en Mendoza" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Alta Montaña</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-violeta">Mendoza · San Martín · Andes · producción</span>
+                                <span class="education-axis-kicker eje-kicker-text">Mendoza · Andes · Producción</span>
                                 <strong class="eje-card-title">Mendoza: historia sanmartiniana, geología de alta montaña y producción regional</strong>
                                 <span class="education-axis-tagline eje-card-desc">Viaje de 5 días y 3 noches por la gesta libertadora, los Andes y los circuitos productivos.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">03</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1634,15 +1660,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">04</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/04-tucuman.jpg" alt="Valle verde de Tafí del Valle en Tucumán" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Tafí del Valle</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-dorado">Tucumán · culturas originarias · independencia</span>
+                                <span class="education-axis-kicker eje-kicker-text">Tucumán · Valles · Independencia</span>
                                 <strong class="eje-card-title">Tucumán: pueblos originarios, biodiversidad y orígenes de la independencia</strong>
                                 <span class="education-axis-tagline eje-card-desc">Viaje de 4 días y 2 noches por los Valles Calchaquíes, las Yungas y la historia de 1816.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">04</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1653,15 +1684,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">05</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/05-misiones.jpg" alt="Cataratas y selva subtropical en Misiones" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Cataratas del Iguazú</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-bordo">Misiones · selva · cultura · biodiversidad</span>
+                                <span class="education-axis-kicker eje-kicker-text">Misiones · Selva · Biodiversidad</span>
                                 <strong class="eje-card-title">Misiones: selva, historia, cultura y biodiversidad</strong>
                                 <span class="education-axis-tagline eje-card-desc">La tierra colorada, sus raíces culturales y una de las regiones más biodiversas de Argentina.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">05</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1672,15 +1708,20 @@
                     </details>
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">06</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/ejes-nacionales/06-santa-fe.jpg" alt="Monumento a la Bandera y río Paraná en Santa Fe" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Rosario · San Lorenzo</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-naranja">Santa Fe · Rosario · San Lorenzo · historia y ciencia</span>
+                                <span class="education-axis-kicker eje-kicker-text">Santa Fe · Historia y Ciencia</span>
                                 <strong class="eje-card-title">Santa Fe (Rosario y San Lorenzo): historia nacional, identidad y ciencia</strong>
                                 <span class="education-axis-tagline eje-card-desc">Viaje de 2 días y 1 noche por la independencia, los símbolos nacionales y la astronomía.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">06</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1700,15 +1741,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/Educativos/para%20los%20mas%20peques/IMG_20200119_143227.jpg" alt="Experiencia educativa infantil en granja y espacios recreativos" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Granja · Museos</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-azul">Naturaleza · ciencia · juego</span>
+                                <span class="education-axis-kicker eje-kicker-text">Naturaleza · Ciencia · Juego</span>
                                 <strong class="eje-card-title">Experiencias educativas para los más pequeños</strong>
                                 <span class="education-axis-tagline eje-card-desc">Aprender jugando, explorar y descubrir el mundo que nos rodea.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1735,15 +1781,20 @@
                 <div class="education-axes-grid ejes-grid">
                     <details class="education-axis-card eje-card">
 
-                            <summary class="eje-summary">
-                            <span class="education-axis-number eje-number" aria-hidden="true">01</span>
+                        <summary class="eje-summary eje-national-summary">
+                            <span class="eje-photo-wrap">
+                                <img src="img/fotos%20deportadas/03_los_tuneles_y_valle_de_pocho.jpg" alt="Los Túneles de Taninga y Valle de Pocho en Traslasierra" loading="lazy" decoding="async">
+                                <span class="eje-photo-tag">Rocsen · Los Túneles</span>
+                            </span>
                             <span class="education-axis-heading-copy eje-content">
-                                <span class="education-axis-kicker eje-tag tag-verde">Historia · geología · paisajes serranos</span>
+                                <span class="education-axis-kicker eje-kicker-text">Historia · Geología · Paisajes Serranos</span>
                                 <strong class="eje-card-title">Traslasierra: historia, geología y paisajes serranos</strong>
                                 <span class="education-axis-tagline eje-card-desc">Historia, patrimonio natural y cultural en una región donde el paisaje cuenta nuestra historia.</span>
                             </span>
-                            <svg class="eje-illus" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path d="M12 58 30 25l11 20 8-13 19 26H12Z" fill="currentColor" opacity=".16"/><path d="m12 58 18-33 11 20 8-13 19 26M29 31l6 8 5-3m-3 10 5-6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="20" r="6" fill="currentColor" opacity=".28"/><path d="M17 64h48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
-                            <span class="education-axis-toggle eje-toggle" aria-hidden="true">+</span>
+                            <span class="eje-actions-col" aria-hidden="true">
+                                <span class="education-axis-number eje-number">01</span>
+                                <span class="education-axis-toggle eje-toggle">+</span>
+                            </span>
                         </summary>
 
                         <div class="education-axis-content">
@@ -1874,7 +1925,7 @@
         <span class="whatsapp-float-copy"><strong>¡Hola! ¿Viajamos?</strong><span>Chateá por WhatsApp</span></span>
     </a>
     <a class="back-to-top" href="#inicio" aria-label="Volver al inicio" title="Volver al inicio">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 14 7-7 7 7M12 7v13"/></svg>
+        <span aria-hidden="true">←</span>
         <span>Inicio</span>
     </a>
     <div class="cursor-trail" aria-hidden="true"></div>

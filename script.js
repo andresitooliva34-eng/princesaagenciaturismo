@@ -770,11 +770,13 @@ document.addEventListener("keydown", (event) => {
 });
 mapDestinationNav.addEventListener("click", handleDestinationNavigation);
 
-const mapStatus = excursionMapElement.querySelector(".map-status");
-if (!window.L) {
+const initializeExcursionMap = () => {
+	const mapStatus = excursionMapElement.querySelector(".map-status");
+	if (!window.L) {
 	mapStatus.textContent = "No se pudo cargar el mapa interactivo. Podés acceder a cada destino desde la lista.";
-	console.error("No se pudo cargar Leaflet para mostrar el mapa de excursiones.");
-} else {
+		console.error("No se pudo cargar Leaflet para mostrar el mapa de excursiones.");
+		return;
+	}
 	const map = L.map(excursionMapElement, {
 		scrollWheelZoom: false,
 		maxZoom: 15,
@@ -935,6 +937,41 @@ if (!window.L) {
 			}
 		}
 	});
+};
+
+const loadExcursionMap = () => {
+	if (excursionMapElement.dataset.loading === "true") return;
+	excursionMapElement.dataset.loading = "true";
+	const stylesheet = document.createElement("link");
+	stylesheet.rel = "stylesheet";
+	stylesheet.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+	stylesheet.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+	stylesheet.crossOrigin = "";
+	const script = document.createElement("script");
+	script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+	script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+	script.crossOrigin = "";
+	script.onload = initializeExcursionMap;
+	const showMapError = () => {
+		const mapStatus = excursionMapElement.querySelector(".map-status");
+		mapStatus.textContent = "No se pudo cargar el mapa interactivo.";
+	};
+	script.onerror = showMapError;
+	stylesheet.onload = () => document.head.append(script);
+	stylesheet.onerror = showMapError;
+	document.head.append(stylesheet);
+};
+
+if ("IntersectionObserver" in window) {
+	const mapObserver = new IntersectionObserver((entries) => {
+		if (entries.some((entry) => entry.isIntersecting)) {
+			mapObserver.disconnect();
+			loadExcursionMap();
+		}
+	}, { rootMargin: "400px" });
+	mapObserver.observe(excursionMapElement);
+} else {
+	window.addEventListener("load", loadExcursionMap, { once: true });
 }
 
 const closeTripDialog = () => {
@@ -1049,6 +1086,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	const heroWhatsappLink = hero.querySelector(".hero-actions .button-whatsapp");
 	const heroImage = hero.querySelector(".hero-image");
+	const heroVideo = hero.querySelector(".hero-bg-video");
+	const videoSource = heroVideo?.querySelector("source[data-src]");
+	const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+	const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
+
+	if (videoSource && !isSmallScreen && !connection?.saveData && !prefersReducedMotion.matches) {
+		const startHeroVideo = () => window.setTimeout(() => {
+			videoSource.src = videoSource.dataset.src;
+			videoSource.removeAttribute("data-src");
+			heroVideo.load();
+			heroVideo.play().catch(() => {});
+		}, 1800);
+		if (document.readyState === "complete") {
+			startHeroVideo();
+		} else {
+			window.addEventListener("load", startHeroVideo, { once: true });
+		}
+	}
 
 	if (heroWhatsappLink) {
 		heroWhatsappLink.addEventListener("click", () => {
