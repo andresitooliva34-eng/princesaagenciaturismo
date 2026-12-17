@@ -1638,10 +1638,10 @@ html, body { overflow-x: hidden; }
     pointer-events: none;
 }
 .flyer-image-button::after {
-    right: 8px;
-    bottom: 8px;
-    width: 54px;
-    height: 48px;
+    top: 8px;
+    left: 8px;
+    width: 38px;
+    height: 34px;
 }
 .education-card .destination-photo::after,
 .education-card.destination-card.has-flip-card .destination-photo::after {
@@ -1658,8 +1658,8 @@ html, body { overflow-x: hidden; }
 }
 .international-offer-art { position: relative; }
 .international-offer-art::after {
-    top: 9px;
-    right: 9px;
-    width: 52px;
-    height: 46px;
+    top: 8px;
+    left: 8px;
+    width: 38px;
+    height: 34px;
 }
