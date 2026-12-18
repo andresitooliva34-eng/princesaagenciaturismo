@@ -1693,3 +1693,381 @@ html, body { overflow-x: hidden; }
     background-color: transparent;
     opacity: .82;
 }
+
+/* ============================================================
+   Folleto modal: tipografía editorial y estilo global
+   Aplica a todos los folletos (educativos y excursiones).
+   La foto izquierda se conserva sin cambios.
+   ============================================================ */
+
+.folleto-modal {
+    --folleto-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --folleto-sans: "Plus Jakarta Sans", "DM Sans", sans-serif;
+    --folleto-bordo: #8C1D24;
+    --folleto-bordo-oscuro: #691218;
+    --folleto-marron: #7A1626;
+    --folleto-arena: #F7F3EE;
+    --folleto-line: #E6DFD7;
+    --folleto-texto: #282221;
+    --folleto-suave: #716765;
+}
+
+.folleto-modal .trip-dialog-content {
+    font-family: var(--folleto-sans);
+    color: var(--folleto-texto);
+}
+
+.folleto-modal .trip-dialog-content .eyebrow {
+    margin-bottom: 10px;
+    color: var(--folleto-bordo);
+    font-family: var(--folleto-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    line-height: 1.4;
+}
+
+.folleto-modal .trip-dialog-brand {
+    margin-bottom: 18px;
+    color: var(--folleto-bordo);
+    font-family: var(--folleto-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1.4;
+}
+
+.folleto-modal .trip-dialog-brand span {
+    color: var(--folleto-suave);
+    font-family: var(--folleto-sans);
+    font-weight: 500;
+}
+
+.folleto-modal .trip-dialog-content h2 {
+    max-width: 22ch;
+    margin-bottom: 24px;
+    color: var(--folleto-bordo-oscuro);
+    font-family: var(--folleto-display);
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1.1;
+}
+
+.folleto-modal .trip-dialog-section-title {
+    margin: 0 0 14px;
+    color: var(--folleto-bordo-oscuro);
+    font-family: var(--folleto-display);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+}
+
+.folleto-modal .trip-dialog-section-title::before {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--folleto-bordo);
+}
+
+.folleto-modal .trip-dialog-overview-section[hidden],
+.folleto-modal .seccion-itinerario[hidden],
+.folleto-modal .trip-dialog-services-section[hidden],
+.folleto-modal .trip-dialog-photo-pack[hidden] {
+    display: none;
+}
+
+.folleto-modal .trip-dialog-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.folleto-modal .trip-dialog-overview-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    border: 1px solid rgba(122, 22, 38, .1);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--folleto-arena) 100%);
+    box-shadow: 0 2px 10px rgba(40, 34, 33, .04);
+}
+
+.folleto-modal .trip-dialog-overview-item .trip-dialog-icon {
+    width: 23px;
+    height: 23px;
+    flex-basis: 23px;
+    margin-top: 1px;
+    color: var(--folleto-bordo);
+}
+
+.folleto-modal .trip-dialog-overview-label {
+    color: var(--folleto-suave);
+    font-family: var(--folleto-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.folleto-modal .trip-dialog-overview-value {
+    color: var(--folleto-texto);
+    font-family: var(--folleto-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.folleto-modal .seccion-itinerario {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--folleto-line);
+}
+
+.folleto-modal .seccion-itinerario .trip-dialog-section-title {
+    margin-bottom: 18px;
+}
+
+.folleto-modal .trip-dialog-timeline {
+    gap: 0;
+}
+
+.folleto-modal .trip-dialog-timeline-item {
+    padding: 0 0 22px;
+}
+
+.folleto-modal .trip-dialog-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.folleto-modal .trip-dialog-timeline-time {
+    color: var(--folleto-bordo);
+    font-family: var(--folleto-sans);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.folleto-modal .trip-dialog-timeline-marker {
+    border-color: var(--folleto-bordo);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(140, 29, 36, .08);
+}
+
+.folleto-modal .trip-dialog-timeline-item.is-endpoint .trip-dialog-timeline-marker {
+    background: var(--folleto-bordo);
+    box-shadow: 0 0 0 4px rgba(140, 29, 36, .12);
+}
+
+.folleto-modal .trip-dialog-timeline-copy h4 {
+    margin: 0 0 6px;
+    color: var(--folleto-bordo-oscuro);
+    font-family: var(--folleto-display);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.folleto-modal .trip-dialog-timeline-copy p {
+    margin: 0;
+    color: var(--folleto-suave);
+    font-family: var(--folleto-sans);
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.folleto-modal .trip-dialog-timeline-copy p.trip-dialog-timeline-callout {
+    color: var(--folleto-bordo);
+    font-family: "Allura", cursive;
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.folleto-modal .propuesta-item,
+.folleto-modal .excursion-item {
+    position: relative;
+}
+
+.folleto-modal .propuesta-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 18px;
+    border: 1px solid rgba(122, 22, 38, .1);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 12px rgba(40, 34, 33, .04);
+}
+
+.folleto-modal .propuesta-item:not(:last-child) {
+    margin-bottom: 12px;
+}
+
+.folleto-modal .propuesta-item:last-child {
+    padding-bottom: 16px;
+}
+
+.folleto-modal .propuesta-item .trip-dialog-timeline-copy {
+    grid-column: 1;
+}
+
+.folleto-modal .propuesta-item .trip-dialog-timeline-copy h4 {
+    font-size: 18px;
+}
+
+.folleto-modal .propuesta-item .trip-dialog-timeline-copy p {
+    color: #4A4240;
+}
+
+.folleto-modal .excursion-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 18px;
+    border-left: 3px solid var(--folleto-bordo);
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgba(140, 29, 36, .04), #FFFFFF 70%);
+}
+
+.folleto-modal .excursion-item:not(:last-child) {
+    margin-bottom: 12px;
+}
+
+.folleto-modal .excursion-item:last-child {
+    padding-bottom: 16px;
+}
+
+.folleto-modal .excursion-item .trip-dialog-timeline-copy {
+    grid-column: 1;
+}
+
+.folleto-modal .excursion-item .trip-dialog-timeline-time {
+    display: block;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.folleto-modal .excursion-item .trip-dialog-timeline-copy h4 {
+    font-size: 17px;
+}
+
+.folleto-modal .trip-dialog-services-section {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--folleto-line);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.folleto-modal .trip-dialog-service-list {
+    gap: 10px;
+}
+
+.folleto-modal .trip-dialog-service-item {
+    align-items: flex-start;
+    padding: 11px 13px;
+    border: 1px solid rgba(122, 22, 38, .08);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #3D3633;
+    font-family: var(--folleto-sans);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.folleto-modal .trip-dialog-service-item .trip-dialog-icon {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+    margin-top: 1px;
+    color: var(--folleto-bordo);
+}
+
+.folleto-modal .trip-dialog-services-column:nth-child(2) .trip-dialog-service-item .trip-dialog-icon {
+    color: #B6613C;
+}
+
+.folleto-modal .trip-dialog-service-item.is-unreported {
+    color: var(--folleto-suave);
+    font-style: italic;
+}
+
+.folleto-modal .trip-dialog-service-notes {
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid rgba(182, 97, 60, .2);
+    border-radius: 12px;
+    background: #FBF6ED;
+    color: #5A4A3E;
+    font-family: var(--folleto-sans);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.folleto-modal .trip-dialog-service-notes strong {
+    color: var(--folleto-bordo-oscuro);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.folleto-modal .trip-dialog-service-notes ul {
+    gap: 4px;
+    margin: 2px 0 0;
+    padding-left: 20px;
+}
+
+.folleto-modal .trip-dialog-service-notes li {
+    position: relative;
+    padding-left: 2px;
+}
+
+.folleto-modal .trip-dialog-service-notes li::marker {
+    color: var(--folleto-bordo);
+}
+
+.folleto-modal .trip-dialog-photo-pack {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--folleto-line);
+}
+
+.folleto-modal .trip-dialog-photo-grid {
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 10px;
+}
+
+.folleto-modal .trip-dialog-photo-link {
+    border: 1px solid rgba(122, 22, 38, .12);
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(40, 34, 33, .05);
+}
+
+.folleto-modal .trip-dialog-photo-link:hover {
+    border-color: rgba(140, 29, 36, .4);
+}
+
+.folleto-modal .trip-dialog-whatsapp {
+    margin-top: 32px;
+    min-height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #2ED472 0%, #1FBE64 100%);
+    color: #073B24;
+    font-family: var(--folleto-sans);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+@media (max-width: 640px) {
+    .folleto-modal .trip-dialog-overview,
+    .folleto-modal .trip-dialog-services-section {
+        grid-template-columns: 1fr;
+    }
+
+    .folleto-modal .propuesta-item,
+    .folleto-modal .excursion-item {
+        padding: 14px;
+    }
+}

@@ -406,7 +406,7 @@ const appendTimelineItem = (time, title, description, isEndpoint = false, isEduc
 	const copy = document.createElement("div");
 	const heading = document.createElement("h4");
 	const paragraph = document.createElement("p");
-	item.className = `trip-dialog-timeline-item${isEndpoint ? " is-endpoint" : ""}${isEducational ? " is-educational" : ""}`;
+	item.className = `trip-dialog-timeline-item${isEducational ? " propuesta-item" : " excursion-item"}${isEndpoint ? " is-endpoint" : ""}${isEducational ? " is-educational" : ""}`;
 	timeElement.className = "trip-dialog-timeline-time";
 	marker.className = "trip-dialog-timeline-marker";
 	marker.setAttribute("aria-hidden", "true");
