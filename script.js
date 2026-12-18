@@ -359,7 +359,7 @@ const getItineraryTiming = (text) => {
 		return exactTime[0];
 	}
 	const timeOfDay = text.match(/durante la mañana|por la mañana|al mediodía|durante la tarde|por la tarde|a la tarde|durante la noche|por la noche/i);
-	return timeOfDay ? timeOfDay[0] : "Horario no especificado";
+	return timeOfDay ? timeOfDay[0] : "";
 };
 
 const getItineraryTitle = (text, isEducational) => {
