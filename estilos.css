@@ -11,6 +11,8 @@
     --line: #e6dfd7;
     --sans: "DM Sans", sans-serif;
     --display: "Manrope", sans-serif;
+    --ejes-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --ejes-sans: "Plus Jakarta Sans", sans-serif;
     --travel-line-art: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2048'%20fill='none'%20stroke='%23fff'%20stroke-opacity='.22'%20stroke-width='1.4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2,40L22,18l16,18l17,-26l24,30H2Z'/%3E%3Cpath%20d='M59,40c0-11,7-20,18-25M69,33c0-7,5-12,12-14-1,7-5,12-12,14ZM74,36c2-7,7-10,14-10-2,7-7,10-14,10Z'/%3E%3C/svg%3E");
 }
 
@@ -1399,80 +1401,118 @@ html, body { overflow-x: clip; }
     .eje-card .education-axis-content { padding: 0 14px 16px; font-size: 11px; }
 }
 
-/* Ejes temáticos y propuestas nacionales: tarjeta blanca limpia con grilla de destinos con fotos */
+/* Ejes temáticos y propuestas nacionales: estética editorial fina, paleta borravino/crema */
 .ejes-section {
-    padding: clamp(32px, 4.5vw, 56px);
-    border: 1px solid #ece5dd;
+    padding: clamp(34px, 5vw, 64px);
+    border: 1px solid rgba(140, 29, 36, .14);
     border-radius: 26px;
-    background: #ffffff;
-    box-shadow: 0 14px 40px rgba(40, 34, 33, .06);
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%);
+    box-shadow: 0 10px 30px rgba(40, 34, 33, .05);
+    position: relative;
+    overflow: hidden;
+}
+.ejes-section::before {
+    position: absolute;
+    inset: 0 1px 1px 0;
+    border-radius: 26px;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(to bottom, rgba(255,255,255,.9), transparent 40%, transparent 60%, rgba(255,255,255,.5));
 }
 .ejes-section .ejes-header {
-    max-width: 760px;
-    margin: 0 auto 32px;
+    max-width: 720px;
+    margin: 0 auto 38px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
 }
 .ejes-section .ejes-badge {
-    border: 0;
-    padding: 0;
-    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(140, 29, 36, .25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(140, 29, 36, .06);
     color: #8C1D24;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .16em;
+    font-family: var(--ejes-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.ejes-section .ejes-badge::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8C1D24;
+    content: "";
 }
 .ejes-section .ejes-title {
     color: #231d1c;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(30px, 3.8vw, 44px);
-    font-weight: 700;
-    letter-spacing: -.02em;
-    line-height: 1.14;
+    font-family: var(--ejes-display);
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 500;
+    letter-spacing: -.015em;
+    line-height: 1.16;
+    margin: 0 0 12px;
 }
 .ejes-section .ejes-title span {
-    color: #231d1c;
-    font-style: normal;
-    background: none;
-    -webkit-text-fill-color: currentColor;
+    font-style: italic;
+    color: #8C1D24;
 }
 .ejes-section .ejes-subtitle {
     color: #716765;
-    font-size: 14px;
-    line-height: 1.6;
+    font-family: var(--ejes-sans);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .005em;
+    line-height: 1.7;
+    margin: 0;
 }
 .ejes-section .ejes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
 }
 .ejes-section .ejes-grid:has(> .eje-card:only-child) {
-    grid-template-columns: minmax(0, 640px);
+    grid-template-columns: minmax(0, 660px);
     justify-content: center;
 }
 .ejes-section .eje-card {
-    border: 1px solid #e7e1da;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 4px 16px rgba(40, 34, 33, .04);
+    border: 1px solid rgba(140, 29, 36, .12);
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(40, 34, 33, .04);
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease, background-color .25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
-.ejes-section .eje-card:hover,
-.ejes-section .eje-card[open] {
-    border-color: rgba(140, 29, 36, .35);
-    box-shadow: 0 12px 28px rgba(40, 34, 33, .09);
+.ejes-section .eje-card:hover {
+    border-color: rgba(140, 29, 36, .45);
+    box-shadow: 0 14px 34px rgba(40, 34, 33, .09);
+    transform: translateY(-3px);
+    background-color: #fffcf9;
 }
 .ejes-section .eje-national-summary {
     display: grid;
-    grid-template-columns: 114px minmax(0, 1fr) 34px;
+    grid-template-columns: 130px minmax(0, 1fr) 40px;
     align-items: stretch;
     min-height: 0;
-    gap: 16px;
-    padding: 16px;
+    gap: 18px;
+    padding: 0;
 }
 .ejes-section .eje-photo-wrap {
     position: relative;
     display: block;
-    width: 114px;
-    height: 124px;
+    width: 130px;
+    height: 150px;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #efe8df;
 }
 .ejes-section .eje-photo-wrap img {
@@ -1480,43 +1520,54 @@ html, body { overflow-x: clip; }
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform .4s ease;
+}
+.ejes-section .eje-card:hover .eje-photo-wrap img {
+    transform: scale(1.04);
 }
 .ejes-section .eje-photo-tag {
     position: absolute;
-    right: 6px;
-    bottom: 6px;
-    left: 6px;
+    left: 10px;
+    bottom: 10px;
     width: fit-content;
-    max-width: calc(100% - 12px);
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(24, 20, 19, .8);
+    max-width: calc(100% - 20px);
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(24, 20, 19, .78);
     color: #ffffff;
+    font-family: var(--ejes-sans);
     font-size: 9px;
     font-weight: 700;
+    letter-spacing: .06em;
     line-height: 1.25;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.35);
 }
 .ejes-section .eje-content {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 6px;
+    gap: 7px;
     min-width: 0;
+    padding: 0;
 }
 .ejes-section .eje-kicker-text {
-    color: #9e6b2b;
+    color: #8C1D24;
+    font-family: var(--ejes-sans);
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .09em;
+    font-weight: 700;
+    letter-spacing: .14em;
     text-transform: uppercase;
+    line-height: 1.4;
 }
 .ejes-section .eje-card-title {
     color: #231d1c;
-    font-family: var(--display);
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.26;
+    font-family: var(--ejes-display);
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -.005em;
+    line-height: 1.28;
+    margin: 0;
 }
 .ejes-section .eje-card-desc {
     display: -webkit-box;
@@ -1524,35 +1575,43 @@ html, body { overflow-x: clip; }
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     color: #716765;
-    font-size: 12px;
-    line-height: 1.45;
+    font-family: var(--ejes-sans);
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.55;
+    margin: 0;
 }
 .ejes-section .eje-actions-col {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+    padding: 0;
 }
 .ejes-section .eje-number,
 .ejes-section .eje-toggle {
     position: static;
     display: grid;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
     place-items: center;
     border: 0;
     border-radius: 50%;
     background: #8C1D24;
     color: #ffffff;
+    transition: background-color .25s ease, transform .25s ease;
 }
 .ejes-section .eje-number {
-    font-size: 12px;
-    font-weight: 800;
+    font-family: var(--ejes-display);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -.02em;
 }
 .ejes-section .eje-toggle {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 500;
     line-height: 1;
 }
 .ejes-section .eje-card[open] .eje-toggle {
@@ -1560,9 +1619,40 @@ html, body { overflow-x: clip; }
     background: #691218;
 }
 .ejes-section .education-axis-content {
-    margin-top: 2px;
-    padding: 16px 20px 20px;
-    border-top: 1px solid #f0eae2;
+    margin-top: 0;
+    padding: 20px 22px 24px;
+    border-top: 1px solid rgba(140, 29, 36, .1);
+    background: #ffffff;
+    color: #4A4240;
+    font-family: var(--ejes-sans);
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+.ejes-section .education-axis-content p {
+    margin: 0 0 13px;
+    color: #4A4240;
+}
+.ejes-section .education-axis-content p:last-child {
+    margin-bottom: 0;
+}
+.ejes-section .education-axis-content ul {
+    margin: 0 0 13px;
+    padding-left: 20px;
+    color: #4A4240;
+}
+.ejes-section .education-axis-content li {
+    margin: 0 0 6px;
+    color: #4A4240;
+}
+.ejes-section .education-axis-note {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(140, 29, 36, .05);
+    border-left: 3px solid #8C1D24;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #5A4F4D;
 }
 @media (max-width: 960px) {
     .ejes-section .ejes-grid {
@@ -1571,32 +1661,35 @@ html, body { overflow-x: clip; }
 }
 @media (max-width: 560px) {
     .ejes-section {
-        padding: 24px 14px;
+        padding: 26px 16px;
         border-radius: 20px;
     }
     .ejes-section .eje-national-summary {
-        grid-template-columns: 88px minmax(0, 1fr) 30px;
-        gap: 12px;
-        padding: 12px;
+        grid-template-columns: 100px minmax(0, 1fr) 34px;
+        gap: 14px;
     }
     .ejes-section .eje-photo-wrap {
-        width: 88px;
-        height: 108px;
+        width: 100px;
+        height: 120px;
     }
     .ejes-section .eje-card-title {
-        font-size: 14px;
+        font-size: 16px;
     }
     .ejes-section .eje-card-desc {
-        font-size: 11px;
+        font-size: 11.5px;
     }
     .ejes-section .eje-number,
     .ejes-section .eje-toggle {
-        width: 30px;
-        height: 30px;
-        flex-basis: 30px;
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
     }
     .ejes-section .eje-number {
-        font-size: 11px;
+        font-size: 13px;
+    }
+    .ejes-section .education-axis-content {
+        padding: 16px 18px 18px;
+        font-size: 12.5px;
     }
 }
 
