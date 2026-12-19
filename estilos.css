@@ -2218,3 +2218,22 @@ html, body { overflow-x: hidden; }
 /* Colorful service pictograms */
 #viajes-educativos .info-card .lista-iconos-lindos .icono-item { width:36px; height:36px; flex-basis:36px; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(58,80,75,.06); }
 #viajes-educativos .info-card .lista-iconos-lindos .icono-item svg { width:23px !important; height:23px !important; max-width:23px; max-height:23px; }
+
+@keyframes education-plane-fly { from { translate:-18px 0; } to { translate:115px -9px; } }
+
+/* Keep the mountain road journey present behind the full page while scrolling. */
+.page-travel-landscape { position:fixed; z-index:-1; inset:0; overflow:hidden; opacity:.4; pointer-events:none; }
+.page-travel-landscape .education-landscape-art { display:block; width:100%; height:100%; }
+.page-travel-landscape .landscape-ridge-far { animation:mountainDrift 24s ease-in-out infinite alternate; }
+.page-travel-landscape .landscape-ridge-near { animation:mountainDrift 18s ease-in-out infinite alternate-reverse; }
+.page-travel-landscape .landscape-bus-motion { overflow:visible; }
+.page-travel-landscape .landscape-plane-motion { transform-box:fill-box; transform-origin:center; animation:education-plane-fly 18s ease-in-out infinite alternate; }
+@media(max-width:700px) {
+    .page-travel-landscape { opacity:.28; }
+    .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { animation:none; }
+    .page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { display:inline; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { animation:none !important; }
+    .page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { display:inline; }
+}
