@@ -274,40 +274,34 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .flight-decoration-left { top: -38px; left: 3%; }
 .flight-decoration-right { top: -34px; right: 3%; }
 .grid-informacion { position: relative; z-index: 1; display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-.info-card { position: relative; z-index: 2; isolation: isolate; display: flex; flex-direction: column; overflow: visible; padding: 32px 26px; border: 1px solid rgba(212,163,143,.2); border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.06); transition: transform .3s ease, box-shadow .3s ease; }
-.info-card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,0,0,.1); }
-.info-card .card-icon { display: inline-block; width: auto; height: auto; margin-bottom: 15px; background: transparent; font-size: 32px; }
-.info-card h3 { margin: 0 0 12px; color: #4a2c2a; font-size: 20px; font-weight: 700; line-height: 1.3; }
-.info-card p { margin: 0 0 20px; color: #666; font-size: 14px; line-height: 1.6; }
+.info-card { position: relative; z-index: 2; display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid rgba(122,22,38,.12); border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(40,34,33,.06); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.info-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(40,34,33,.1); border-color: rgba(140,29,36,.28); }
+.info-card .foto-sede-container { position: relative; width: 100%; height: clamp(140px, 14vw, 170px); margin: 0 0 16px; overflow: hidden; border: 0; border-bottom: 1px solid rgba(140,29,36,.12); border-radius: 0; background: #efe8df; }
+.info-card .foto-sede-badge { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.info-card .card-icon { display: grid; width: 52px; height: 52px; margin: 0 26px 12px; place-items: center; border-radius: 16px; background: rgba(140,29,36,.08); color: #8a1c33; }
+.info-card .card-icon svg { width: 26px; height: 26px; }
+.info-card h3 { margin: 0 26px 12px; color: #2b2321; font-family: var(--ejes-display); font-size: 21px; font-weight: 600; line-height: 1.28; letter-spacing: -.01em; }
+.info-card > p { margin: 0 26px 18px; color: #5d5350; font-size: 14px; line-height: 1.7; }
 .lista-detalles, .lista-checks { display: block; margin: 0; padding: 0; list-style: none; }
 .lista-detalles li, .lista-checks li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #eaeaea; color: #444; font-size: 13.5px; line-height: 1.5; }
 .lista-detalles li::before { flex: 0 0 auto; color: var(--green); content: "✓"; font-weight: 800; }
 .info-card ul li:last-child { border-bottom: none; }
-.education-illustration { position: absolute; z-index: -1; top: 50%; width: 150px; height: auto; filter: drop-shadow(0 8px 8px rgba(80,54,46,.12)); pointer-events: none; transform: translateY(-50%); }
-.education-illustration-transport { left: -70px; }
-.education-illustration-planning { right: -70px; }
-.info-card:first-child { padding-left: 80px; padding-bottom: 72px; }
-.info-card:last-child { padding-right: 82px; padding-bottom: 72px; }
-.card-badges { position: absolute; right: 20px; bottom: 18px; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
-.info-badge { display: inline-flex; align-items: center; justify-content: center; padding: 7px 13px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; white-space: nowrap; box-shadow: 0 3px 8px rgba(40,34,33,.12); }
-.badge-a-medida { background: #2b9eb3; }
-.badge-a-viajes { background: #a3b139; }
-.badge-servicios { position: absolute; right: 20px; bottom: 18px; z-index: 1; background: #d9822b; }
-.info-card.destacado { padding-bottom: 70px; border: 1px solid rgba(212,163,143,.2); border-top: 6px solid #8a1c33; background: linear-gradient(145deg, #fff, #fdf8f6); box-shadow: 0 12px 35px rgba(200,109,81,.15); }
-.info-card.destacado:hover { box-shadow: 0 15px 35px rgba(200,109,81,.24); }
-.foto-sede-container { position: relative; width: 100%; height: clamp(150px, 16vw, 190px); overflow: hidden; margin-bottom: 18px; border: 1px solid rgba(138,28,51,.14); border-radius: 16px; background: #fdf3f2; }
-.info-card:first-child .foto-sede-container { width: calc(100% + 54px); margin-left: -54px; }
-.info-card:last-child .foto-sede-container { width: calc(100% + 56px); margin-right: -56px; }
-.foto-sede-badge { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
-.tag-incluido { align-self: flex-start; margin: 0 0 10px; padding: 5px 12px; border-radius: 20px; background: #8a1c33; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.info-card.destacado-con-foto { overflow: hidden; }
-.info-card.destacado-con-foto::before { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.9) 52%, rgba(255,255,255,.97)), url("img/nueva.jpeg"); background-position: center, center 56%; background-repeat: no-repeat; background-size: cover; content: ""; pointer-events: none; }
-.lista-iconos-lindos { display: grid; gap: 8px; margin: 15px 0 0; padding: 0; list-style: none; }
-.info-card.destacado-con-foto .lista-iconos-lindos li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border: 1px solid #f0eae1; border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.03); color: #333; font-size: 13px; line-height: 1.5; transition: transform .2s ease, border-color .2s ease; }
-.info-card.destacado-con-foto .lista-iconos-lindos li:hover { transform: translateX(3px); border-color: #d4a38f; }
-.info-card.destacado-con-foto .lista-iconos-lindos strong { color: #8a1c33; }
-.icono-item { display: flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; border-radius: 8px; background: #fdf0ee; font-size: 18px; }
-.info-card p, .info-card ul li { line-height: 1.5; }
+.education-illustration { display: none; }
+.info-card.destacado { border-top: 6px solid #8a1c33; background: linear-gradient(180deg, #fff, #fdf8f6); box-shadow: 0 12px 30px rgba(138,28,51,.12); }
+.info-card.destacado:hover { box-shadow: 0 18px 38px rgba(138,28,51,.18); }
+.info-card .card-badges, .info-card .badge-servicios { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 26px 24px; }
+.info-card .badge-servicios { background: #d9822b; }
+.info-card.destacado .foto-sede-container { border-bottom-color: rgba(214,163,143,.45); }
+.info-card.destacado .card-icon { background: rgba(214,163,143,.28); color: #8a6a1a; }
+.info-card.destacado .tag-incluido { background: #8a1c33; }
+.info-card .tag-incluido { margin: 16px 26px 10px; }
+.info-card .lista-iconos-lindos { display: grid; gap: 10px; margin: 0 26px 26px; padding: 0; list-style: none; }
+.info-card .lista-iconos-lindos li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 14px; border: 1px solid rgba(140,29,36,.12); border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.03); color: #333; font-size: 13px; line-height: 1.5; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.info-card .lista-iconos-lindos li:hover { transform: translateX(3px); border-color: #d4a38f; box-shadow: 0 6px 14px rgba(40,34,33,.08); }
+.info-card .lista-iconos-lindos strong { color: #8a1c33; }
+.info-card .icono-item { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 10px; background: rgba(214,163,143,.2); }
+.info-card .icono-item svg { width: 20px; height: 20px; }
+.info-card ul li { line-height: 1.6; }
 .education-card .destination-info { min-height: 300px; }
 .education-card .trip-details .education-axes-highlight { color: #8a1c33; font-family: Georgia, "Times New Roman", serif; font-size: 1.05em; font-style: italic; font-weight: 800; letter-spacing: .045em; text-decoration: underline; text-decoration-color: #c86d51; text-decoration-thickness: 1px; text-transform: uppercase; text-underline-offset: 2px; }
 .education-note { margin: 22px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
@@ -650,13 +644,6 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .destination-info { min-height: 200px; }
     .education-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-informacion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .education-illustration { width: 125px; }
-    .education-illustration-transport { left: -54px; }
-    .education-illustration-planning { right: -54px; }
-    .info-card:first-child { padding-left: 62px; }
-    .info-card:last-child { padding-right: 62px; }
-    .info-card:first-child .foto-sede-container { width: calc(100% + 36px); margin-left: -36px; }
-    .info-card:last-child .foto-sede-container { width: calc(100% + 36px); margin-right: -36px; }
     .trip-dialog-panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
     .trip-dialog-image-link { min-height: 380px; }
     .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -725,10 +712,7 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
     .map-destination-nav { max-height: 320px; padding: 16px; }
     .grid-informacion { grid-auto-rows: auto; grid-template-columns: 1fr; gap: 12px; margin-top: 22px; padding: 0; }
     .info-card { padding: 20px; }
-    .info-card:first-child, .info-card:last-child { padding: 20px 20px 72px; }
-    .info-card.destacado { padding: 20px 20px 70px; }
-    .info-card:first-child .foto-sede-container, .info-card:last-child .foto-sede-container { width: 100%; margin-right: 0; margin-left: 0; }
-    .education-illustration, .flight-decoration { display: none; }
+    .flight-decoration { display: none; }
     .filter-bar { gap: 7px; margin-top: 24px; overflow-x: auto; padding-bottom: 3px; }
     .filter-button { flex: 0 0 auto; padding-inline: 12px; }
     .destination-grid { gap: 12px; }
@@ -2166,3 +2150,50 @@ html, body { overflow-x: hidden; }
         padding: 14px;
     }
 }
+
+
+/* Viajes educativos: jerarquía, color y conversión */
+#viajes-educativos { --edu-burgundy:#7a1626; --edu-terracotta:#bf684d; --edu-amber:#c28b2c; --edu-turquoise:#258b9c; --edu-emerald:#347451; --edu-ink:#302724; --edu-muted:#665c57; }
+#viajes-educativos .viajes-educativos-info { margin-top:14px; }
+#viajes-educativos .header-educativo h2 { max-width:780px; margin-inline:auto; background:none; color:var(--edu-burgundy); -webkit-text-fill-color:currentColor; filter:none; font-family:"Playfair Display",Georgia,serif; font-size:clamp(2.35rem,5.2vw,4.35rem); font-weight:700; letter-spacing:-.045em; line-height:1.08; animation:none; }
+#viajes-educativos .header-educativo > p:not(.education-authority) { max-width:660px; margin:18px auto 0; color:var(--edu-muted); font-family:"Plus Jakarta Sans",sans-serif; font-size:clamp(1rem,1.6vw,1.15rem); line-height:1.75; }
+#viajes-educativos .education-authority { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin:18px auto 0; padding:9px 15px; border:1px solid rgba(194,139,44,.28); border-radius:999px; background:#fffaf0; color:#66512a; font:700 .78rem/1.4 "Plus Jakarta Sans",sans-serif; }
+#viajes-educativos .education-authority > span { color:var(--edu-amber); font-size:1.05rem; }
+#viajes-educativos .education-authority i { width:4px; height:4px; border-radius:50%; background:var(--edu-terracotta); }
+#viajes-educativos .grid-informacion { align-items:stretch; gap:22px; max-width:1240px; margin-top:30px; }
+#viajes-educativos .info-card { padding:0 0 24px; border:1px solid rgba(91,66,52,.12); border-radius:22px; background:#fff; box-shadow:0 12px 34px rgba(57,39,30,.075); font-family:"Plus Jakarta Sans",sans-serif; }
+#viajes-educativos .info-card:hover { transform:translateY(-5px); box-shadow:0 19px 42px rgba(57,39,30,.13); }
+#viajes-educativos .info-card .foto-sede-container { height:clamp(155px,17vw,205px); margin-bottom:19px; }
+#viajes-educativos .info-card .foto-sede-badge { object-fit:cover; }
+#viajes-educativos .info-card .card-icon { width:50px; height:50px; margin:0 25px 13px; border-radius:16px; background:#f8ead9; color:var(--edu-terracotta); }
+#viajes-educativos .info-card:nth-child(2) .card-icon { background:#e3f2f3; color:var(--edu-turquoise); }
+#viajes-educativos .info-card:nth-child(3) .card-icon { background:#e6f1e9; color:var(--edu-emerald); }
+#viajes-educativos .info-card h3 { margin-inline:25px; color:var(--edu-ink); font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.28rem,1.8vw,1.55rem); line-height:1.25; }
+#viajes-educativos .info-card > p { color:var(--edu-muted); font-size:.9rem; line-height:1.75; }
+#viajes-educativos .lista-detalles { margin:0 25px 14px; }
+#viajes-educativos .lista-detalles li { align-items:flex-start; gap:10px; color:#514743; font-size:.83rem; line-height:1.6; }
+#viajes-educativos .lista-detalles li::before { content:"✓"; color:var(--edu-emerald); }
+#viajes-educativos .info-card .card-badges { margin:auto 25px 0; }
+#viajes-educativos .info-badge,#viajes-educativos .tag-incluido { display:inline-flex; width:fit-content; align-items:center; gap:6px; padding:7px 11px; border:1px solid transparent; border-radius:999px; font:800 .68rem/1.2 "Plus Jakarta Sans",sans-serif; }
+#viajes-educativos .badge-a-medida { border-color:#f0dfbd; background:#fff7e7; color:#8a641c; }
+#viajes-educativos .badge-a-viajes { border-color:#c9e7e8; background:#edf8f8; color:#247c84; }
+#viajes-educativos .badge-servicios { margin:auto 25px 0; border-color:#cce2d1; background:#edf7ef; color:#347451; }
+#viajes-educativos .info-card.destacado { border:1px solid rgba(37,139,156,.2); border-top:4px solid var(--edu-turquoise); background:linear-gradient(180deg,#fff,#f8fcfb); }
+#viajes-educativos .info-card.destacado .tag-incluido { margin:0 25px 10px; border-color:#c9e7e8; background:#edf8f8; color:#247c84; }
+#viajes-educativos .info-card .lista-iconos-lindos { gap:8px; margin-inline:25px; }
+#viajes-educativos .info-card .lista-iconos-lindos li { border-color:#eee8e1; border-radius:13px; font-size:.8rem; }
+#viajes-educativos .info-card .lista-iconos-lindos li:nth-child(3n + 1) .icono-item { background:#fff2dc; color:var(--edu-amber); }
+#viajes-educativos .info-card .lista-iconos-lindos li:nth-child(3n + 2) .icono-item { background:#e8f4f5; color:var(--edu-turquoise); }
+#viajes-educativos .info-card .lista-iconos-lindos li:nth-child(3n) .icono-item { background:#eaf3ec; color:var(--edu-emerald); }
+#viajes-educativos .info-card .lista-iconos-lindos strong { color:var(--edu-burgundy); }
+#viajes-educativos .education-trust-bar { display:flex; max-width:1198px; align-items:center; justify-content:space-between; gap:22px; margin:4px auto 0; padding:20px 24px; border:1px solid rgba(122,22,38,.12); border-radius:18px; background:linear-gradient(105deg,#fffaf2,#fff 58%,#f3f9f7); box-shadow:0 8px 24px rgba(57,39,30,.045); }
+#viajes-educativos .education-trust-bar > p { display:flex; align-items:center; gap:13px; margin:0; }
+#viajes-educativos .trust-icon { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border-radius:13px; background:#e8f3eb; color:var(--edu-emerald); font-weight:900; }
+#viajes-educativos .education-trust-bar > p > span:last-child { display:grid; gap:2px; }
+#viajes-educativos .education-trust-bar strong { color:var(--edu-ink); font:800 .9rem/1.4 "Plus Jakarta Sans",sans-serif; }
+#viajes-educativos .education-trust-bar small { color:var(--edu-muted); font:500 .78rem/1.5 "Plus Jakarta Sans",sans-serif; }
+#viajes-educativos .education-cta { display:inline-flex; min-height:48px; flex:0 0 auto; align-items:center; justify-content:center; gap:12px; padding:0 19px; border-radius:999px; background:var(--edu-burgundy); color:#fff; font:800 .82rem/1 "Plus Jakarta Sans",sans-serif; text-decoration:none; transition:background-color .2s,transform .2s,box-shadow .2s; }
+#viajes-educativos .education-cta:hover { transform:translateY(-2px); background:#5f101e; box-shadow:0 8px 20px rgba(122,22,38,.2); }
+@media(max-width:1000px) { #viajes-educativos .grid-informacion { grid-template-columns:repeat(2,minmax(0,1fr)); } #viajes-educativos .education-trust-bar { margin-inline:20px; } }
+@media(max-width:700px) { #viajes-educativos .viajes-educativos-info { margin-top:0; } #viajes-educativos .header-educativo { padding-top:4px; } #viajes-educativos .header-educativo h2 { font-size:clamp(2.2rem,10vw,3.25rem); } #viajes-educativos .education-authority { flex-wrap:wrap; max-width:100%; gap:7px; padding:9px 12px; font-size:.68rem; } #viajes-educativos .grid-informacion { grid-template-columns:1fr; gap:14px; padding-inline:0; } #viajes-educativos .info-card { padding-bottom:22px; } #viajes-educativos .info-card .foto-sede-container { height:190px; } #viajes-educativos .education-trust-bar { align-items:stretch; flex-direction:column; gap:15px; margin:0; padding:17px; } #viajes-educativos .education-cta { width:100%; } }
+@media(prefers-reduced-motion:reduce) { #viajes-educativos .info-card,#viajes-educativos .education-cta { transition:none; } }
