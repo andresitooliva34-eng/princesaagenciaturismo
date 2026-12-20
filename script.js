@@ -1088,6 +1088,13 @@ document.addEventListener("DOMContentLoaded", () => {
 	const heroImage = hero.querySelector(".hero-image");
 	const heroVideo = hero.querySelector(".hero-bg-video");
 	const videoSource = heroVideo?.querySelector("source[data-src]");
+	const setHeroPoster = () => {
+		if (heroImage?.currentSrc && heroVideo) {
+			heroVideo.poster = heroImage.currentSrc;
+		}
+	};
+	setHeroPoster();
+	heroImage?.addEventListener("load", setHeroPoster, { once: true });
 	const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 	const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
 
