@@ -2253,21 +2253,14 @@ html, body { overflow-x: hidden; }
 @media (min-width: 1001px) {
     #viajes-educativos .grid-informacion { display:flex; align-items:stretch; }
     #viajes-educativos .grid-informacion > .info-card {
-        height:clamp(500px,60vh,650px);
+        height:auto;
+        min-height:clamp(650px,75vh,850px);
         min-width:0;
         flex:1 1 0;
         transition:flex-grow .55s cubic-bezier(.25,1,.5,1),transform .35s ease,box-shadow .35s ease,border-color .35s ease;
     }
     #viajes-educativos .grid-informacion > .info-card:hover,
     #viajes-educativos .grid-informacion > .info-card:focus-within { z-index:3; flex-grow:3.2; transform:translateY(-5px); }
-    #viajes-educativos .grid-informacion > .info-card:not(:hover):not(:focus-within) > :not(.foto-sede-container):not(.card-icon):not(h3) {
-        visibility:hidden;
-        opacity:0;
-        transition:opacity .2s ease,visibility .2s ease;
-    }
-    #viajes-educativos .grid-informacion > .info-card > :not(.foto-sede-container):not(.card-icon):not(h3) {
-        transition:opacity .25s ease,visibility .25s ease;
-    }
 }
 @media (prefers-reduced-motion:reduce) {
     #viajes-educativos .grid-informacion > .info-card { transition:none; }
