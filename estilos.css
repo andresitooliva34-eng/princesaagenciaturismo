@@ -2240,3 +2240,11 @@ html, body { overflow-x: hidden; }
     .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-plane-motion { animation:none !important; }
     .page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { display:inline; }
 }
+
+/* Tarjetas de categorías: proporción panorámica y expansión como en la referencia. */
+@media (min-width: 1001px) {
+    .experiences-inner { width: min(1320px, calc(100% - 64px)); }
+    .experience-card { height: clamp(500px, 60vh, 650px); }
+    .experience-card:hover,
+    .experience-card:focus-within { flex-grow: 4.5; }
+}
