@@ -2229,11 +2229,14 @@ html, body { overflow-x: hidden; }
 .page-travel-landscape .landscape-bus-motion { overflow:visible; }
 .page-travel-landscape .landscape-plane-motion { transform-box:fill-box; transform-origin:center; animation:education-plane-fly 18s ease-in-out infinite alternate; }
 @media(max-width:700px) {
-    .page-travel-landscape { opacity:.28; }
-    .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { animation:none; }
+    /* Mantener en iPhone el mismo paisaje animado y la misma presencia que en PC. */
+    .page-travel-landscape { opacity:.4; }
+    .page-travel-landscape .landscape-ridge-far { animation:mountainDrift 24s ease-in-out infinite alternate; }
+    .page-travel-landscape .landscape-ridge-near { animation:mountainDrift 18s ease-in-out infinite alternate-reverse; }
+    .page-travel-landscape .landscape-plane-motion { transform-box:fill-box; transform-origin:center; animation:education-plane-fly 18s ease-in-out infinite alternate; }
     .page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { display:inline; }
 }
 @media(prefers-reduced-motion:reduce) {
-    .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { animation:none !important; }
+    .page-travel-landscape .landscape-ridge-far,.page-travel-landscape .landscape-ridge-near,.page-travel-landscape .landscape-plane-motion { animation:none !important; }
     .page-travel-landscape .landscape-bus-motion,.page-travel-landscape .landscape-plane-motion { display:inline; }
 }
