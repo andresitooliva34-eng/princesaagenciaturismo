@@ -43,6 +43,8 @@ const excursionOrder = [
 	"excursion-caroya-jesus-maria",
 	"excursion-villa-rosas-nono",
 	"excursion-mar-ansenuza",
+	"excursion-playa-hippies",
+	"excursion-torre-alicia",
 ];
 const excursionGrid = document.querySelector("#excursiones .destination-grid");
 if (excursionGrid) {
@@ -329,6 +331,10 @@ const getDuration = (departure, returnTime) => {
 
 const renderTripOverview = (title, detailsText, isEducational) => {
 	tripDialogOverview.replaceChildren();
+	if (!isEducational) {
+		tripDialogOverviewSection.hidden = true;
+		return { departure: null, returnTime: null };
+	}
 	tripDialogOverviewTitle.textContent = isEducational ? "Datos de la propuesta" : "Datos de la salida";
 	appendOverviewItem("Destino", title, "pin");
 	if (isEducational) {
@@ -424,11 +430,25 @@ const appendTimelineItem = (time, title, description, isEndpoint = false, isEduc
 
 const renderTripTimeline = (itinerary, times, isEducational) => {
 	tripDialogTimeline.replaceChildren();
-	tripDialogItineraryTitle.textContent = isEducational ? "Propuestas del folleto" : "Itinerario";
+	tripDialogItineraryTitle.textContent = isEducational ? "Propuestas del folleto" : "Recorrido";
+	const paragraphs = itinerary ? [...itinerary.querySelectorAll("p")] : [];
+	if (!isEducational) {
+		paragraphs.forEach((paragraph) => {
+			const text = paragraph.textContent.trim();
+			if (!text) return;
+			const item = document.createElement("li");
+			const copy = document.createElement("p");
+			item.className = "trip-dialog-route-item";
+			copy.textContent = text;
+			item.append(copy);
+			tripDialogTimeline.append(item);
+		});
+		tripDialogItinerarySection.hidden = tripDialogTimeline.childElementCount === 0;
+		return;
+	}
 	if (times.departure) {
 		appendTimelineItem(`${times.departure[1]} hs`, "Salida", `Horario de salida informado: ${times.departure[1]}.`, true);
 	}
-	const paragraphs = itinerary ? [...itinerary.querySelectorAll("p")] : [];
 	paragraphs.forEach((paragraph) => {
 		const text = paragraph.textContent.trim();
 		if (text) {
@@ -658,13 +678,14 @@ const openTripDialog = (card) => {
 	tripDialogRegion.textContent = card.querySelector(".card-kicker").textContent.trim();
 	tripDialogTitle.textContent = title;
 	const tripDetails = card.querySelector(".trip-details");
-	tripDialogOverviewSection.hidden = true;
+	tripDialogOverviewSection.hidden = !isEducational;
 	tripDialogItinerarySection.hidden = true;
-	tripDialogServicesSection.hidden = true;
+	tripDialogServicesSection.hidden = !isEducational;
 	const detailsText = tripDetails?.textContent.trim() || "";
 	const times = renderTripOverview(title, detailsText, isEducational);
 	renderTripTimeline(itinerary, times, isEducational);
 	renderTripServices(card, tripDetails, isEducational);
+	if (!isEducational) tripDialogServicesSection.hidden = true;
 	renderTripPhotoPack(card, isEducational);
 	tripDialogWhatsapp.dataset.whatsappCategory = card.dataset.whatsappCategory || "excursiones";
 	tripDialogWhatsapp.dataset.whatsappDestination = title;

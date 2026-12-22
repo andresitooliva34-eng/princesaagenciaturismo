@@ -426,6 +426,9 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 .trip-dialog-timeline-copy h4 { margin: 0 0 4px; color: var(--ink); font-family: var(--display); font-size: 13px; font-weight: 800; line-height: 1.4; }
 .trip-dialog-timeline-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .trip-dialog-timeline-copy p.trip-dialog-timeline-callout { color: var(--green-dark); font-family: "Allura", cursive; font-size: 28px; font-weight: 400; line-height: 1.1; }
+.trip-dialog-route-item { padding: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.trip-dialog-route-item:last-child { padding-bottom: 0; }
+.trip-dialog-route-item p { margin: 0; }
 .trip-dialog-services-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .trip-dialog-service-list { display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .trip-dialog-service-item { display: flex; align-items: flex-start; gap: 9px; color: var(--ink); font-size: 11px; line-height: 1.55; }
@@ -2265,3 +2268,7 @@ html, body { overflow-x: hidden; }
 @media (prefers-reduced-motion:reduce) {
     #viajes-educativos .grid-informacion > .info-card { transition:none; }
 }
+
+#excursiones .destination-info > .trip-details { display: none !important; }
+
+/* En excursiones se muestra únicamente el recorrido. */
