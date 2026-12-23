@@ -52,11 +52,11 @@ button { color: inherit; font: inherit; }
 .section-wrap { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 
 .exchange-ticker { position: sticky; top: 0; z-index: 21; min-height: 34px; background: #3c2527; color: #fff; }
-.exchange-ticker-inner { display: flex; width: min(1260px, calc(100% - 48px)); min-height: 34px; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 28px); margin-inline: auto; font-size: 11px; }
+.exchange-ticker-inner { display: flex; width: min(1260px, calc(100% - 48px)); min-height: 34px; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 28px); margin-inline: auto; font-family: var(--ejes-sans); font-size: 11px; font-weight: 500; letter-spacing: .01em; }
 .exchange-ticker-title { color: #f0cc8d; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .exchange-rate { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .exchange-rate-name { color: #e8c8c0; font-weight: 700; }
-.exchange-rate-values { font-variant-numeric: tabular-nums; font-weight: 700; }
+.exchange-rate-values { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .015em; }
 .exchange-updated { color: rgba(255,255,255,.7); font-size: 10px; white-space: nowrap; }
 .exchange-source { color: #f0cc8d; font-size: 10px; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
