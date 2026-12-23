@@ -1100,6 +1100,34 @@ if (cursorTrail && !prefersReducedMotion.matches) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+	const blueRate = document.querySelector("#usd-blue-rate");
+	const cardRate = document.querySelector("#usd-card-rate");
+	const updatedLabel = document.querySelector("#usd-updated");
+	const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
+	const loadExchangeRates = async () => {
+		if (!blueRate || !cardRate) return;
+		try {
+			const [blueResponse, cardResponse] = await Promise.all([
+				fetch("https://dolarapi.com/v1/dolares/blue"),
+				fetch("https://dolarapi.com/v1/dolares/tarjeta")
+			]);
+			if (!blueResponse.ok || !cardResponse.ok) throw new Error("Cotizaciones no disponibles");
+			const [blue, card] = await Promise.all([blueResponse.json(), cardResponse.json()]);
+			const formatRate = (quote) => `Compra ${money.format(quote.compra)} · Venta ${money.format(quote.venta)}`;
+			blueRate.textContent = formatRate(blue);
+			cardRate.textContent = formatRate(card);
+			const timestamps = [blue.fechaActualizacion, card.fechaActualizacion].filter(Boolean).map((value) => new Date(value)).filter((date) => !Number.isNaN(date.getTime()));
+			const latest = timestamps.sort((a, b) => b - a)[0];
+			if (updatedLabel) updatedLabel.textContent = latest ? `Actualizado ${new Intl.DateTimeFormat("es-AR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Argentina/Buenos_Aires" }).format(latest)}` : "Cotización de referencia";
+		} catch {
+			blueRate.textContent = "No disponible";
+			cardRate.textContent = "No disponible";
+			if (updatedLabel) updatedLabel.textContent = "No se pudo actualizar";
+		}
+	};
+	loadExchangeRates();
+	window.setInterval(loadExchangeRates, 3 * 60 * 60 * 1000);
+
 	const hero = document.querySelector(".hero-section");
 	if (!hero) {
 		return;

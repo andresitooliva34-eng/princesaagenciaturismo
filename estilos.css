@@ -51,10 +51,19 @@ button { color: inherit; font: inherit; }
 
 .section-wrap { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 
+.exchange-ticker { position: sticky; top: 0; z-index: 21; min-height: 34px; background: #3c2527; color: #fff; }
+.exchange-ticker-inner { display: flex; width: min(1260px, calc(100% - 48px)); min-height: 34px; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 28px); margin-inline: auto; font-size: 11px; }
+.exchange-ticker-title { color: #f0cc8d; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.exchange-rate { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.exchange-rate-name { color: #e8c8c0; font-weight: 700; }
+.exchange-rate-values { font-variant-numeric: tabular-nums; font-weight: 700; }
+.exchange-updated { color: rgba(255,255,255,.7); font-size: 10px; white-space: nowrap; }
+.exchange-source { color: #f0cc8d; font-size: 10px; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
 .site-header {
     position: sticky;
     z-index: 20;
-    top: 0;
+    top: 34px;
     display: flex;
     min-height: 84px;
     align-items: center;
@@ -680,8 +689,13 @@ h1 em, h2 em { color: var(--lime); font-family: Georgia, "Times New Roman", seri
 
 @media (max-width: 700px) {
     html { scroll-padding-top: 68px; }
+    .exchange-ticker-inner { width: calc(100% - 20px); justify-content: space-between; gap: 6px; font-size: 9px; }
+    .exchange-ticker-title { display: none; }
+    .exchange-rate { flex-direction: column; align-items: flex-start; gap: 1px; }
+    .exchange-rate-name, .exchange-updated, .exchange-source { font-size: 9px; }
+    .exchange-updated { display: none; }
     .section-wrap, .hero-content { width: calc(100% - 40px); }
-    .site-header { min-height: 74px; padding-inline: 20px; }
+    .site-header { top: 34px; min-height: 74px; padding-inline: 20px; }
     .brand { font-size: 16px; }
     .brand { width: 88px; height: 78px; flex-basis: 88px; }
     .brand-mark { width: 31px; }

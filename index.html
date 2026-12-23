@@ -11,10 +11,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Allura&family=Lato:wght@400&family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;600&family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Allura&family=Lato:wght@400&family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;600&family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="estilos.css?v=portada-foto-entera-20261223">
-    <script src="script.js?v=optimizacion-20261220" defer></script>
+    <link rel="stylesheet" href="estilos.css?v=dolar-ticker-20261223">
+    <script src="script.js?v=dolar-ticker-20261223" defer></script>
 </head>
 <body>
+    <aside class="exchange-ticker" aria-label="Cotización del dólar" aria-live="polite">
+        <div class="exchange-ticker-inner">
+            <strong class="exchange-ticker-title">Dólar hoy</strong>
+            <span class="exchange-rate"><span class="exchange-rate-name">Blue</span><span class="exchange-rate-values" id="usd-blue-rate">Cargando…</span></span>
+            <span class="exchange-rate"><span class="exchange-rate-name">Tarjeta</span><span class="exchange-rate-values" id="usd-card-rate">Cargando…</span></span>
+            <span class="exchange-updated" id="usd-updated">Actualizando cotización</span>
+            <a class="exchange-source" href="https://dolarapi.com/" target="_blank" rel="noopener noreferrer">Fuente: DolarApi</a>
+        </div>
+    </aside>
     <div class="page-travel-landscape" aria-hidden="true">
                     <svg class="education-landscape-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
                         <g transform="translate(0 440)">
