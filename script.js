@@ -332,8 +332,14 @@ const getDuration = (departure, returnTime) => {
 const renderTripOverview = (title, detailsText, isEducational) => {
 	tripDialogOverview.replaceChildren();
 	if (!isEducational) {
-		tripDialogOverviewSection.hidden = true;
-		return { departure: null, returnTime: null };
+		appendOverviewItem("Destino", title, "pin");
+		const { departure, returnTime } = parseTripTimes(detailsText);
+		if (departure) appendOverviewItem("Salida", `${departure[1]} hs`, "clock");
+		if (returnTime) appendOverviewItem("Regreso", `${returnTime[1]} hs${returnTime[2] ? " · aprox." : ""}`, "clock");
+		const duration = getDuration(departure, returnTime);
+		if (duration) appendOverviewItem("Duración", duration, "clock");
+		tripDialogOverviewSection.hidden = tripDialogOverview.childElementCount === 0;
+		return { departure, returnTime };
 	}
 	tripDialogOverviewTitle.textContent = isEducational ? "Datos de la propuesta" : "Datos de la salida";
 	appendOverviewItem("Destino", title, "pin");
@@ -430,7 +436,7 @@ const appendTimelineItem = (time, title, description, isEndpoint = false, isEduc
 
 const renderTripTimeline = (itinerary, times, isEducational) => {
 	tripDialogTimeline.replaceChildren();
-	tripDialogItineraryTitle.textContent = isEducational ? "Propuestas del folleto" : "Recorrido";
+	tripDialogItineraryTitle.textContent = isEducational ? "Propuestas del folleto" : "Itinerario";
 	const paragraphs = itinerary ? [...itinerary.querySelectorAll("p")] : [];
 	if (!isEducational) {
 		paragraphs.forEach((paragraph) => {
@@ -438,9 +444,20 @@ const renderTripTimeline = (itinerary, times, isEducational) => {
 			if (!text) return;
 			const item = document.createElement("li");
 			const copy = document.createElement("p");
+			const iconName = /salida|regreso|horario/i.test(text) ? "clock" : /incluye|no incluye|recomendamos|llevar/i.test(text) ? "info" : /visita|visitamos|llegamos|vamos|estaremos|pasamos|recorremos|paramos/i.test(text) ? "pin" : "book";
 			item.className = "trip-dialog-route-item";
-			copy.textContent = text;
-			item.append(copy);
+			copy.className = "trip-dialog-route-copy";
+			const emphasisPattern = /(\b(?:salida|regreso)\b[^.]*?\b\d{1,2}:\d{2}(?:\s*hs)?|\b(?:incluye|no incluye|recomendamos llevar):)/gi;
+			let lastIndex = 0;
+			for (const match of text.matchAll(emphasisPattern)) {
+				copy.append(document.createTextNode(text.slice(lastIndex, match.index)));
+				const strong = document.createElement("strong");
+				strong.textContent = match[0];
+				copy.append(strong);
+				lastIndex = match.index + match[0].length;
+			}
+			copy.append(document.createTextNode(text.slice(lastIndex)));
+			item.append(createTripIcon(iconName), copy);
 			tripDialogTimeline.append(item);
 		});
 		tripDialogItinerarySection.hidden = tripDialogTimeline.childElementCount === 0;
@@ -691,7 +708,7 @@ const openTripDialog = (card) => {
 	tripDialogWhatsapp.dataset.whatsappDestination = title;
 	tripDialog.classList.toggle("is-educational", isEducational);
 	tripDialog.setAttribute("aria-describedby", "trip-dialog-overview");
-	tripDialogWhatsappLabel.textContent = "CONSULTAR DISPONIBILIDAD Y PRECIOS";
+	tripDialogWhatsappLabel.textContent = "Consultar disponibilidad y precios";
 	setWhatsappLink(tripDialogWhatsapp);
 	tripDialog.classList.remove("is-closing");
 	tripDialog.showModal();
@@ -1100,6 +1117,11 @@ if (cursorTrail && !prefersReducedMotion.matches) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+	const whatsappIcon = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3a13 13 0 0 0-11 20l-2 6 6-2a13 13 0 1 0 7-24zm0 23a10 10 0 0 1-5-1.3l-.4-.2-3.8 1 1-3.7-.3-.4A10 10 0 1 1 16 26zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.3 3.2c.1.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.7.7.2 1.4.2 1.9.1.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>';
+	document.querySelectorAll("#excursiones .card-whatsapp").forEach((link) => {
+		link.innerHTML = whatsappIcon + "<span>Consultar por WhatsApp</span>";
+	});
+
 	const blueRate = document.querySelector("#usd-blue-rate");
 	const cardRate = document.querySelector("#usd-card-rate");
 	const updatedLabel = document.querySelector("#usd-updated");
