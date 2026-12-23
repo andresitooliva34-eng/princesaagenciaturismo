@@ -507,7 +507,9 @@ const parseServices = (card, tripDetails, includeItineraryServices) => {
 		if (!segment) {
 			return;
 		}
-		if (/no\s+(?:(?:est[aá]|est[aá]n)\s+)?incluid[oa]s?|no\s+se\s+incluye/i.test(segment)) {
+		if (/no\s+incluye(?:n)?\b/i.test(segment)) {
+			addUnique(excluded, segment);
+		} else if (/no\s+(?:(?:est[aá]|est[aá]n)\s+)?incluid[oa]s?|no\s+se\s+incluye/i.test(segment)) {
 			addUnique(excluded, segment);
 		} else if (includeServices && /incluid[oa]s?|incluye(?:n)?/i.test(segment)) {
 			addUnique(included, segment);
@@ -702,7 +704,6 @@ const openTripDialog = (card) => {
 	const times = renderTripOverview(title, detailsText, isEducational);
 	renderTripTimeline(itinerary, times, isEducational);
 	renderTripServices(card, tripDetails, isEducational);
-	if (!isEducational) tripDialogServicesSection.hidden = true;
 	renderTripPhotoPack(card, isEducational);
 	tripDialogWhatsapp.dataset.whatsappCategory = card.dataset.whatsappCategory || "excursiones";
 	tripDialogWhatsapp.dataset.whatsappDestination = title;
