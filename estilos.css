@@ -2341,9 +2341,9 @@ html, body { overflow-x: hidden; }
 
 /* En excursiones se muestra únicamente el recorrido. */
 
-/* Menú Viajes Educativos: grupos ordenados y accesibilidad táctil en móviles */
+/* Menú Viajes Educativos: grupos ordenados, subdesplegables por destino y accesibilidad táctil */
 .nav-dropdown-menu-grouped {
-    min-width: 270px;
+    min-width: 285px;
 }
 
 .nav-dropdown-group {
@@ -2369,8 +2369,86 @@ html, body { overflow-x: hidden; }
     border-top: 0;
 }
 
+.nav-subdropdown-item {
+    list-style: none;
+}
+
+.nav-dropdown details[open] .nav-subdropdown > summary,
+.nav-dropdown .nav-subdropdown > summary {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    color: #54101B;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    text-transform: none;
+    transform: none;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.nav-dropdown .nav-subdropdown > summary::before {
+    order: 1;
+    width: 0;
+    height: 0;
+    flex: 0 0 auto;
+    border: 4px solid transparent;
+    border-top-color: currentColor;
+    border-bottom: 0;
+    content: "";
+    transition: transform .2s ease;
+}
+
+.nav-dropdown details[open] .nav-subdropdown > summary::after,
+.nav-dropdown .nav-subdropdown > summary::after {
+    display: none;
+}
+
+.nav-dropdown details[open] .nav-subdropdown > summary:hover,
+.nav-dropdown details[open] .nav-subdropdown > summary:focus-visible,
+.nav-dropdown details[open] .nav-subdropdown[open] > summary,
+.nav-dropdown .nav-subdropdown > summary:hover,
+.nav-dropdown .nav-subdropdown > summary:focus-visible,
+.nav-dropdown .nav-subdropdown[open] > summary {
+    background: #fdf4f1;
+    color: #8C1D24;
+    transform: none;
+}
+
+.nav-dropdown .nav-subdropdown[open] > summary::before {
+    transform: rotate(180deg);
+}
+
+.nav-subdropdown-list {
+    margin: 4px 0 8px 10px;
+    padding: 4px 0 4px 10px;
+    border-left: 2px solid rgba(140, 29, 36, .22);
+    list-style: none;
+}
+
+.nav-subdropdown-list li + li {
+    border-top: 1px solid rgba(70, 35, 31, .06);
+}
+
+.nav-subdropdown-list a {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3d3331;
+}
+
 #viajes-educativos,
 .education-axes,
+.education-axis-card,
 .educational-photo-gallery {
     scroll-margin-top: 120px;
 }
@@ -2393,6 +2471,19 @@ html, body { overflow-x: hidden; }
     .nav-dropdown-menu-grouped {
         min-width: 0;
         padding: 8px 10px 12px;
+    }
+
+    .nav-dropdown details[open] .nav-subdropdown > summary,
+    .nav-dropdown .nav-subdropdown > summary {
+        min-height: 46px;
+        padding: 11px 10px;
+        border-bottom: 0;
+        font-size: 14px;
+    }
+
+    .nav-subdropdown-list {
+        margin: 2px 0 8px 8px;
+        padding: 2px 0 4px 8px;
     }
 
     .nav-dropdown-menu a {

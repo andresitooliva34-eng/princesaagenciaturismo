@@ -769,6 +769,9 @@ mainNav.addEventListener("click", (event) => {
 		if (targetSection) {
 			event.preventDefault();
 			link.blur();
+			if (targetSection.matches("details")) {
+				targetSection.open = true;
+			}
 			window.requestAnimationFrame(() => {
 				targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
 				if (window.history?.replaceState) {
@@ -779,13 +782,39 @@ mainNav.addEventListener("click", (event) => {
 	}
 });
 
+mainNav.querySelectorAll(".nav-subdropdown > summary").forEach((subSummary) => {
+	subSummary.addEventListener("click", () => {
+		const currentSub = subSummary.parentElement;
+		const willOpen = !currentSub.hasAttribute("open");
+		if (willOpen) {
+			mainNav.querySelectorAll(".nav-subdropdown[open]").forEach((otherSub) => {
+				if (otherSub !== currentSub) {
+					otherSub.removeAttribute("open");
+				}
+			});
+		}
+	});
+});
+
 const desktopNavigation = window.matchMedia("(min-width: 1241px)");
 
 const closeNavDropdowns = () => {
 	navDropdowns.forEach((navDropdown) => {
 		navDropdown.querySelector("details").removeAttribute("open");
 	});
+	mainNav.querySelectorAll(".nav-subdropdown[open]").forEach((subDropdown) => {
+		subDropdown.removeAttribute("open");
+	});
 };
+
+document.addEventListener("click", (event) => {
+	if (!mainNav.contains(event.target)) {
+		closeNavDropdowns();
+		if (mainNav.contains(document.activeElement)) {
+			document.activeElement.blur();
+		}
+	}
+});
 
 navDropdowns.forEach((navDropdown) => {
 	const details = navDropdown.querySelector("details");
