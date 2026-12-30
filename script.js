@@ -440,14 +440,21 @@ const renderTripTimeline = (itinerary, times, isEducational) => {
 	const paragraphs = itinerary ? [...itinerary.querySelectorAll("p")] : [];
 	if (!isEducational) {
 		paragraphs.forEach((paragraph) => {
-			const text = paragraph.textContent.trim();
+			let text = paragraph.textContent.trim();
+			if (!text) return;
+			const hasRecommendations = /incluye|no incluye|recomendamos|llevar/i.test(text);
+			const iconName = hasRecommendations ? "info" : /salida|regreso|horario/i.test(text) ? "clock" : /visita|visitamos|llegamos|vamos|estaremos|pasamos|recorremos|paramos/i.test(text) ? "pin" : "book";
+			text = text
+				.replace(/\b(?:no\s+incluye|incluye)\s*:\s*[^.]+\.?/gi, "")
+				.replace(/\brecomendamos\s+llevar\s*:?\s*/gi, "Recomendaciones: ")
+				.replace(/\s{2,}/g, " ")
+				.trim();
 			if (!text) return;
 			const item = document.createElement("li");
 			const copy = document.createElement("p");
-			const iconName = /salida|regreso|horario/i.test(text) ? "clock" : /incluye|no incluye|recomendamos|llevar/i.test(text) ? "info" : /visita|visitamos|llegamos|vamos|estaremos|pasamos|recorremos|paramos/i.test(text) ? "pin" : "book";
 			item.className = "trip-dialog-route-item";
 			copy.className = "trip-dialog-route-copy";
-			const emphasisPattern = /(\b(?:salida|regreso)\b[^.]*?\b\d{1,2}:\d{2}(?:\s*hs)?|\b(?:incluye|no incluye|recomendamos llevar):)/gi;
+			const emphasisPattern = /(\b(?:salida|regreso)\b[^.]*?\b\d{1,2}:\d{2}(?:\s*hs)?|\brecomendaciones:)/gi;
 			let lastIndex = 0;
 			for (const match of text.matchAll(emphasisPattern)) {
 				copy.append(document.createTextNode(text.slice(lastIndex, match.index)));
