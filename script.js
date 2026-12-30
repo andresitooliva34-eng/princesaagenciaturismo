@@ -752,7 +752,8 @@ mainNav.addEventListener("click", (event) => {
 	if (!link) {
 		return;
 	}
-	if (link.matches('a[href^="#excursion-"], a[href^="#educativo-"]')) {
+	const isModalTrigger = link.matches('a[href^="#excursion-"], a[href^="#educativo-"]');
+	if (isModalTrigger) {
 		const destinationCard = document.getElementById(link.hash.slice(1));
 		if (destinationCard) {
 			event.preventDefault();
@@ -763,9 +764,22 @@ mainNav.addEventListener("click", (event) => {
 	menuToggle.setAttribute("aria-expanded", "false");
 	menuToggle.setAttribute("aria-label", "Abrir menú");
 	mainNav.classList.remove("is-open");
+	if (!isModalTrigger && link.hash && link.hash.length > 1 && link.target !== "_blank" && !link.hasAttribute("data-whatsapp-link")) {
+		const targetSection = document.getElementById(link.hash.slice(1));
+		if (targetSection) {
+			event.preventDefault();
+			link.blur();
+			window.requestAnimationFrame(() => {
+				targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+				if (window.history?.replaceState) {
+					window.history.replaceState(null, "", link.hash);
+				}
+			});
+		}
+	}
 });
 
-const desktopNavigation = window.matchMedia("(min-width: 761px)");
+const desktopNavigation = window.matchMedia("(min-width: 1241px)");
 
 const closeNavDropdowns = () => {
 	navDropdowns.forEach((navDropdown) => {
